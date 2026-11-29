@@ -1,0 +1,13 @@
+# Configuração do Supabase CLI para as Edge Functions.
+# Os webhooks são chamados pela Kiwify, Hotmart e Lemon Squeezy, que não
+# enviam o token de login do Supabase. A segurança é feita pela assinatura
+# de cada plataforma (veja o início de cada função).
+
+[functions.kiwify-webhook]
+verify_jwt = false
+
+[functions.hotmart-webhook]
+verify_jwt = false
+
+[functions.lemonsqueezy-webhook]
+verify_jwt = false

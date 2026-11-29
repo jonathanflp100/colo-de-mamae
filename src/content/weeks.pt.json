@@ -1,0 +1,362 @@
+[
+  {
+    "week": 1,
+    "fruit": "uma sementinha de esperança",
+    "emoji": "🌱",
+    "size": "",
+    "baby": "Ainda não há bebê. A contagem da gestação começa no 1º dia da sua última menstruação (DUM).",
+    "mother": "Menstruação. Seu corpo prepara um novo óvulo.",
+    "tip": "Se está tentando engravidar, converse com sua equipe sobre começar o ácido fólico."
+  },
+  {
+    "week": 2,
+    "fruit": "uma sementinha de esperança",
+    "emoji": "🌱",
+    "size": "",
+    "baby": "Ainda não há bebê. Perto do fim desta semana costuma acontecer a ovulação.",
+    "mother": "Fase fértil. Se você planeja engravidar, o ácido fólico já deveria ter começado.",
+    "tip": "Anote a data da sua última menstruação: ela é a base de toda a contagem."
+  },
+  {
+    "week": 3,
+    "fruit": "um grão de sal",
+    "emoji": "🧂",
+    "size": "microscópico",
+    "baby": "A fecundação acontece. O óvulo fecundado começa a se dividir e viaja pela trompa até o útero.",
+    "mother": "Nenhum sinal ainda. Tudo está acontecendo em silêncio.",
+    "tip": "Evite álcool, cigarro e remédios por conta própria desde já."
+  },
+  {
+    "week": 4,
+    "fruit": "uma semente de papoula",
+    "emoji": "🌱",
+    "size": "1 mm",
+    "baby": "O embrião se implanta na parede do útero. O hormônio hCG começa a subir.",
+    "mother": "A menstruação atrasa. O teste de farmácia pode dar positivo.",
+    "tip": "Testou positivo? Marque a primeira consulta de pré-natal assim que puder."
+  },
+  {
+    "week": 5,
+    "fruit": "uma semente de gergelim",
+    "emoji": "🌾",
+    "size": "2 mm",
+    "baby": "Forma-se o tubo neural, que dará origem ao cérebro e à coluna. O coração começa a se formar.",
+    "mother": "Cansaço, seios sensíveis e vontade de fazer xixi mais vezes.",
+    "tip": "Coma pouco e várias vezes ao dia: estômago vazio piora o enjoo."
+  },
+  {
+    "week": 6,
+    "fruit": "um grão de arroz",
+    "emoji": "🍚",
+    "size": "4–6 mm",
+    "baby": "Já dá para ver os batimentos do coração no ultrassom transvaginal. Surgem os brotos dos braços e pernas.",
+    "mother": "Os enjoos costumam começar por agora.",
+    "tip": "Deixe uma bolacha de água e sal ao lado da cama para comer antes de levantar."
+  },
+  {
+    "week": 7,
+    "fruit": "um mirtilo",
+    "emoji": "🫐",
+    "size": "1 cm",
+    "baby": "O cérebro cresce muito rápido. Mãos e pés parecem pequenos remos.",
+    "mother": "Enjoo, aversão a cheiros e sono. Marque a primeira consulta de pré-natal.",
+    "tip": "Pegue a Caderneta da Gestante e leve em todas as consultas."
+  },
+  {
+    "week": 8,
+    "fruit": "um feijão",
+    "emoji": "🫘",
+    "size": "1,6 cm",
+    "baby": "Os dedos começam a se separar. O embrião já se mexe, mas você ainda não sente.",
+    "mother": "O útero cresce e pode dar leves cólicas, como de menstruação.",
+    "tip": "Não tome chás, remédios ou suplementos sem falar com a sua equipe."
+  },
+  {
+    "week": 9,
+    "fruit": "uma azeitona",
+    "emoji": "🫒",
+    "size": "2,3 cm",
+    "baby": "Os principais órgãos já estão formados e seguem amadurecendo.",
+    "mother": "Oscilações de humor são comuns. Seja gentil consigo.",
+    "tip": "Descansar não é preguiça: o cansaço agora é efeito dos hormônios."
+  },
+  {
+    "week": 10,
+    "fruit": "um morango",
+    "emoji": "🍓",
+    "size": "3 cm",
+    "baby": "A partir de agora ele passa a ser chamado de feto. As unhas começam a se formar.",
+    "mother": "Primeiros exames de sangue e urina do pré-natal.",
+    "tip": "Faça os exames de sangue e urina do primeiro trimestre que forem pedidos."
+  },
+  {
+    "week": 11,
+    "fruit": "uma castanha",
+    "emoji": "🌰",
+    "size": "4 cm",
+    "baby": "Os ossos começam a endurecer. Os órgãos genitais estão se diferenciando.",
+    "mother": "Pode surgir um leve aumento na cintura.",
+    "tip": "Lave bem frutas e verduras e coma carne bem passada (proteção contra toxoplasmose)."
+  },
+  {
+    "week": 12,
+    "fruit": "um limão",
+    "emoji": "🍋",
+    "size": "5–6 cm",
+    "baby": "Já tem reflexos: abre e fecha os dedos. Os rins começam a produzir urina.",
+    "mother": "Para muitas, o enjoo começa a melhorar. Época do ultrassom de 11 a 14 semanas.",
+    "tip": "Pergunte sobre o ultrassom entre 11 e 14 semanas."
+  },
+  {
+    "week": 13,
+    "fruit": "uma vagem de ervilha",
+    "emoji": "🫛",
+    "size": "7 cm",
+    "baby": "As impressões digitais começam a se formar. Fim do primeiro trimestre.",
+    "mother": "Muitas mulheres sentem a energia voltar.",
+    "tip": "Anote suas dúvidas durante a semana para levar à próxima consulta."
+  },
+  {
+    "week": 14,
+    "fruit": "um pêssego",
+    "emoji": "🍑",
+    "size": "8–9 cm",
+    "baby": "Já faz caretas e começa a ter uma penugem fina no corpo (lanugem).",
+    "mother": "Bem-vinda ao segundo trimestre, a fase mais tranquila para muitas.",
+    "tip": "Aproveite a energia que costuma voltar agora para se movimentar, se for liberada."
+  },
+  {
+    "week": 15,
+    "fruit": "uma maçã",
+    "emoji": "🍎",
+    "size": "10 cm",
+    "baby": "O esqueleto continua endurecendo. Percebe luz através das pálpebras fechadas.",
+    "mother": "Pode aparecer congestão nasal e sangramento leve da gengiva.",
+    "tip": "Gengiva sangrando é comum: marque uma visita ao dentista, que é seguro na gestação."
+  },
+  {
+    "week": 16,
+    "fruit": "um abacate",
+    "emoji": "🥑",
+    "size": "11–12 cm e 100 g",
+    "baby": "Os movimentos ficam mais coordenados.",
+    "mother": "Quem já foi mãe pode sentir os primeiros movimentos entre 16 e 20 semanas.",
+    "tip": "Hidrate a pele da barriga todos os dias para aliviar o ressecamento e a coceira."
+  },
+  {
+    "week": 17,
+    "fruit": "uma pera",
+    "emoji": "🍐",
+    "size": "13 cm e 140 g",
+    "baby": "Começa a acumular gordura sob a pele. O cordão umbilical fica mais forte.",
+    "mother": "O apetite costuma aumentar. Prefira comida de verdade.",
+    "tip": "Prefira comida de verdade: você não precisa \"comer por dois\"."
+  },
+  {
+    "week": 18,
+    "fruit": "um pimentão",
+    "emoji": "🫑",
+    "size": "14 cm e 190 g",
+    "baby": "Os ouvidos estão se formando e ele começa a perceber sons.",
+    "mother": "Primeiros movimentos, como bolhas ou borboletas, entre 18 e 20 semanas.",
+    "tip": "Converse e cante para o bebê: ele começa a perceber sons."
+  },
+  {
+    "week": 19,
+    "fruit": "uma manga",
+    "emoji": "🥭",
+    "size": "15 cm e 240 g",
+    "baby": "Uma camada cremosa (vérnix) começa a proteger a pele.",
+    "mother": "Dor no pé da barriga ao levantar rápido: são os ligamentos esticando.",
+    "tip": "Ao levantar, vire de lado primeiro para não puxar os ligamentos da barriga."
+  },
+  {
+    "week": 20,
+    "fruit": "uma banana",
+    "emoji": "🍌",
+    "size": "25 cm e 300 g",
+    "baby": "Metade do caminho! O sexo geralmente já aparece no ultrassom.",
+    "mother": "Época do ultrassom morfológico do 2º trimestre (20 a 24 semanas).",
+    "tip": "Se ainda não tomou, pergunte sobre a vacina dTpa, indicada a partir de 20 semanas."
+  },
+  {
+    "week": 21,
+    "fruit": "uma cenoura",
+    "emoji": "🥕",
+    "size": "27 cm e 360 g",
+    "baby": "Engole líquido amniótico e treina a digestão.",
+    "mother": "Os chutes ficam mais claros e frequentes.",
+    "tip": "Comece a pensar no enxoval enxuto: o recém-nascido precisa de pouco."
+  },
+  {
+    "week": 22,
+    "fruit": "uma batata-doce",
+    "emoji": "🍠",
+    "size": "28 cm e 430 g",
+    "baby": "Sobrancelhas e cabelo aparecem. O tato está se desenvolvendo.",
+    "mother": "Podem surgir as primeiras estrias. Hidrate a pele.",
+    "tip": "Se tiver plano de saúde, confirme a cobertura do parto e a maternidade."
+  },
+  {
+    "week": 23,
+    "fruit": "uma laranja grande",
+    "emoji": "🍊",
+    "size": "29 cm e 500 g",
+    "baby": "Já reconhece sons do seu corpo e da sua voz.",
+    "mother": "Inchaço leve nos pés no fim do dia é comum.",
+    "tip": "Pés inchados no fim do dia? Eleve as pernas por alguns minutos."
+  },
+  {
+    "week": 24,
+    "fruit": "uma espiga de milho",
+    "emoji": "🌽",
+    "size": "30 cm e 600 g",
+    "baby": "Os pulmões começam a produzir surfactante, essencial para respirar após o nascimento.",
+    "mother": "Época da curva glicêmica (teste de tolerância à glicose, 24 a 28 semanas).",
+    "tip": "Pergunte sobre a curva glicêmica, feita entre 24 e 28 semanas."
+  },
+  {
+    "week": 25,
+    "fruit": "um brócolis grande",
+    "emoji": "🥦",
+    "size": "34 cm e 660 g",
+    "baby": "Abre e fecha as mãos e ganha gordura.",
+    "mother": "Azia e prisão de ventre podem aparecer.",
+    "tip": "Azia? Faça refeições menores e espere um pouco antes de deitar."
+  },
+  {
+    "week": 26,
+    "fruit": "um pé de alface",
+    "emoji": "🥬",
+    "size": "35 cm e 760 g",
+    "baby": "Os olhos começam a se abrir.",
+    "mother": "Cãibras nas pernas, principalmente à noite, são comuns.",
+    "tip": "Cãibra à noite: alongue a panturrilha puxando os dedos do pé para cima."
+  },
+  {
+    "week": 27,
+    "fruit": "um pepino grande",
+    "emoji": "🥒",
+    "size": "36 cm e 875 g",
+    "baby": "Tem ciclos de sono e vigília. Fim do segundo trimestre.",
+    "mother": "Hora de começar a pensar no enxoval e na mala.",
+    "tip": "Comece a separar as roupinhas e os itens da mala da maternidade."
+  },
+  {
+    "week": 28,
+    "fruit": "uma berinjela",
+    "emoji": "🍆",
+    "size": "37 cm e 1 kg",
+    "baby": "Pisca os olhos e pode até ter soluços.",
+    "mother": "Bem-vinda ao terceiro trimestre. Comece a observar os movimentos do bebê todos os dias.",
+    "tip": "A partir de agora, observe todos os dias o jeito de mexer do seu bebê."
+  },
+  {
+    "week": 29,
+    "fruit": "uma abóbora pequena",
+    "emoji": "🎃",
+    "size": "38 cm e 1,1 kg",
+    "baby": "Músculos e pulmões continuam amadurecendo.",
+    "mother": "As consultas passam a ser mais frequentes.",
+    "tip": "As consultas ficam mais frequentes: leve sempre a Caderneta e os exames."
+  },
+  {
+    "week": 30,
+    "fruit": "um coco",
+    "emoji": "🥥",
+    "size": "39 cm e 1,3 kg",
+    "baby": "A lanugem começa a cair. A medula óssea produz as células do sangue.",
+    "mother": "Falta de ar e cansaço voltam, porque o útero empurra os órgãos.",
+    "tip": "Durma de lado, com um travesseiro entre as pernas."
+  },
+  {
+    "week": 31,
+    "fruit": "um melão pequeno",
+    "emoji": "🍈",
+    "size": "41 cm e 1,5 kg",
+    "baby": "Os cinco sentidos estão funcionando.",
+    "mother": "Durma de lado, com um travesseiro entre as pernas.",
+    "tip": "Combine quem vai levar você à maternidade e quem cuida da casa."
+  },
+  {
+    "week": 32,
+    "fruit": "um abacaxi pequeno",
+    "emoji": "🍍",
+    "size": "42 cm e 1,7 kg",
+    "baby": "A maioria dos bebês já está de cabeça para baixo ou virando.",
+    "mother": "Contrações de treinamento (Braxton Hicks): a barriga endurece e depois relaxa.",
+    "tip": "Barriga endurecendo de vez em quando é treino; contrações regulares antes de 37 semanas pedem atendimento."
+  },
+  {
+    "week": 33,
+    "fruit": "um abacaxi",
+    "emoji": "🍍",
+    "size": "43 cm e 1,9 kg",
+    "baby": "Os ossos endurecem, mas o crânio continua flexível para o parto.",
+    "mother": "Deixe a mala da maternidade quase pronta.",
+    "tip": "Deixe a mala da maternidade quase pronta."
+  },
+  {
+    "week": 34,
+    "fruit": "um melão",
+    "emoji": "🍈",
+    "size": "45 cm e 2,1 kg",
+    "baby": "As unhas das mãos chegam à ponta dos dedos.",
+    "mother": "Converse com sua equipe sobre o plano de parto.",
+    "tip": "Escreva o plano de parto e converse com a sua equipe sobre ele."
+  },
+  {
+    "week": 35,
+    "fruit": "um melão grande",
+    "emoji": "🍈",
+    "size": "46 cm e 2,4 kg",
+    "baby": "Os rins estão completamente desenvolvidos. Ganha peso rápido.",
+    "mother": "Exame do estreptococo do grupo B (entre 35 e 37 semanas).",
+    "tip": "Época do exame do estreptococo do grupo B (35 a 37 semanas)."
+  },
+  {
+    "week": 36,
+    "fruit": "um repolho grande",
+    "emoji": "🥬",
+    "size": "47 cm e 2,6 kg",
+    "baby": "Os pulmões estão quase maduros. Ele pode começar a encaixar.",
+    "mother": "Consultas semanais. A mala deve estar pronta e no carro ou na porta.",
+    "tip": "Mala pronta na porta e bebê conforto instalado no carro."
+  },
+  {
+    "week": 37,
+    "fruit": "um maço de acelga",
+    "emoji": "🥬",
+    "size": "48 cm e 2,9 kg",
+    "baby": "Treina a respiração e a sucção.",
+    "mother": "A partir de agora o bebê é considerado a termo.",
+    "tip": "Revise os sinais de trabalho de parto e quando ir para a maternidade."
+  },
+  {
+    "week": 38,
+    "fruit": "uma abóbora",
+    "emoji": "🎃",
+    "size": "49 cm e 3,1 kg",
+    "baby": "Está pronto: a lanugem quase toda já caiu.",
+    "mother": "Fique atenta aos sinais de trabalho de parto (capítulo 9).",
+    "tip": "Aprenda a cronometrar as contrações: use o cronômetro do app."
+  },
+  {
+    "week": 39,
+    "fruit": "uma melancia pequena",
+    "emoji": "🍉",
+    "size": "50 cm e 3,3 kg",
+    "baby": "Continua ganhando gordura para regular a temperatura depois de nascer.",
+    "mother": "Descanse o quanto puder. O grande dia está perto.",
+    "tip": "Descanse o quanto puder e aceite ajuda."
+  },
+  {
+    "week": 40,
+    "fruit": "uma melancia",
+    "emoji": "🍉",
+    "size": "51 cm e 3,4 kg",
+    "baby": "Data provável do parto! Poucos bebês nascem exatamente nesse dia.",
+    "mother": "Se passar da data, sua equipe vai acompanhar você mais de perto.",
+    "tip": "Passou da data? É comum. Sua equipe vai acompanhar você mais de perto."
+  }
+]
