@@ -60,14 +60,14 @@ export const AccessControlPage: React.FC = () => {
   const title = isAccessExpired ? t('access.title_expired') : t('access.title_pending');
 
   return (
-    <div className="min-h-screen bg-[#F0E6E1] dark:bg-[#0F0C0B] flex justify-center selection:bg-[#F3D6CB] selection:text-[#8C4A3C]">
-      <div className="w-full max-w-md min-h-screen bg-[#FBF3EF] dark:bg-[#1A1514] flex flex-col justify-between p-6 shadow-2xl border-x border-[#F3D6CB]/30 dark:border-[#2C2321] relative overflow-y-auto">
+    <div className="min-h-screen bg-[#F7E7F0] dark:bg-[#0E0A10] flex justify-center selection:bg-[#FAD3E1] selection:text-[#C93468]">
+      <div className="w-full max-w-md min-h-screen bg-[#FFF6F9] dark:bg-[#181220] flex flex-col justify-between p-6 shadow-2xl border-x border-[#FAD3E1]/30 dark:border-[#2D2131] relative overflow-y-auto">
         {/* Top header */}
         <div className="flex items-center justify-between pt-2">
           <AppLogo size="sm" />
           <button
             onClick={() => signOut().then(() => navigate('/'))}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#F3D6CB] dark:border-[#382C29] text-xs text-[#3D3230]/70 dark:text-[#A79895] hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#FAD3E1] dark:border-[#3B2A3F] text-xs text-[#3A2440]/70 dark:text-[#8E7A93] hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sair</span>
@@ -76,17 +76,17 @@ export const AccessControlPage: React.FC = () => {
 
         {/* Center illustration & copy */}
         <div className="my-auto py-8 text-center flex flex-col items-center">
-          <div className="w-20 h-20 rounded-3xl bg-[#FBEFEA] dark:bg-[#2A1E1B] border border-[#F3D6CB] dark:border-[#422C28] text-[#8C4A3C] dark:text-[#F3D6CB] flex items-center justify-center mb-6 shadow-inner">
-            <Clock className="w-10 h-10 animate-pulse text-[#8C4A3C]" />
+          <div className="w-20 h-20 rounded-3xl bg-[#FFEFF5] dark:bg-[#291B2A] border border-[#FAD3E1] dark:border-[#452E4A] text-[#C93468] dark:text-[#FAD3E1] flex items-center justify-center mb-6 shadow-inner">
+            <Clock className="w-10 h-10 animate-pulse text-[#C93468]" />
           </div>
 
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#8C4A3C] dark:text-[#F3D6CB] mb-3">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#C93468] dark:text-[#FAD3E1] mb-3">
             {title}
           </h1>
 
-          <div className="p-4 mb-4 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] text-xs text-[#3D3230]/80 dark:text-[#D1C2BE] text-left space-y-2">
-            <p className="font-medium text-[#3D3230] dark:text-[#F8ECE8]">
-              E-mail conectado: <strong className="text-[#8C4A3C] dark:text-[#F3D6CB]">{user?.email}</strong>
+          <div className="p-4 mb-4 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] text-xs text-[#3A2440]/80 dark:text-[#DCC9DD] text-left space-y-2">
+            <p className="font-medium text-[#3A2440] dark:text-[#FCEFF5]">
+              E-mail conectado: <strong className="text-[#C93468] dark:text-[#FAD3E1]">{user?.email}</strong>
             </p>
             <p className="leading-relaxed">
               {t('access.desc')}
@@ -94,14 +94,14 @@ export const AccessControlPage: React.FC = () => {
           </div>
 
           {feedback && (
-            <div className="mb-4 p-3 rounded-xl bg-[#FBEFEA] dark:bg-[#2F211D] border border-[#F3D6CB] text-[#8C4A3C] dark:text-[#F3D6CB] text-xs flex items-center gap-2 text-left">
+            <div className="mb-4 p-3 rounded-xl bg-[#FFEFF5] dark:bg-[#302136] border border-[#FAD3E1] text-[#C93468] dark:text-[#FAD3E1] text-xs flex items-center gap-2 text-left">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{feedback}</span>
             </div>
           )}
 
           {isDemoMode && (
-            <p className="text-[11px] text-[#6F7F62] dark:text-[#A7B69B] font-medium">
+            <p className="text-[11px] text-[#13806E] dark:text-[#7FD6C2] font-medium">
               💡 {t('access.demo_unlock_notice')}
             </p>
           )}
@@ -112,7 +112,7 @@ export const AccessControlPage: React.FC = () => {
           <button
             onClick={handleCheckAgain}
             disabled={checking}
-            className="w-full py-3.5 px-4 rounded-2xl bg-[#8C4A3C] hover:bg-[#73392E] text-white font-medium text-sm shadow-md transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 min-h-[50px] disabled:opacity-60"
+            className="w-full py-3.5 px-4 rounded-2xl bg-[#C93468] hover:bg-[#A2244F] text-white font-medium text-sm shadow-md transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 min-h-[50px] disabled:opacity-60"
           >
             <RefreshCw className={`w-4 h-4 ${checking ? 'animate-spin' : ''}`} />
             <span>{checking ? t('access.checking') : t('access.check_again_btn')}</span>
@@ -120,7 +120,7 @@ export const AccessControlPage: React.FC = () => {
 
           <button
             onClick={handleOpenSales}
-            className="w-full py-3.5 px-4 rounded-2xl bg-white dark:bg-[#251E1C] hover:bg-[#FBEFEA] dark:hover:bg-[#2F2320] text-[#8C4A3C] dark:text-[#F3D6CB] border border-[#F3D6CB] dark:border-[#422C28] font-medium text-sm transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 min-h-[50px]"
+            className="w-full py-3.5 px-4 rounded-2xl bg-white dark:bg-[#251B29] hover:bg-[#FFEFF5] dark:hover:bg-[#2E202F] text-[#C93468] dark:text-[#FAD3E1] border border-[#FAD3E1] dark:border-[#452E4A] font-medium text-sm transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 min-h-[50px]"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>{t('access.get_access_btn')}</span>
@@ -128,9 +128,9 @@ export const AccessControlPage: React.FC = () => {
 
           <form
             onSubmit={handleJoinFamily}
-            className="p-3.5 rounded-2xl bg-[#EEF3EA] dark:bg-[#1F2620] border border-[#6F7F62]/20 text-left"
+            className="p-3.5 rounded-2xl bg-[#E3F7F2] dark:bg-[#1F2620] border border-[#13806E]/20 text-left"
           >
-            <p className="text-xs font-semibold text-[#3D3230] dark:text-[#F8ECE8] mb-2">
+            <p className="text-xs font-semibold text-[#3A2440] dark:text-[#FCEFF5] mb-2">
               Recebeu um código de convite da família?
             </p>
             <div className="flex gap-2">
@@ -139,20 +139,20 @@ export const AccessControlPage: React.FC = () => {
                 onChange={(e) => setInviteCode(e.target.value.toUpperCase().slice(0, 6))}
                 placeholder="Ex.: A1B2C3"
                 aria-label="Código de convite"
-                className="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white dark:bg-[#251E1C] border border-[#6F7F62]/30 text-sm tracking-widest uppercase text-[#3D3230] dark:text-[#F8ECE8] outline-none focus:border-[#6F7F62]"
+                className="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white dark:bg-[#251B29] border border-[#13806E]/30 text-sm tracking-widest uppercase text-[#3A2440] dark:text-[#FCEFF5] outline-none focus:border-[#13806E]"
               />
               <button
                 type="submit"
                 disabled={joining || inviteCode.trim().length < 6}
-                className="px-4 rounded-xl bg-[#6F7F62] text-white text-sm font-medium disabled:opacity-50 cursor-pointer"
+                className="px-4 rounded-xl bg-[#13806E] text-white text-sm font-medium disabled:opacity-50 cursor-pointer"
               >
                 {joining ? '...' : 'Entrar'}
               </button>
             </div>
           </form>
 
-          <div className="flex items-center justify-center gap-1.5 pt-2 text-[11px] text-[#3D3230]/60 dark:text-[#A79895]">
-            <HeartHandshake className="w-3.5 h-3.5 text-[#6F7F62]" />
+          <div className="flex items-center justify-center gap-1.5 pt-2 text-[11px] text-[#3A2440]/60 dark:text-[#8E7A93]">
+            <HeartHandshake className="w-3.5 h-3.5 text-[#13806E]" />
             <span>{t('access.support_contact')}</span>
           </div>
         </div>

@@ -162,7 +162,7 @@ export const ContractionTimerSection: React.FC = () => {
     <div className="space-y-4">
       {/* Wake lock indicator */}
       {wakeLockActive && (
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#6F7F62] dark:text-[#A7B69B] font-medium bg-[#EEF3EA] dark:bg-[#1E281C] py-1 px-3 rounded-full mx-auto w-fit">
+        <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#13806E] dark:text-[#7FD6C2] font-medium bg-[#E3F7F2] dark:bg-[#10302A] py-1 px-3 rounded-full mx-auto w-fit">
           <Activity className="w-3.5 h-3.5 animate-pulse" />
           <span>Tela travada aberta durante a contagem</span>
         </div>
@@ -174,8 +174,8 @@ export const ContractionTimerSection: React.FC = () => {
           onClick={handleToggle}
           className={`relative w-48 h-48 rounded-full flex flex-col items-center justify-center transition-all duration-300 shadow-xl active:scale-95 ${
             isActive
-              ? 'bg-gradient-to-br from-[#8C4A3C] to-[#BA3B24] text-white scale-105 ring-8 ring-[#F3D6CB] animate-pulse'
-              : 'bg-gradient-to-br from-[#8C4A3C] to-[#A65D4F] text-white hover:brightness-105 hover:shadow-2xl'
+              ? 'bg-gradient-to-br from-[#C93468] to-[#BA3B24] text-white scale-105 ring-8 ring-[#FAD3E1] animate-pulse'
+              : 'bg-gradient-to-br from-[#C93468] to-[#D9578A] text-white hover:brightness-105 hover:shadow-2xl'
           }`}
         >
           <Timer className="w-8 h-8 mb-1 opacity-90" />
@@ -204,9 +204,9 @@ export const ContractionTimerSection: React.FC = () => {
       )}
 
       {isLaborLikely && (
-        <div className="p-4 rounded-2xl bg-[#EEF3EA] dark:bg-[#1C261A] border-2 border-[#6F7F62] text-[#2C3823] dark:text-[#D8E6D3] shadow-md animate-in fade-in">
+        <div className="p-4 rounded-2xl bg-[#E3F7F2] dark:bg-[#1C261A] border-2 border-[#13806E] text-[#2C3823] dark:text-[#D8E6D3] shadow-md animate-in fade-in">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="w-6 h-6 text-[#6F7F62] shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-6 h-6 text-[#13806E] shrink-0 mt-0.5" />
             <div>
               <h4 className="font-bold text-sm">Pode ser hora de ir para a maternidade!</h4>
               <p className="text-xs leading-relaxed mt-0.5 opacity-90">
@@ -218,15 +218,15 @@ export const ContractionTimerSection: React.FC = () => {
       )}
 
       {/* Last Hour Metrics Card */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs">
+      <div className="p-4 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs">
         <div className="flex items-center justify-between mb-2">
-          <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-[#3D3230]/70 dark:text-[#A79895]">
+          <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-[#3A2440]/70 dark:text-[#8E7A93]">
             Médias na última hora ({recentContractions.length} contrações)
           </h4>
           {contractions.length > 0 && (
             <button
               onClick={handleClear}
-              className="text-[11px] text-[#8C4A3C] hover:underline flex items-center gap-1 font-medium"
+              className="text-[11px] text-[#C93468] hover:underline flex items-center gap-1 font-medium"
             >
               <RotateCcw className="w-3 h-3" />
               Limpar
@@ -235,19 +235,19 @@ export const ContractionTimerSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-2 gap-3 text-center">
-          <div className="p-3 rounded-xl bg-[#FBF3EF] dark:bg-[#1E1817]">
-            <span className="text-[11px] text-[#3D3230]/70 dark:text-[#A79895] block">
+          <div className="p-3 rounded-xl bg-[#FFF6F9] dark:bg-[#1D1521]">
+            <span className="text-[11px] text-[#3A2440]/70 dark:text-[#8E7A93] block">
               Duração Média
             </span>
-            <span className="font-serif text-lg font-bold text-[#8C4A3C] dark:text-[#F3D6CB]">
+            <span className="font-serif text-lg font-bold text-[#C93468] dark:text-[#FAD3E1]">
               {avgDurationSecs > 0 ? `${avgDurationSecs}s` : '—'}
             </span>
           </div>
-          <div className="p-3 rounded-xl bg-[#FBF3EF] dark:bg-[#1E1817]">
-            <span className="text-[11px] text-[#3D3230]/70 dark:text-[#A79895] block">
+          <div className="p-3 rounded-xl bg-[#FFF6F9] dark:bg-[#1D1521]">
+            <span className="text-[11px] text-[#3A2440]/70 dark:text-[#8E7A93] block">
               Intervalo Médio
             </span>
-            <span className="font-serif text-lg font-bold text-[#8C4A3C] dark:text-[#F3D6CB]">
+            <span className="font-serif text-lg font-bold text-[#C93468] dark:text-[#FAD3E1]">
               {avgIntervalSecs > 0
                 ? `${Math.floor(avgIntervalSecs / 60)}m ${avgIntervalSecs % 60}s`
                 : '—'}
@@ -257,13 +257,13 @@ export const ContractionTimerSection: React.FC = () => {
       </div>
 
       {/* Contractions List */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs space-y-2">
-        <h4 className="font-serif font-bold text-sm text-[#3D3230] dark:text-[#F8ECE8] mb-1">
+      <div className="p-4 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs space-y-2">
+        <h4 className="font-serif font-bold text-sm text-[#3A2440] dark:text-[#FCEFF5] mb-1">
           Histórico Recente
         </h4>
 
         {contractions.length === 0 ? (
-          <p className="text-xs text-[#3D3230]/50 dark:text-[#A79895] py-4 text-center italic">
+          <p className="text-xs text-[#3A2440]/50 dark:text-[#8E7A93] py-4 text-center italic">
             Nenhuma contração registrada ainda. Quando sentir uma contração endurecer a barriga, toque no botão redondo acima.
           </p>
         ) : (
@@ -288,15 +288,15 @@ export const ContractionTimerSection: React.FC = () => {
               return (
                 <div
                   key={c.id}
-                  className="p-3 rounded-xl bg-[#FBF3EF]/60 dark:bg-[#1E1817] flex items-center justify-between text-xs border border-[#F3D6CB]/40 dark:border-[#382C29]"
+                  className="p-3 rounded-xl bg-[#FFF6F9]/60 dark:bg-[#1D1521] flex items-center justify-between text-xs border border-[#FAD3E1]/40 dark:border-[#3B2A3F]"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#8C4A3C]" />
-                    <span className="font-medium text-[#3D3230] dark:text-[#F8ECE8]">{timeStr}</span>
+                    <span className="w-2 h-2 rounded-full bg-[#C93468]" />
+                    <span className="font-medium text-[#3A2440] dark:text-[#FCEFF5]">{timeStr}</span>
                   </div>
-                  <div className="flex items-center gap-4 text-[#3D3230]/80 dark:text-[#D1C2BE]">
+                  <div className="flex items-center gap-4 text-[#3A2440]/80 dark:text-[#DCC9DD]">
                     <span>
-                      Duração: <strong className="text-[#8C4A3C]">{durationSecs}s</strong>
+                      Duração: <strong className="text-[#C93468]">{durationSecs}s</strong>
                     </span>
                     <span>
                       Intervalo: <strong>{intervalStr}</strong>

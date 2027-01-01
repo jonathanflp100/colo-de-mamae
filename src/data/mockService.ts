@@ -597,6 +597,10 @@ class MockService implements DataService {
   async resetPassword(_email: string): Promise<{ success: boolean; error: Error | null }> {
     return { success: true, error: null };
   }
+  async updatePassword(_newPassword: string): Promise<{ success: boolean; error: Error | null }> {
+    return { success: true, error: null };
+  }
+
 
   private async ensureDemoAccess(userId: string, email: string) {
     const rawProfiles = localStorage.getItem(STORAGE_PROFILES);

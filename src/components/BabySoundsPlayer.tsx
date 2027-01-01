@@ -92,7 +92,7 @@ export const BabySoundsPlayer: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Player Header Card */}
-      <div className="p-5 rounded-3xl bg-gradient-to-br from-[#8C4A3C] to-[#A65D4F] text-white shadow-md relative overflow-hidden">
+      <div className="p-5 rounded-3xl bg-gradient-to-br from-[#C93468] to-[#D9578A] text-white shadow-md relative overflow-hidden">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center">
@@ -126,7 +126,7 @@ export const BabySoundsPlayer: React.FC = () => {
 
           <button
             onClick={() => handleTogglePlay(selectedSound)}
-            className="w-14 h-14 rounded-full bg-white text-[#8C4A3C] flex items-center justify-center shadow-lg active:scale-95 hover:scale-105 transition"
+            className="w-14 h-14 rounded-full bg-white text-[#C93468] flex items-center justify-center shadow-lg active:scale-95 hover:scale-105 transition"
             aria-label={isPlaying ? 'Pausar som' : 'Tocar som'}
           >
             {isPlaying ? (
@@ -168,20 +168,20 @@ export const BabySoundsPlayer: React.FC = () => {
               onClick={() => handleTogglePlay(item.type)}
               className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between aspect-auto select-none ${
                 isThisPlaying
-                  ? 'bg-[#EEF3EA] dark:bg-[#1E281C] border-[#6F7F62] shadow-sm'
+                  ? 'bg-[#E3F7F2] dark:bg-[#10302A] border-[#13806E] shadow-sm'
                   : isThisSelected
-                  ? 'bg-white dark:bg-[#251E1C] border-[#8C4A3C] shadow-xs'
-                  : 'bg-white dark:bg-[#251E1C] border-[#F3D6CB]/80 dark:border-[#382C29]'
+                  ? 'bg-white dark:bg-[#251B29] border-[#C93468] shadow-xs'
+                  : 'bg-white dark:bg-[#251B29] border-[#FAD3E1]/80 dark:border-[#3B2A3F]'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
                 <div
                   className={`w-9 h-9 rounded-xl flex items-center justify-center ${
                     isThisPlaying
-                      ? 'bg-[#6F7F62] text-white animate-pulse'
+                      ? 'bg-[#13806E] text-white animate-pulse'
                       : isThisSelected
-                      ? 'bg-[#8C4A3C] text-white'
-                      : 'bg-[#FBF3EF] text-[#8C4A3C] dark:bg-[#342421]'
+                      ? 'bg-[#C93468] text-white'
+                      : 'bg-[#FFF6F9] text-[#C93468] dark:bg-[#35233A]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -192,10 +192,10 @@ export const BabySoundsPlayer: React.FC = () => {
               </div>
 
               <div>
-                <h5 className="font-serif font-bold text-xs text-[#3D3230] dark:text-[#F8ECE8]">
+                <h5 className="font-serif font-bold text-xs text-[#3A2440] dark:text-[#FCEFF5]">
                   {item.label}
                 </h5>
-                <p className="text-[10px] text-[#3D3230]/65 dark:text-[#A79895] leading-tight mt-0.5">
+                <p className="text-[10px] text-[#3A2440]/65 dark:text-[#8E7A93] leading-tight mt-0.5">
                   {item.desc}
                 </p>
               </div>
@@ -205,13 +205,13 @@ export const BabySoundsPlayer: React.FC = () => {
       </div>
 
       {/* Auto Shut-off Timer Selector */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs space-y-2">
+      <div className="p-4 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs space-y-2">
         <div className="flex items-center justify-between">
-          <span className="font-serif font-bold text-xs uppercase tracking-wider text-[#3D3230]/70 dark:text-[#A79895]">
+          <span className="font-serif font-bold text-xs uppercase tracking-wider text-[#3A2440]/70 dark:text-[#8E7A93]">
             Timer de Desligamento Automático
           </span>
           {timerMinutes > 0 && (
-            <span className="text-[11px] font-semibold text-[#8C4A3C] dark:text-[#F3D6CB]">
+            <span className="text-[11px] font-semibold text-[#C93468] dark:text-[#FAD3E1]">
               Desliga em {timerMinutes} min
             </span>
           )}
@@ -224,8 +224,8 @@ export const BabySoundsPlayer: React.FC = () => {
               onClick={() => handleTimerChange(mins)}
               className={`py-2 rounded-xl text-xs font-bold border transition ${
                 timerMinutes === mins
-                  ? 'border-[#8C4A3C] bg-[#8C4A3C] text-white shadow-xs'
-                  : 'border-[#F3D6CB]/70 text-[#3D3230]/70 dark:text-[#D1C2BE] hover:bg-[#FBF3EF]'
+                  ? 'border-[#C93468] bg-[#C93468] text-white shadow-xs'
+                  : 'border-[#FAD3E1]/70 text-[#3A2440]/70 dark:text-[#DCC9DD] hover:bg-[#FFF6F9]'
               }`}
             >
               {mins === 0 ? 'Sem fim' : `${mins}m`}

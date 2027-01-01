@@ -77,9 +77,9 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-black/65 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-lg bg-[#FFF9F8] dark:bg-[#1E1716] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border-2 border-[#B03622]">
+      <div className="w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-lg bg-[#FFF9F8] dark:bg-[#1E1622] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border-2 border-[#C62841]">
         {/* Alert Header */}
-        <div className="p-4 bg-[#B03622] text-white flex items-center justify-between shadow-sm">
+        <div className="p-4 bg-[#C62841] text-white flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
               <Siren className="w-6 h-6 text-white animate-pulse" />
@@ -103,14 +103,14 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
         </div>
 
         {/* Tab Switcher: "Na gestação" and "No bebê" */}
-        <div className="grid grid-cols-2 p-2 bg-[#FBEFEA] dark:bg-[#2A1D1A] border-b border-[#B03622]/20">
+        <div className="grid grid-cols-2 p-2 bg-[#FFEFF5] dark:bg-[#291A2A] border-b border-[#C62841]/20">
           <button
             type="button"
             onClick={() => setActiveTab('gestante')}
             className={`py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer ${
               activeTab === 'gestante'
-                ? 'bg-white dark:bg-[#1E1716] text-[#B03622] shadow-xs'
-                : 'text-[#3D3230]/75 dark:text-[#E0D0CC] hover:bg-white/40'
+                ? 'bg-white dark:bg-[#1E1622] text-[#C62841] shadow-xs'
+                : 'text-[#3A2440]/75 dark:text-[#EBD8E6] hover:bg-white/40'
             }`}
           >
             <HeartPulse className="w-4 h-4" />
@@ -122,8 +122,8 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
             onClick={() => setActiveTab('bebe')}
             className={`py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer ${
               activeTab === 'bebe'
-                ? 'bg-white dark:bg-[#1E1716] text-[#B03622] shadow-xs'
-                : 'text-[#3D3230]/75 dark:text-[#E0D0CC] hover:bg-white/40'
+                ? 'bg-white dark:bg-[#1E1622] text-[#C62841] shadow-xs'
+                : 'text-[#3A2440]/75 dark:text-[#EBD8E6] hover:bg-white/40'
             }`}
           >
             <Baby className="w-4 h-4" />
@@ -132,10 +132,10 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
         </div>
 
         {/* Scrollable Checklist */}
-        <div className="p-4 sm:p-5 space-y-3 overflow-y-auto flex-1 text-[#3D3230] dark:text-[#F3D6CB]">
+        <div className="p-4 sm:p-5 space-y-3 overflow-y-auto flex-1 text-[#3A2440] dark:text-[#FAD3E1]">
           {activeTab === 'gestante' ? (
             <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#B03622] mb-1">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C62841] mb-1">
                 <AlertTriangle className="w-4 h-4" />
                 <span>Sinais de Alerta Gestacional:</span>
               </div>
@@ -154,14 +154,14 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB] dark:border-[#382C29] flex items-start gap-3 shadow-xs"
+                  className="p-3 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1] dark:border-[#3B2A3F] flex items-start gap-3 shadow-xs"
                 >
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#B03622] mt-1.5 shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#C62841] mt-1.5 shrink-0" />
                   <div>
-                    <h4 className="font-bold text-xs sm:text-sm text-[#B03622] leading-tight">
+                    <h4 className="font-bold text-xs sm:text-sm text-[#C62841] leading-tight">
                       {item.title}
                     </h4>
-                    <p className="text-[11px] sm:text-xs text-[#3D3230]/80 dark:text-[#D1C2BE] mt-0.5 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-[#3A2440]/80 dark:text-[#DCC9DD] mt-0.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -170,7 +170,7 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
             </div>
           ) : (
             <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#B03622] mb-1">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C62841] mb-1">
                 <AlertTriangle className="w-4 h-4" />
                 <span>Sinais de Alerta no Recém-Nascido:</span>
               </div>
@@ -191,14 +191,14 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB] dark:border-[#382C29] flex items-start gap-3 shadow-xs"
+                  className="p-3 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1] dark:border-[#3B2A3F] flex items-start gap-3 shadow-xs"
                 >
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#B03622] mt-1.5 shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#C62841] mt-1.5 shrink-0" />
                   <div>
-                    <h4 className="font-bold text-xs sm:text-sm text-[#B03622] leading-tight">
+                    <h4 className="font-bold text-xs sm:text-sm text-[#C62841] leading-tight">
                       {item.title}
                     </h4>
-                    <p className="text-[11px] sm:text-xs text-[#3D3230]/80 dark:text-[#D1C2BE] mt-0.5 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-[#3A2440]/80 dark:text-[#DCC9DD] mt-0.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -209,12 +209,12 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
         </div>
 
         {/* Large Action Buttons */}
-        <div className="p-4 bg-white dark:bg-[#221918] border-t border-[#F3D6CB]/60 dark:border-[#382C29] space-y-2.5">
+        <div className="p-4 bg-white dark:bg-[#211822] border-t border-[#FAD3E1]/60 dark:border-[#3B2A3F] space-y-2.5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {/* Ligar para o SAMU 192 */}
             <a
               href="tel:192"
-              className="py-3 px-4 rounded-2xl bg-[#B03622] hover:bg-[#8F2B1A] text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-95 flex items-center justify-center gap-2 min-h-[48px]"
+              className="py-3 px-4 rounded-2xl bg-[#C62841] hover:bg-[#A01E33] text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-95 flex items-center justify-center gap-2 min-h-[48px]"
             >
               <PhoneCall className="w-5 h-5 animate-pulse" />
               <span>Ligar para o SAMU (192)</span>
@@ -227,7 +227,7 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
                 setEditingContacts(contacts);
                 setShowContactsModal(true);
               }}
-              className="py-3 px-4 rounded-2xl bg-[#FBEFEA] dark:bg-[#342421] border border-[#B03622]/40 text-[#B03622] dark:text-[#F3D6CB] text-xs sm:text-sm font-bold shadow-xs transition active:scale-95 cursor-pointer flex items-center justify-center gap-2 min-h-[48px]"
+              className="py-3 px-4 rounded-2xl bg-[#FFEFF5] dark:bg-[#35233A] border border-[#C62841]/40 text-[#C62841] dark:text-[#FAD3E1] text-xs sm:text-sm font-bold shadow-xs transition active:scale-95 cursor-pointer flex items-center justify-center gap-2 min-h-[48px]"
             >
               <Phone className="w-4 h-4" />
               <span>Meus contatos de saúde</span>
@@ -236,8 +236,8 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
 
           {/* Footer note */}
           <div className="pt-1 text-center">
-            <p className="text-[11px] text-[#3D3230]/65 dark:text-[#A79895] font-medium flex items-center justify-center gap-1">
-              <ShieldAlert className="w-3.5 h-3.5 text-[#B03622]" />
+            <p className="text-[11px] text-[#3A2440]/65 dark:text-[#8E7A93] font-medium flex items-center justify-center gap-1">
+              <ShieldAlert className="w-3.5 h-3.5 text-[#C62841]" />
               <span>Este app não substitui o atendimento médico.</span>
             </p>
           </div>
@@ -246,14 +246,14 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
         {/* Editable Health Contacts Modal */}
         {showContactsModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-            <div className="w-full max-w-sm rounded-3xl bg-[#FBF3EF] dark:bg-[#251E1C] p-5 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29] max-h-[88vh] overflow-y-auto flex flex-col">
+            <div className="w-full max-w-sm rounded-3xl bg-[#FFF6F9] dark:bg-[#251B29] p-5 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F] max-h-[88vh] overflow-y-auto flex flex-col">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-serif font-bold text-base text-[#8C4A3C] dark:text-[#F3D6CB]">
+                <h3 className="font-serif font-bold text-base text-[#C93468] dark:text-[#FAD3E1]">
                   Meus Contatos de Saúde
                 </h3>
                 <button
                   onClick={() => setShowContactsModal(false)}
-                  className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3D3230]/70 cursor-pointer"
+                  className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3A2440]/70 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -263,9 +263,9 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
                 {editingContacts.map((contact, index) => (
                   <div
                     key={index}
-                    className="p-3 rounded-2xl bg-white dark:bg-[#1E1817] border border-[#F3D6CB] dark:border-[#382C29] space-y-1.5"
+                    className="p-3 rounded-2xl bg-white dark:bg-[#1D1521] border border-[#FAD3E1] dark:border-[#3B2A3F] space-y-1.5"
                   >
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C4A3C] dark:text-[#F3D6CB]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#C93468] dark:text-[#FAD3E1]">
                       {contact.type}
                     </span>
                     <input
@@ -273,14 +273,14 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
                       value={contact.name}
                       onChange={(e) => handleContactChange(index, 'name', e.target.value)}
                       placeholder="Nome do profissional / local"
-                      className="w-full px-3 py-1.5 bg-[#FBF3EF] dark:bg-[#251E1C] rounded-lg text-xs font-semibold text-[#3D3230] dark:text-[#F8ECE8] focus:outline-none"
+                      className="w-full px-3 py-1.5 bg-[#FFF6F9] dark:bg-[#251B29] rounded-lg text-xs font-semibold text-[#3A2440] dark:text-[#FCEFF5] focus:outline-none"
                     />
                     <input
                       type="tel"
                       value={contact.phone}
                       onChange={(e) => handleContactChange(index, 'phone', e.target.value)}
                       placeholder="Telefone (com DDD)"
-                      className="w-full px-3 py-1.5 bg-[#FBF3EF] dark:bg-[#251E1C] rounded-lg text-xs text-[#3D3230] dark:text-[#F8ECE8] focus:outline-none"
+                      className="w-full px-3 py-1.5 bg-[#FFF6F9] dark:bg-[#251B29] rounded-lg text-xs text-[#3A2440] dark:text-[#FCEFF5] focus:outline-none"
                     />
                   </div>
                 ))}
@@ -290,14 +290,14 @@ export const WarningSignsModal: React.FC<WarningSignsModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowContactsModal(false)}
-                  className="flex-1 py-2.5 rounded-xl border border-[#F3D6CB] dark:border-[#382C29] text-xs font-semibold text-[#3D3230] dark:text-[#D1C2BE] cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl border border-[#FAD3E1] dark:border-[#3B2A3F] text-xs font-semibold text-[#3A2440] dark:text-[#DCC9DD] cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveContacts}
-                  className="flex-1 py-2.5 rounded-xl bg-[#8C4A3C] hover:bg-[#73392E] text-white text-xs font-semibold cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 rounded-xl bg-[#C93468] hover:bg-[#A2244F] text-white text-xs font-semibold cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>Salvar contatos</span>

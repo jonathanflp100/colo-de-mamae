@@ -119,7 +119,7 @@ export const AppointmentsSection: React.FC = () => {
     consulta: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300',
     exame: 'bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300',
     vacina: 'bg-purple-100 text-purple-800 dark:bg-purple-950/50 dark:text-purple-300',
-    ultrassom: 'bg-[#F3D6CB] text-[#8C4A3C] dark:bg-[#3E2925] dark:text-[#F3D6CB]',
+    ultrassom: 'bg-[#FAD3E1] text-[#C93468] dark:bg-[#3C253E] dark:text-[#FAD3E1]',
     outro: 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300',
   };
 
@@ -127,13 +127,13 @@ export const AppointmentsSection: React.FC = () => {
     <div className="space-y-4">
       {/* Header with Quick Add & Templates */}
       <div className="flex items-center justify-between">
-        <div className="flex p-1 rounded-2xl bg-[#FBF3EF] dark:bg-[#1E1817] border border-[#F3D6CB]/60 dark:border-[#382C29]">
+        <div className="flex p-1 rounded-2xl bg-[#FFF6F9] dark:bg-[#1D1521] border border-[#FAD3E1]/60 dark:border-[#3B2A3F]">
           <button
             onClick={() => setFilter('upcoming')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
               filter === 'upcoming'
-                ? 'bg-[#8C4A3C] text-white shadow-xs'
-                : 'text-[#3D3230]/70 dark:text-[#A79895]'
+                ? 'bg-[#C93468] text-white shadow-xs'
+                : 'text-[#3A2440]/70 dark:text-[#8E7A93]'
             }`}
           >
             Próximos ({upcomingList.length})
@@ -142,8 +142,8 @@ export const AppointmentsSection: React.FC = () => {
             onClick={() => setFilter('past')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
               filter === 'past'
-                ? 'bg-[#8C4A3C] text-white shadow-xs'
-                : 'text-[#3D3230]/70 dark:text-[#A79895]'
+                ? 'bg-[#C93468] text-white shadow-xs'
+                : 'text-[#3A2440]/70 dark:text-[#8E7A93]'
             }`}
           >
             Passados / Feitos ({pastList.length})
@@ -159,7 +159,7 @@ export const AppointmentsSection: React.FC = () => {
             setDateTime(d.toISOString().slice(0, 16));
             setIsModalOpen(true);
           }}
-          className="px-3 py-2 rounded-2xl bg-[#8C4A3C] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm hover:brightness-105 active:scale-95 transition"
+          className="px-3 py-2 rounded-2xl bg-[#C93468] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm hover:brightness-105 active:scale-95 transition"
         >
           <Plus className="w-4 h-4" />
           <span>Agendar</span>
@@ -167,10 +167,10 @@ export const AppointmentsSection: React.FC = () => {
       </div>
 
       {/* Modelos Prontos por Trimestre Toggle */}
-      <div className="rounded-2xl border border-[#F3D6CB]/70 dark:border-[#382C29] bg-white dark:bg-[#251E1C] overflow-hidden">
+      <div className="rounded-2xl border border-[#FAD3E1]/70 dark:border-[#3B2A3F] bg-white dark:bg-[#251B29] overflow-hidden">
         <button
           onClick={() => setShowTemplates(!showTemplates)}
-          className="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-[#8C4A3C] dark:text-[#F3D6CB] hover:bg-[#FBF3EF]/50 dark:hover:bg-[#1E1817]"
+          className="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-[#C93468] dark:text-[#FAD3E1] hover:bg-[#FFF6F9]/50 dark:hover:bg-[#1D1521]"
         >
           <span className="flex items-center gap-2">
             <Tag className="w-3.5 h-3.5" />
@@ -180,29 +180,29 @@ export const AppointmentsSection: React.FC = () => {
         </button>
 
         {showTemplates && (
-          <div className="p-3 bg-[#FBF3EF]/40 dark:bg-[#1E1817] border-t border-[#F3D6CB]/60 dark:border-[#382C29] space-y-3">
+          <div className="p-3 bg-[#FFF6F9]/40 dark:bg-[#1D1521] border-t border-[#FAD3E1]/60 dark:border-[#3B2A3F] space-y-3">
             {TRIMESTER_TEMPLATES.map((group) => (
               <div key={group.trimester}>
-                <span className="text-[11px] font-bold text-[#3D3230]/70 dark:text-[#A79895] uppercase tracking-wider block mb-1.5">
+                <span className="text-[11px] font-bold text-[#3A2440]/70 dark:text-[#8E7A93] uppercase tracking-wider block mb-1.5">
                   {group.trimester}
                 </span>
                 <div className="space-y-1.5">
                   {group.items.map((tmpl) => (
                     <div
                       key={tmpl.title}
-                      className="p-2.5 rounded-xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/60 dark:border-[#382C29] flex items-center justify-between gap-2"
+                      className="p-2.5 rounded-xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/60 dark:border-[#3B2A3F] flex items-center justify-between gap-2"
                     >
                       <div>
-                        <p className="text-xs font-semibold text-[#3D3230] dark:text-[#F8ECE8]">
+                        <p className="text-xs font-semibold text-[#3A2440] dark:text-[#FCEFF5]">
                           {tmpl.title}
                         </p>
-                        <p className="text-[10px] text-[#3D3230]/70 dark:text-[#A79895]">
+                        <p className="text-[10px] text-[#3A2440]/70 dark:text-[#8E7A93]">
                           {tmpl.notes}
                         </p>
                       </div>
                       <button
                         onClick={() => applyTemplate(tmpl)}
-                        className="px-2.5 py-1 rounded-lg bg-[#8C4A3C]/10 text-[#8C4A3C] dark:bg-[#8C4A3C]/30 dark:text-[#F3D6CB] text-[11px] font-bold shrink-0 hover:bg-[#8C4A3C] hover:text-white transition"
+                        className="px-2.5 py-1 rounded-lg bg-[#C93468]/10 text-[#C93468] dark:bg-[#C93468]/30 dark:text-[#FAD3E1] text-[11px] font-bold shrink-0 hover:bg-[#C93468] hover:text-white transition"
                       >
                         Usar
                       </button>
@@ -218,9 +218,9 @@ export const AppointmentsSection: React.FC = () => {
       {/* Appointments List */}
       <div className="space-y-2.5">
         {activeList.length === 0 ? (
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] text-center">
-            <Calendar className="w-8 h-8 mx-auto text-[#8C4A3C]/40 mb-2" />
-            <p className="text-xs text-[#3D3230]/60 dark:text-[#A79895]">
+          <div className="p-6 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] text-center">
+            <Calendar className="w-8 h-8 mx-auto text-[#C93468]/40 mb-2" />
+            <p className="text-xs text-[#3A2440]/60 dark:text-[#8E7A93]">
               Nenhum agendamento nesta lista. Use o botão acima para marcar ou adicionar um modelo.
             </p>
           </div>
@@ -235,8 +235,8 @@ export const AppointmentsSection: React.FC = () => {
                 key={apt.id}
                 className={`p-4 rounded-2xl border transition-all ${
                   apt.done
-                    ? 'bg-[#FBF3EF]/40 dark:bg-[#1E1817]/60 border-[#F3D6CB]/40 dark:border-[#382C29] opacity-75'
-                    : 'bg-white dark:bg-[#251E1C] border-[#F3D6CB]/80 dark:border-[#382C29] shadow-xs'
+                    ? 'bg-[#FFF6F9]/40 dark:bg-[#1D1521]/60 border-[#FAD3E1]/40 dark:border-[#3B2A3F] opacity-75'
+                    : 'bg-white dark:bg-[#251B29] border-[#FAD3E1]/80 dark:border-[#3B2A3F] shadow-xs'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -246,7 +246,7 @@ export const AppointmentsSection: React.FC = () => {
                       className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 transition ${
                         apt.done
                           ? 'bg-emerald-600 border-emerald-600 text-white'
-                          : 'border-[#8C4A3C]/60 hover:border-[#8C4A3C]'
+                          : 'border-[#C93468]/60 hover:border-[#C93468]'
                       }`}
                     >
                       {apt.done && <CheckCircle className="w-4 h-4 text-white" />}
@@ -260,20 +260,20 @@ export const AppointmentsSection: React.FC = () => {
                         >
                           {apt.kind}
                         </span>
-                        <span className="text-[11px] font-medium text-[#3D3230]/60 dark:text-[#A79895] flex items-center gap-1">
+                        <span className="text-[11px] font-medium text-[#3A2440]/60 dark:text-[#8E7A93] flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           {dateStr} às {timeStr}
                         </span>
                       </div>
                       <h4
-                        className={`text-sm font-bold text-[#3D3230] dark:text-[#F8ECE8] ${
+                        className={`text-sm font-bold text-[#3A2440] dark:text-[#FCEFF5] ${
                           apt.done ? 'line-through opacity-70' : ''
                         }`}
                       >
                         {apt.title}
                       </h4>
                       {apt.notes && (
-                        <p className="text-xs text-[#3D3230]/75 dark:text-[#D1C2BE] mt-1 leading-relaxed">
+                        <p className="text-xs text-[#3A2440]/75 dark:text-[#DCC9DD] mt-1 leading-relaxed">
                           {apt.notes}
                         </p>
                       )}
@@ -282,7 +282,7 @@ export const AppointmentsSection: React.FC = () => {
 
                   <button
                     onClick={() => handleDelete(apt.id)}
-                    className="p-1.5 rounded-lg text-[#3D3230]/30 hover:text-rose-600 dark:hover:text-rose-400 transition"
+                    className="p-1.5 rounded-lg text-[#3A2440]/30 hover:text-rose-600 dark:hover:text-rose-400 transition"
                     title="Excluir"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -297,14 +297,14 @@ export const AppointmentsSection: React.FC = () => {
       {/* New Appointment Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
-          <div className="w-full max-w-md bg-white dark:bg-[#251E1C] rounded-3xl p-6 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29]">
-            <h3 className="font-serif font-bold text-xl text-[#3D3230] dark:text-[#F8ECE8] mb-4">
+          <div className="w-full max-w-md bg-white dark:bg-[#251B29] rounded-3xl p-6 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F]">
+            <h3 className="font-serif font-bold text-xl text-[#3A2440] dark:text-[#FCEFF5] mb-4">
               Novo Agendamento
             </h3>
 
             <form onSubmit={handleSave} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-bold uppercase text-[#3D3230]/70 dark:text-[#A79895] mb-1">
+                <label className="block text-xs font-bold uppercase text-[#3A2440]/70 dark:text-[#8E7A93] mb-1">
                   Título *
                 </label>
                 <input
@@ -313,19 +313,19 @@ export const AppointmentsSection: React.FC = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Ex: Ultrassom Morfológico, Consulta Obstétrica..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#F3D6CB] dark:border-[#382C29] bg-[#FBF3EF]/40 dark:bg-[#1E1817] text-xs text-[#3D3230] dark:text-[#F8ECE8] focus:ring-2 focus:ring-[#8C4A3C]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#FAD3E1] dark:border-[#3B2A3F] bg-[#FFF6F9]/40 dark:bg-[#1D1521] text-xs text-[#3A2440] dark:text-[#FCEFF5] focus:ring-2 focus:ring-[#C93468]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-[#3D3230]/70 dark:text-[#A79895] mb-1">
+                  <label className="block text-xs font-bold uppercase text-[#3A2440]/70 dark:text-[#8E7A93] mb-1">
                     Tipo
                   </label>
                   <select
                     value={kind}
                     onChange={(e) => setKind(e.target.value as AppointmentKind)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#F3D6CB] dark:border-[#382C29] bg-[#FBF3EF]/40 dark:bg-[#1E1817] text-xs text-[#3D3230] dark:text-[#F8ECE8]"
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#FAD3E1] dark:border-[#3B2A3F] bg-[#FFF6F9]/40 dark:bg-[#1D1521] text-xs text-[#3A2440] dark:text-[#FCEFF5]"
                   >
                     <option value="consulta">Consulta</option>
                     <option value="ultrassom">Ultrassom</option>
@@ -336,7 +336,7 @@ export const AppointmentsSection: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-[#3D3230]/70 dark:text-[#A79895] mb-1">
+                  <label className="block text-xs font-bold uppercase text-[#3A2440]/70 dark:text-[#8E7A93] mb-1">
                     Data e Hora *
                   </label>
                   <input
@@ -344,13 +344,13 @@ export const AppointmentsSection: React.FC = () => {
                     required
                     value={dateTime}
                     onChange={(e) => setDateTime(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#F3D6CB] dark:border-[#382C29] bg-[#FBF3EF]/40 dark:bg-[#1E1817] text-xs text-[#3D3230] dark:text-[#F8ECE8]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#FAD3E1] dark:border-[#3B2A3F] bg-[#FFF6F9]/40 dark:bg-[#1D1521] text-xs text-[#3A2440] dark:text-[#FCEFF5]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-[#3D3230]/70 dark:text-[#A79895] mb-1">
+                <label className="block text-xs font-bold uppercase text-[#3A2440]/70 dark:text-[#8E7A93] mb-1">
                   Anotações / Recomendações
                 </label>
                 <textarea
@@ -358,7 +358,7 @@ export const AppointmentsSection: React.FC = () => {
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Ex: Levar cartão do pré-natal, jejum de 8h..."
                   rows={2}
-                  className="w-full px-3 py-2 rounded-xl border border-[#F3D6CB] dark:border-[#382C29] bg-[#FBF3EF]/40 dark:bg-[#1E1817] text-xs text-[#3D3230] dark:text-[#F8ECE8]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#FAD3E1] dark:border-[#3B2A3F] bg-[#FFF6F9]/40 dark:bg-[#1D1521] text-xs text-[#3A2440] dark:text-[#FCEFF5]"
                 />
               </div>
 
@@ -366,14 +366,14 @@ export const AppointmentsSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="flex-1 py-2.5 rounded-xl border border-[#F3D6CB] dark:border-[#382C29] text-xs font-bold text-[#3D3230]/70 dark:text-[#D1C2BE]"
+                  className="flex-1 py-2.5 rounded-xl border border-[#FAD3E1] dark:border-[#3B2A3F] text-xs font-bold text-[#3A2440]/70 dark:text-[#DCC9DD]"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 py-2.5 rounded-xl bg-[#8C4A3C] text-white text-xs font-bold shadow-md hover:brightness-105"
+                  className="flex-1 py-2.5 rounded-xl bg-[#C93468] text-white text-xs font-bold shadow-md hover:brightness-105"
                 >
                   {saving ? 'Salvando...' : 'Salvar'}
                 </button>

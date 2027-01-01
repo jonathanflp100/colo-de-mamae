@@ -254,15 +254,15 @@ export const TurmaPage: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col relative pb-24 animate-in fade-in duration-200">
       {/* 1. Header with Turma info, Notifications, and DMs */}
-      <div className="p-4 bg-white dark:bg-[#251E1C] border-b border-[#F3D6CB]/70 dark:border-[#382C29] flex items-center justify-between gap-3 shadow-xs">
+      <div className="p-4 bg-white dark:bg-[#251B29] border-b border-[#FAD3E1]/70 dark:border-[#3B2A3F] flex items-center justify-between gap-3 shadow-xs">
         <div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#6F7F62]" />
-            <h2 className="font-serif font-bold text-lg text-[#8C4A3C] dark:text-[#F3D6CB] leading-tight">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#13806E]" />
+            <h2 className="font-serif font-bold text-lg text-[#C93468] dark:text-[#FAD3E1] leading-tight">
               {turma?.label || 'Sua Turma'}
             </h2>
           </div>
-          <p className="text-xs text-[#3D3230]/70 dark:text-[#D1C2BE]">
+          <p className="text-xs text-[#3A2440]/70 dark:text-[#DCC9DD]">
             {turma?.mothers_count || 128} mães acolhidas no mesmo mês
           </p>
         </div>
@@ -277,7 +277,7 @@ export const TurmaPage: React.FC = () => {
               setIsDmOpen(true);
             }}
             aria-label="Mensagens privadas"
-            className="w-10 h-10 rounded-2xl bg-[#FBEFEA] dark:bg-[#342421] text-[#8C4A3C] dark:text-[#F3D6CB] flex items-center justify-center hover:bg-[#F3D6CB]/60 transition active:scale-95 cursor-pointer shadow-xs relative"
+            className="w-10 h-10 rounded-2xl bg-[#FFEFF5] dark:bg-[#35233A] text-[#C93468] dark:text-[#FAD3E1] flex items-center justify-center hover:bg-[#FAD3E1]/60 transition active:scale-95 cursor-pointer shadow-xs relative"
           >
             <MessageSquare className="w-4 h-4" />
           </button>
@@ -287,11 +287,11 @@ export const TurmaPage: React.FC = () => {
             type="button"
             onClick={() => setIsNotificationsOpen(true)}
             aria-label="Notificações"
-            className="w-10 h-10 rounded-2xl bg-[#FBEFEA] dark:bg-[#342421] text-[#8C4A3C] dark:text-[#F3D6CB] flex items-center justify-center hover:bg-[#F3D6CB]/60 transition active:scale-95 cursor-pointer shadow-xs relative"
+            className="w-10 h-10 rounded-2xl bg-[#FFEFF5] dark:bg-[#35233A] text-[#C93468] dark:text-[#FAD3E1] flex items-center justify-center hover:bg-[#FAD3E1]/60 transition active:scale-95 cursor-pointer shadow-xs relative"
           >
             <Bell className="w-4 h-4" />
             {unreadNotifCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#B03622] text-white text-[9px] font-bold flex items-center justify-center animate-pulse">
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C62841] text-white text-[9px] font-bold flex items-center justify-center animate-pulse">
                 {unreadNotifCount}
               </span>
             )}
@@ -300,14 +300,14 @@ export const TurmaPage: React.FC = () => {
       </div>
 
       {/* Top 2 Tabs Switcher: "Minha Turma" vs "Madrugada 🌙" */}
-      <div className="grid grid-cols-2 p-2 bg-[#FBF3EF] dark:bg-[#1A1514] border-b border-[#F3D6CB]/50 dark:border-[#382C29]">
+      <div className="grid grid-cols-2 p-2 bg-[#FFF6F9] dark:bg-[#181220] border-b border-[#FAD3E1]/50 dark:border-[#3B2A3F]">
         <button
           type="button"
           onClick={() => setActiveMainTab('feed')}
           className={`py-2 px-3 rounded-2xl text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer ${
             activeMainTab === 'feed'
-              ? 'bg-[#8C4A3C] text-white shadow-xs'
-              : 'text-[#3D3230]/75 dark:text-[#D1C2BE] hover:bg-black/5 dark:hover:bg-white/5'
+              ? 'bg-[#C93468] text-white shadow-xs'
+              : 'text-[#3A2440]/75 dark:text-[#DCC9DD] hover:bg-black/5 dark:hover:bg-white/5'
           }`}
         >
           <Users className="w-4 h-4" />
@@ -320,7 +320,7 @@ export const TurmaPage: React.FC = () => {
           className={`py-2 px-3 rounded-2xl text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer ${
             activeMainTab === 'night'
               ? 'bg-[#2E2038] text-[#EADBFA] shadow-xs'
-              : 'text-[#3D3230]/75 dark:text-[#D1C2BE] hover:bg-black/5 dark:hover:bg-white/5'
+              : 'text-[#3A2440]/75 dark:text-[#DCC9DD] hover:bg-black/5 dark:hover:bg-white/5'
           }`}
         >
           <Moon className="w-4 h-4 text-[#D8B4FE]" />
@@ -333,25 +333,25 @@ export const TurmaPage: React.FC = () => {
         <div className="p-4 space-y-4 flex-1">
           {/* Question of the Day Highlight Banner */}
           {questionOfDay && (
-            <div className="p-4 rounded-3xl bg-gradient-to-r from-[#FBEFEA] to-[#F3D6CB]/50 dark:from-[#2B1F1C] dark:to-[#382824] border border-[#F3D6CB] dark:border-[#422C28] shadow-xs">
+            <div className="p-4 rounded-3xl bg-gradient-to-r from-[#FFEFF5] to-[#FAD3E1]/50 dark:from-[#2C1F31] dark:to-[#362438] border border-[#FAD3E1] dark:border-[#452E4A] shadow-xs">
               <div className="flex items-center justify-between mb-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#8C4A3C] text-white text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#C93468] text-white text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
                   <Sparkles className="w-3 h-3" />
                   Pergunta do Dia
                 </span>
-                <span className="text-[11px] text-[#8C4A3C] dark:text-[#F3D6CB] font-semibold">
+                <span className="text-[11px] text-[#C93468] dark:text-[#FAD3E1] font-semibold">
                   {questionOfDay.comment_count} respostas
                 </span>
               </div>
 
-              <p className="font-serif font-bold text-sm sm:text-base text-[#3D3230] dark:text-[#F8ECE8] leading-snug mb-3">
+              <p className="font-serif font-bold text-sm sm:text-base text-[#3A2440] dark:text-[#FCEFF5] leading-snug mb-3">
                 "{questionOfDay.body}"
               </p>
 
               <button
                 type="button"
                 onClick={() => setSelectedPost(questionOfDay)}
-                className="w-full py-2.5 px-3 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB] dark:border-[#422C28] text-[#8C4A3C] dark:text-[#F3D6CB] font-semibold text-xs shadow-xs hover:bg-[#FBEFEA] transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 px-3 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1] dark:border-[#452E4A] text-[#C93468] dark:text-[#FAD3E1] font-semibold text-xs shadow-xs hover:bg-[#FFEFF5] transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>Responder na pergunta do dia</span>
@@ -374,8 +374,8 @@ export const TurmaPage: React.FC = () => {
                 onClick={() => setSelectedTopic(chip.id as any)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                   selectedTopic === chip.id
-                    ? 'bg-[#8C4A3C] text-white shadow-xs'
-                    : 'bg-white dark:bg-[#251E1C] text-[#3D3230]/75 dark:text-[#D1C2BE] border border-[#F3D6CB]/60 dark:border-[#382C29] hover:bg-[#FBEFEA]'
+                    ? 'bg-[#C93468] text-white shadow-xs'
+                    : 'bg-white dark:bg-[#251B29] text-[#3A2440]/75 dark:text-[#DCC9DD] border border-[#FAD3E1]/60 dark:border-[#3B2A3F] hover:bg-[#FFEFF5]'
                 }`}
               >
                 {chip.label}
@@ -385,28 +385,28 @@ export const TurmaPage: React.FC = () => {
 
           {/* Community Rules Link */}
           <div className="flex items-center justify-between px-1 text-xs">
-            <span className="text-[11px] text-[#3D3230]/60 dark:text-[#A79895]">
+            <span className="text-[11px] text-[#3A2440]/60 dark:text-[#8E7A93]">
               Espaço anônimo & protegido
             </span>
             <button
               type="button"
               onClick={() => setIsRulesOpen(true)}
-              className="text-[11px] text-[#8C4A3C] dark:text-[#F3D6CB] font-semibold underline underline-offset-2 flex items-center gap-1 cursor-pointer"
+              className="text-[11px] text-[#C93468] dark:text-[#FAD3E1] font-semibold underline underline-offset-2 flex items-center gap-1 cursor-pointer"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#6F7F62]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#13806E]" />
               <span>Regras da comunidade</span>
             </button>
           </div>
 
           {/* Posts List */}
           {loadingPosts ? (
-            <div className="text-center py-16 text-[#8C4A3C]">
+            <div className="text-center py-16 text-[#C93468]">
               <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2" />
               <p className="text-xs">Carregando conversas da sua turma...</p>
             </div>
           ) : posts.length === 0 ? (
-            <div className="p-8 rounded-3xl bg-white dark:bg-[#251E1C] text-center text-[#3D3230]/65 dark:text-[#A79895] space-y-2">
-              <Sparkles className="w-8 h-8 mx-auto text-[#F3D6CB]" />
+            <div className="p-8 rounded-3xl bg-white dark:bg-[#251B29] text-center text-[#3A2440]/65 dark:text-[#8E7A93] space-y-2">
+              <Sparkles className="w-8 h-8 mx-auto text-[#FAD3E1]" />
               <p className="font-semibold text-sm">Nenhuma postagem neste assunto ainda.</p>
               <p className="text-xs">Seja a primeira mamãe a compartilhar com sua turma!</p>
             </div>
@@ -419,7 +419,7 @@ export const TurmaPage: React.FC = () => {
                 return (
                   <div
                     key={post.id}
-                    className="p-4 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs space-y-2.5 transition"
+                    className="p-4 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs space-y-2.5 transition"
                   >
                     {/* Post Top Row */}
                     <div className="flex items-center justify-between">
@@ -441,10 +441,10 @@ export const TurmaPage: React.FC = () => {
                           {avatar.initial}
                         </div>
                         <div>
-                          <h4 className="font-serif font-bold text-xs sm:text-sm text-[#3D3230] dark:text-[#F8ECE8]">
+                          <h4 className="font-serif font-bold text-xs sm:text-sm text-[#3A2440] dark:text-[#FCEFF5]">
                             {post.author_nickname}
                           </h4>
-                          <span className="text-[10px] text-[#3D3230]/50 dark:text-[#A79895]">
+                          <span className="text-[10px] text-[#3A2440]/50 dark:text-[#8E7A93]">
                             {new Date(post.created_at).toLocaleDateString()}
                           </span>
                         </div>
@@ -452,7 +452,7 @@ export const TurmaPage: React.FC = () => {
 
                       {/* Topic Badge & Options Menu */}
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-bold capitalize px-2 py-0.5 rounded-lg bg-[#FBEFEA] dark:bg-[#322320] text-[#8C4A3C] dark:text-[#F3D6CB]">
+                        <span className="text-[10px] font-bold capitalize px-2 py-0.5 rounded-lg bg-[#FFEFF5] dark:bg-[#33223A] text-[#C93468] dark:text-[#FAD3E1]">
                           {post.topic}
                         </span>
 
@@ -460,13 +460,13 @@ export const TurmaPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setActiveMenuId(activeMenuId === post.id ? null : post.id)}
-                            className="w-7 h-7 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3D3230]/60 cursor-pointer"
+                            className="w-7 h-7 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3A2440]/60 cursor-pointer"
                           >
                             <MoreVertical className="w-4 h-4" />
                           </button>
 
                           {activeMenuId === post.id && (
-                            <div className="absolute right-0 top-8 w-44 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB] dark:border-[#382C29] p-1.5 shadow-xl z-20 text-xs">
+                            <div className="absolute right-0 top-8 w-44 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1] dark:border-[#3B2A3F] p-1.5 shadow-xl z-20 text-xs">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -478,7 +478,7 @@ export const TurmaPage: React.FC = () => {
                                     nickname: post.author_nickname,
                                   });
                                 }}
-                                className="w-full flex items-center gap-2 p-2 rounded-xl text-left hover:bg-[#FBEFEA] text-[#B03622] cursor-pointer"
+                                className="w-full flex items-center gap-2 p-2 rounded-xl text-left hover:bg-[#FFEFF5] text-[#C62841] cursor-pointer"
                               >
                                 <Flag className="w-3.5 h-3.5" />
                                 <span>Denunciar post</span>
@@ -490,7 +490,7 @@ export const TurmaPage: React.FC = () => {
                                     setActiveMenuId(null);
                                     handleBlockUser(post.author_id);
                                   }}
-                                  className="w-full flex items-center gap-2 p-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-[#3D3230] dark:text-[#E0D0CC] cursor-pointer"
+                                  className="w-full flex items-center gap-2 p-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-[#3A2440] dark:text-[#EBD8E6] cursor-pointer"
                                 >
                                   <ShieldOff className="w-3.5 h-3.5" />
                                   <span>Bloquear esta mãe</span>
@@ -504,7 +504,7 @@ export const TurmaPage: React.FC = () => {
 
                     {/* Post Content with "Ver mais" if needed */}
                     <p
-                      className={`text-xs sm:text-sm text-[#3D3230]/90 dark:text-[#E0D0CC] leading-relaxed whitespace-pre-wrap ${
+                      className={`text-xs sm:text-sm text-[#3A2440]/90 dark:text-[#EBD8E6] leading-relaxed whitespace-pre-wrap ${
                         !isExpanded ? 'line-clamp-5' : ''
                       }`}
                     >
@@ -520,18 +520,18 @@ export const TurmaPage: React.FC = () => {
                           else updated.add(post.id);
                           setExpandedPostIds(updated);
                         }}
-                        className="text-[11px] text-[#8C4A3C] dark:text-[#F3D6CB] font-semibold underline underline-offset-2 cursor-pointer"
+                        className="text-[11px] text-[#C93468] dark:text-[#FAD3E1] font-semibold underline underline-offset-2 cursor-pointer"
                       >
                         {isExpanded ? 'Ver menos' : 'Ver mais'}
                       </button>
                     )}
 
                     {/* Post Bottom Row: Reply Button */}
-                    <div className="pt-2 border-t border-[#F3D6CB]/40 dark:border-[#382C29] flex items-center justify-between">
+                    <div className="pt-2 border-t border-[#FAD3E1]/40 dark:border-[#3B2A3F] flex items-center justify-between">
                       <button
                         type="button"
                         onClick={() => setSelectedPost(post)}
-                        className="flex items-center gap-1.5 text-xs font-semibold text-[#8C4A3C] dark:text-[#F3D6CB] hover:underline cursor-pointer"
+                        className="flex items-center gap-1.5 text-xs font-semibold text-[#C93468] dark:text-[#FAD3E1] hover:underline cursor-pointer"
                       >
                         <MessageCircle className="w-4 h-4" />
                         <span>
@@ -541,7 +541,7 @@ export const TurmaPage: React.FC = () => {
                         </span>
                       </button>
 
-                      <span className="text-[10px] text-[#6F7F62] dark:text-[#A7B69B] font-medium">
+                      <span className="text-[10px] text-[#13806E] dark:text-[#7FD6C2] font-medium">
                         Toque para conversar
                       </span>
                     </div>
@@ -555,7 +555,7 @@ export const TurmaPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleLoadMore}
-                    className="py-2.5 px-4 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB] text-[#8C4A3C] dark:text-[#F3D6CB] text-xs font-semibold shadow-xs hover:bg-[#FBEFEA] cursor-pointer"
+                    className="py-2.5 px-4 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1] text-[#C93468] dark:text-[#FAD3E1] text-xs font-semibold shadow-xs hover:bg-[#FFEFF5] cursor-pointer"
                   >
                     Carregar mais conversas
                   </button>
@@ -568,7 +568,7 @@ export const TurmaPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsNewPostOpen(true)}
-            className="fixed bottom-22 right-5 z-40 px-4 py-3 rounded-full bg-[#8C4A3C] hover:bg-[#73392E] text-white font-bold text-xs sm:text-sm shadow-xl flex items-center gap-2 transition active:scale-95 cursor-pointer border border-white/20"
+            className="fixed bottom-22 right-5 z-40 px-4 py-3 rounded-full bg-[#C93468] hover:bg-[#A2244F] text-white font-bold text-xs sm:text-sm shadow-xl flex items-center gap-2 transition active:scale-95 cursor-pointer border border-white/20"
           >
             <Plus className="w-5 h-5" />
             <span>Perguntar</span>
@@ -594,7 +594,7 @@ export const TurmaPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveMainTab('feed')}
-                className="py-3 px-6 rounded-2xl bg-[#8C4A3C] text-white font-semibold text-xs shadow-md cursor-pointer hover:bg-[#73392E] transition active:scale-95"
+                className="py-3 px-6 rounded-2xl bg-[#C93468] text-white font-semibold text-xs shadow-md cursor-pointer hover:bg-[#A2244F] transition active:scale-95"
               >
                 Voltar para o Feed da Turma
               </button>
@@ -655,7 +655,7 @@ export const TurmaPage: React.FC = () => {
 
               {/* Night Room Error */}
               {nightError && (
-                <div className="p-2 bg-[#B03622]/20 border-t border-[#B03622]/40 text-[#FCA5A5] text-[11px] text-center">
+                <div className="p-2 bg-[#C62841]/20 border-t border-[#C62841]/40 text-[#FCA5A5] text-[11px] text-center">
                   {nightError}
                 </div>
               )}

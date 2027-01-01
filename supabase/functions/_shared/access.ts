@@ -23,19 +23,52 @@ export function accessUntilFrom(purchaseDate?: string | number | null): string {
 /** Grava a compra e atualiza o acesso da mãe com esse e-mail (se já tiver conta). */
 export async function grantAccess(params: {
   email: string;
-  source: 'kiwify' | 'hotmart' | 'lemonsqueezy';
+  source: 'kiwify' | 'hotmart' | 'lemonsqueezy' | 'wiven';
   externalId: string;
   status: EntitlementStatus;
   accessUntil: string | null;
   product?: string | null;
   raw?: unknown;
 }) {
-  const { error } = await adminClient().rpc('grant_access', {
+  const client = adminClient();
+  let accessUntil = params.accessUntil;
+
+  // Renovação antecipada: se ela ainda tem dias de acesso, o novo ano começa
+  // quando o atual termina (ninguém perde dias por renovar antes).
+  // Reenvio do mesmo webhook não soma de novo: só vale para compra nova.
+  if (params.status === 'active' && accessUntil) {
+    const email = params.email.trim().toLowerCase();
+    const { data: same } = await client
+      .from('entitlements')
+      .select('access_until')
+      .eq('source', params.source)
+      .eq('external_id', params.externalId)
+      .maybeSingle();
+    if (same?.access_until) {
+      accessUntil = same.access_until;
+    } else {
+      const { data: current } = await client
+        .from('entitlements')
+        .select('access_until')
+        .eq('email', email)
+        .eq('status', 'active')
+        .order('access_until', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      const currentUntil = current?.access_until ? new Date(current.access_until).getTime() : 0;
+      const purchaseStart = new Date(accessUntil).getTime() - ACCESS_DAYS * 86400000;
+      if (currentUntil > purchaseStart) {
+        accessUntil = new Date(currentUntil + ACCESS_DAYS * 86400000).toISOString();
+      }
+    }
+  }
+
+  const { error } = await client.rpc('grant_access', {
     p_email: params.email,
     p_source: params.source,
     p_external_id: params.externalId,
     p_status: params.status,
-    p_access_until: params.accessUntil,
+    p_access_until: accessUntil,
     p_product: params.product ?? null,
     p_raw: params.raw ?? null,
   });

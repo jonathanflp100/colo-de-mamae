@@ -163,9 +163,9 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-black/65 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full h-full sm:h-[88vh] sm:max-w-md bg-[#FBF3EF] dark:bg-[#1E1817] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[#F3D6CB] dark:border-[#382C29]">
+      <div className="w-full h-full sm:h-[88vh] sm:max-w-md bg-[#FFF6F9] dark:bg-[#1D1521] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[#FAD3E1] dark:border-[#3B2A3F]">
         {/* Header */}
-        <div className="p-3.5 bg-white dark:bg-[#251E1C] border-b border-[#F3D6CB]/70 dark:border-[#382C29] flex items-center justify-between gap-3">
+        <div className="p-3.5 bg-white dark:bg-[#251B29] border-b border-[#FAD3E1]/70 dark:border-[#3B2A3F] flex items-center justify-between gap-3">
           {activeThread ? (
             <div className="flex items-center gap-2.5 min-w-0">
               <button
@@ -174,7 +174,7 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
                   setActiveThread(null);
                   loadThreads();
                 }}
-                className="w-8 h-8 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#8C4A3C] dark:text-[#F3D6CB] cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#C93468] dark:text-[#FAD3E1] cursor-pointer shrink-0"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -190,20 +190,20 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
                 );
               })()}
               <div className="truncate">
-                <h4 className="font-serif font-bold text-sm text-[#3D3230] dark:text-[#F8ECE8] truncate leading-tight">
+                <h4 className="font-serif font-bold text-sm text-[#3A2440] dark:text-[#FCEFF5] truncate leading-tight">
                   {activeThread.other_user_nickname}
                 </h4>
-                <span className="text-[10px] text-[#6F7F62] dark:text-[#A7B69B] font-medium">
+                <span className="text-[10px] text-[#13806E] dark:text-[#7FD6C2] font-medium">
                   Conversa privada e anônima
                 </span>
               </div>
             </div>
           ) : (
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-[#FBEFEA] dark:bg-[#342421] text-[#8C4A3C] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-[#FFEFF5] dark:bg-[#35233A] text-[#C93468] flex items-center justify-center">
                 <MessageSquare className="w-4 h-4" />
               </div>
-              <h3 className="font-serif font-bold text-base text-[#8C4A3C] dark:text-[#F3D6CB]">
+              <h3 className="font-serif font-bold text-base text-[#C93468] dark:text-[#FAD3E1]">
                 Mensagens Privadas
               </h3>
             </div>
@@ -215,20 +215,20 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowMenu(!showMenu)}
-                  className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3D3230]/70 cursor-pointer"
+                  className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3A2440]/70 cursor-pointer"
                 >
                   <MoreVertical className="w-4 h-4" />
                 </button>
 
                 {showMenu && (
-                  <div className="absolute right-0 top-9 w-44 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB] dark:border-[#382C29] p-1.5 shadow-xl z-20 text-xs animate-in fade-in duration-100">
+                  <div className="absolute right-0 top-9 w-44 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1] dark:border-[#3B2A3F] p-1.5 shadow-xl z-20 text-xs animate-in fade-in duration-100">
                     <button
                       type="button"
                       onClick={() => {
                         setShowMenu(false);
                         onReport('user', activeThread.other_user_id || '', activeThread.other_user_nickname);
                       }}
-                      className="w-full flex items-center gap-2 p-2 rounded-xl text-left hover:bg-[#FBEFEA] text-[#B03622] cursor-pointer"
+                      className="w-full flex items-center gap-2 p-2 rounded-xl text-left hover:bg-[#FFEFF5] text-[#C62841] cursor-pointer"
                     >
                       <Flag className="w-3.5 h-3.5" />
                       <span>Denunciar mãe</span>
@@ -243,7 +243,7 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
                           loadThreads();
                         }
                       }}
-                      className="w-full flex items-center gap-2 p-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-[#3D3230] dark:text-[#E0D0CC] cursor-pointer"
+                      className="w-full flex items-center gap-2 p-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-[#3A2440] dark:text-[#EBD8E6] cursor-pointer"
                     >
                       <ShieldOff className="w-3.5 h-3.5" />
                       <span>Bloquear mãe</span>
@@ -255,7 +255,7 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
 
             <button
               onClick={onClose}
-              className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3D3230]/70 cursor-pointer"
+              className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3A2440]/70 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -263,8 +263,8 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
         </div>
 
         {/* Security Warning Banner (Strictly fixed) */}
-        <div className="px-4 py-2 bg-[#FBEFEA] dark:bg-[#2B1F1C] border-b border-[#F3D6CB] dark:border-[#422C28] flex items-center gap-2 text-[11px] text-[#8C4A3C] dark:text-[#F3D6CB] font-medium leading-tight">
-          <ShieldAlert className="w-4 h-4 shrink-0 text-[#8C4A3C]" />
+        <div className="px-4 py-2 bg-[#FFEFF5] dark:bg-[#2C1F31] border-b border-[#FAD3E1] dark:border-[#452E4A] flex items-center gap-2 text-[11px] text-[#C93468] dark:text-[#FAD3E1] font-medium leading-tight">
+          <ShieldAlert className="w-4 h-4 shrink-0 text-[#C93468]" />
           <span>
             Por segurança, não é possível enviar links, telefones ou Pix. Nunca envie dinheiro para ninguém.
           </span>
@@ -275,13 +275,13 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
           // THREADS LIST
           <div className="flex-1 overflow-y-auto p-3 space-y-2 text-xs">
             {loadingThreads ? (
-              <div className="text-center py-12 text-[#8C4A3C]">
+              <div className="text-center py-12 text-[#C93468]">
                 <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2" />
                 <p>Carregando conversas...</p>
               </div>
             ) : threads.length === 0 ? (
-              <div className="text-center py-16 text-[#3D3230]/65 dark:text-[#A79895] space-y-2">
-                <Lock className="w-8 h-8 mx-auto text-[#F3D6CB]" />
+              <div className="text-center py-16 text-[#3A2440]/65 dark:text-[#8E7A93] space-y-2">
+                <Lock className="w-8 h-8 mx-auto text-[#FAD3E1]" />
                 <p className="font-semibold text-sm">Nenhuma conversa privada aberta</p>
                 <p className="text-[11px] max-w-xs mx-auto leading-relaxed">
                   Para conversar com outra mãe da sua turma, toque no apelido dela em qualquer postagem.
@@ -296,7 +296,7 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
                   <div
                     key={thread.id}
                     onClick={() => setActiveThread(thread)}
-                    className="p-3 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/60 dark:border-[#382C29] flex items-center justify-between gap-3 hover:border-[#8C4A3C]/40 transition cursor-pointer shadow-xs"
+                    className="p-3 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/60 dark:border-[#3B2A3F] flex items-center justify-between gap-3 hover:border-[#C93468]/40 transition cursor-pointer shadow-xs"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div
@@ -306,17 +306,17 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
                         {av.initial}
                       </div>
                       <div className="truncate">
-                        <h4 className="font-serif font-bold text-xs sm:text-sm text-[#3D3230] dark:text-[#F8ECE8] truncate">
+                        <h4 className="font-serif font-bold text-xs sm:text-sm text-[#3A2440] dark:text-[#FCEFF5] truncate">
                           {thread.other_user_nickname}
                         </h4>
-                        <p className="text-[11px] text-[#3D3230]/65 dark:text-[#D1C2BE] truncate mt-0.5">
+                        <p className="text-[11px] text-[#3A2440]/65 dark:text-[#DCC9DD] truncate mt-0.5">
                           {thread.last_message_preview || 'Nova conversa iniciada'}
                         </p>
                       </div>
                     </div>
 
                     {hasUnread && (
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#8C4A3C] shrink-0" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#C93468] shrink-0" />
                     )}
                   </div>
                 );
@@ -325,18 +325,18 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
           </div>
         ) : (
           // CONVERSATION VIEW
-          <div className="flex-1 flex flex-col overflow-hidden bg-[#FAF6F3] dark:bg-[#161211]">
+          <div className="flex-1 flex flex-col overflow-hidden bg-[#FAF3F7] dark:bg-[#161116]">
             {/* Messages Scroll Area */}
             <div className="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
               {loadingMessages ? (
-                <div className="text-center py-10 text-[#8C4A3C]">
+                <div className="text-center py-10 text-[#C93468]">
                   <Loader2 className="w-5 h-5 animate-spin mx-auto mb-1" />
                   <p>Carregando mensagens...</p>
                 </div>
               ) : messages.length === 0 ? (
-                <div className="text-center py-12 text-[#3D3230]/60 dark:text-[#A79895]">
+                <div className="text-center py-12 text-[#3A2440]/60 dark:text-[#8E7A93]">
                   <p>Início da conversa com {activeThread.other_user_nickname}.</p>
-                  <p className="text-[10px] mt-1 text-[#6F7F62]">Espaço de respeito e acolhimento.</p>
+                  <p className="text-[10px] mt-1 text-[#13806E]">Espaço de respeito e acolhimento.</p>
                 </div>
               ) : (
                 messages.map((msg) => {
@@ -349,13 +349,13 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
                       <div
                         className={`max-w-[80%] p-3 rounded-2xl text-xs leading-relaxed shadow-xs ${
                           isMe
-                            ? 'bg-[#8C4A3C] text-white rounded-br-xs'
-                            : 'bg-white dark:bg-[#251E1C] text-[#3D3230] dark:text-[#F8ECE8] border border-[#F3D6CB]/60 dark:border-[#382C29] rounded-bl-xs'
+                            ? 'bg-[#C93468] text-white rounded-br-xs'
+                            : 'bg-white dark:bg-[#251B29] text-[#3A2440] dark:text-[#FCEFF5] border border-[#FAD3E1]/60 dark:border-[#3B2A3F] rounded-bl-xs'
                         }`}
                       >
                         <p>{msg.body}</p>
                       </div>
-                      <span className="text-[9px] text-[#3D3230]/50 dark:text-[#A79895] mt-1 px-1">
+                      <span className="text-[9px] text-[#3A2440]/50 dark:text-[#8E7A93] mt-1 px-1">
                         {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
@@ -367,13 +367,13 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
 
             {/* Error banner */}
             {errorMsg && (
-              <div className="px-4 py-2 bg-[#B03622]/10 border-t border-[#B03622]/30 text-[#B03622] text-[11px] leading-tight">
+              <div className="px-4 py-2 bg-[#C62841]/10 border-t border-[#C62841]/30 text-[#C62841] text-[11px] leading-tight">
                 {errorMsg}
               </div>
             )}
 
             {/* Input bar */}
-            <form onSubmit={handleSendMessage} className="p-3 bg-white dark:bg-[#251E1C] border-t border-[#F3D6CB]/70 dark:border-[#382C29] flex items-center gap-2">
+            <form onSubmit={handleSendMessage} className="p-3 bg-white dark:bg-[#251B29] border-t border-[#FAD3E1]/70 dark:border-[#3B2A3F] flex items-center gap-2">
               <input
                 type="text"
                 maxLength={500}
@@ -383,12 +383,12 @@ export const DirectMessagesModal: React.FC<DirectMessagesModalProps> = ({
                   setErrorMsg('');
                 }}
                 placeholder="Escreva uma mensagem acolhedora..."
-                className="flex-1 px-4 py-2.5 bg-[#FBF3EF] dark:bg-[#1E1817] border border-[#F3D6CB] dark:border-[#3E2B27] rounded-xl text-xs text-[#3D3230] dark:text-[#F8ECE8] focus:outline-none focus:ring-2 focus:ring-[#8C4A3C]/40 min-h-[42px]"
+                className="flex-1 px-4 py-2.5 bg-[#FFF6F9] dark:bg-[#1D1521] border border-[#FAD3E1] dark:border-[#402B45] rounded-xl text-xs text-[#3A2440] dark:text-[#FCEFF5] focus:outline-none focus:ring-2 focus:ring-[#C93468]/40 min-h-[42px]"
               />
               <button
                 type="submit"
                 disabled={sending || !messageText.trim()}
-                className="w-10 h-10 rounded-xl bg-[#8C4A3C] hover:bg-[#73392E] text-white flex items-center justify-center shadow-xs transition active:scale-95 disabled:opacity-40 cursor-pointer shrink-0"
+                className="w-10 h-10 rounded-xl bg-[#C93468] hover:bg-[#A2244F] text-white flex items-center justify-center shadow-xs transition active:scale-95 disabled:opacity-40 cursor-pointer shrink-0"
               >
                 {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               </button>

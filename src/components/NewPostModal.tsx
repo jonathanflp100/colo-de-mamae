@@ -76,14 +76,14 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full max-w-sm rounded-3xl bg-[#FBF3EF] dark:bg-[#251E1C] p-5 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29]">
+      <div className="w-full max-w-sm rounded-3xl bg-[#FFF6F9] dark:bg-[#251B29] p-5 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F]">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="font-serif font-bold text-base text-[#8C4A3C] dark:text-[#F3D6CB]">
+          <h3 className="font-serif font-bold text-base text-[#C93468] dark:text-[#FAD3E1]">
             Compartilhar com a Turma
           </h3>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3D3230]/70 cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3A2440]/70 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -92,7 +92,7 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Topic Selector */}
           <div>
-            <label className="block text-[11px] font-semibold text-[#3D3230] dark:text-[#E0D0CC] mb-1.5">
+            <label className="block text-[11px] font-semibold text-[#3A2440] dark:text-[#EBD8E6] mb-1.5">
               Escolha o assunto:
             </label>
             <div className="grid grid-cols-4 gap-1.5">
@@ -103,8 +103,8 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
                   onClick={() => setTopic(top.id)}
                   className={`py-2 px-1 text-[11px] font-semibold rounded-xl border transition cursor-pointer text-center flex flex-col items-center gap-0.5 ${
                     topic === top.id
-                      ? 'bg-[#8C4A3C] text-white border-[#8C4A3C] shadow-xs'
-                      : 'bg-white dark:bg-[#1E1817] border-[#F3D6CB]/60 dark:border-[#382C29] text-[#3D3230] dark:text-[#D1C2BE]'
+                      ? 'bg-[#C93468] text-white border-[#C93468] shadow-xs'
+                      : 'bg-white dark:bg-[#1D1521] border-[#FAD3E1]/60 dark:border-[#3B2A3F] text-[#3A2440] dark:text-[#DCC9DD]'
                   }`}
                 >
                   <span className="text-xs">{top.icon}</span>
@@ -117,10 +117,10 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
           {/* Text Area */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-[11px] font-semibold text-[#3D3230] dark:text-[#E0D0CC]">
+              <label className="text-[11px] font-semibold text-[#3A2440] dark:text-[#EBD8E6]">
                 Sua mensagem (só texto):
               </label>
-              <span className={`text-[10px] ${charsLeft < 50 ? 'text-[#B03622]' : 'text-[#3D3230]/50 dark:text-[#A79895]'}`}>
+              <span className={`text-[10px] ${charsLeft < 50 ? 'text-[#C62841]' : 'text-[#3A2440]/50 dark:text-[#8E7A93]'}`}>
                 {charsLeft} caracteres
               </span>
             </div>
@@ -134,12 +134,12 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
                 setErrorMsg('');
               }}
               placeholder="Pergunte uma dúvida, faça um desabafo ou compartilhe um momento com as mães do mesmo mês..."
-              className="w-full p-3.5 bg-white dark:bg-[#1E1817] border border-[#F3D6CB] dark:border-[#382C29] rounded-2xl text-xs sm:text-sm text-[#3D3230] dark:text-[#F8ECE8] focus:outline-none focus:ring-2 focus:ring-[#8C4A3C]/40 leading-relaxed resize-none"
+              className="w-full p-3.5 bg-white dark:bg-[#1D1521] border border-[#FAD3E1] dark:border-[#3B2A3F] rounded-2xl text-xs sm:text-sm text-[#3A2440] dark:text-[#FCEFF5] focus:outline-none focus:ring-2 focus:ring-[#C93468]/40 leading-relaxed resize-none"
             />
           </div>
 
           {/* Privacy Warning */}
-          <div className="p-3 rounded-2xl bg-[#FBEFEA] dark:bg-[#2C1F1C] border border-[#F3D6CB] dark:border-[#422C28] flex items-start gap-2 text-[11px] text-[#8C4A3C] dark:text-[#F3D6CB] leading-relaxed">
+          <div className="p-3 rounded-2xl bg-[#FFEFF5] dark:bg-[#2B1C2C] border border-[#FAD3E1] dark:border-[#452E4A] flex items-start gap-2 text-[11px] text-[#C93468] dark:text-[#FAD3E1] leading-relaxed">
             <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
               Você aparece só pelo seu apelido anônimo. Nunca compartilhe nome completo, endereço, telefone ou fotos.
@@ -147,7 +147,7 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
           </div>
 
           {errorMsg && (
-            <div className="p-2.5 rounded-xl bg-[#B03622]/10 border border-[#B03622]/30 text-[#B03622] text-xs flex items-center gap-2">
+            <div className="p-2.5 rounded-xl bg-[#C62841]/10 border border-[#C62841]/30 text-[#C62841] text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
@@ -157,14 +157,14 @@ export const NewPostModal: React.FC<NewPostModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 rounded-xl border border-[#F3D6CB] dark:border-[#382C29] text-xs font-semibold text-[#3D3230] dark:text-[#D1C2BE] cursor-pointer"
+              className="flex-1 py-3 rounded-xl border border-[#FAD3E1] dark:border-[#3B2A3F] text-xs font-semibold text-[#3A2440] dark:text-[#DCC9DD] cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={submitting || !body.trim()}
-              className="flex-1 py-3 rounded-xl bg-[#8C4A3C] hover:bg-[#73392E] text-white text-xs font-semibold shadow-xs transition active:scale-95 disabled:opacity-40 cursor-pointer flex items-center justify-center gap-1.5"
+              className="flex-1 py-3 rounded-xl bg-[#C93468] hover:bg-[#A2244F] text-white text-xs font-semibold shadow-xs transition active:scale-95 disabled:opacity-40 cursor-pointer flex items-center justify-center gap-1.5"
             >
               {submitting ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

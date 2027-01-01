@@ -5,17 +5,17 @@ export interface AvatarStyle {
 }
 
 const PALETTES = [
-  { bg: '#F3D6CB', text: '#73392E' }, // Rose soft
-  { bg: '#EEF3EA', text: '#435139' }, // Sage light
-  { bg: '#FBEFEA', text: '#8C4A3C' }, // Pale Terracotta
+  { bg: '#FAD3E1', text: '#A2244F' }, // Rose soft
+  { bg: '#E3F7F2', text: '#116B5C' }, // Sage light
+  { bg: '#FFEFF5', text: '#C93468' }, // Pale Terracotta
   { bg: '#EAE5F3', text: '#4C3B68' }, // Gentle Lavender
   { bg: '#FCEFD8', text: '#785217' }, // Honey Cream
   { bg: '#E2EEF4', text: '#275269' }, // Soft River Blue
-  { bg: '#EADFD9', text: '#573E36' }, // Warm Clay
+  { bg: '#EAD9E3', text: '#543657' }, // Warm Clay
   { bg: '#F7E2E6', text: '#7C3443' }, // Petal Pink
   { bg: '#E5ECE0', text: '#3E5533' }, // Olive Sprig
-  { bg: '#8C4A3C', text: '#FFFFFF' }, // Terracotta Dark
-  { bg: '#6F7F62', text: '#FFFFFF' }, // Sage Accent
+  { bg: '#C93468', text: '#FFFFFF' }, // Terracotta Dark
+  { bg: '#13806E', text: '#FFFFFF' }, // Sage Accent
 ];
 
 export function getAvatarStyle(nickname: string): AvatarStyle {

@@ -6,6 +6,8 @@ import { dataService } from '../data/dataService';
 import { useAuth } from '../hooks/useAuth';
 import { useI18n } from '../i18n';
 
+const GOOGLE_LOGIN_ENABLED = import.meta.env.VITE_GOOGLE_LOGIN === 'true';
+
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const { refreshProfile, isDemoMode } = useAuth();
@@ -73,13 +75,13 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0E6E1] dark:bg-[#0F0C0B] flex justify-center selection:bg-[#F3D6CB] selection:text-[#8C4A3C]">
-      <div className="w-full max-w-md min-h-screen bg-[#FBF3EF] dark:bg-[#1A1514] flex flex-col p-6 shadow-2xl border-x border-[#F3D6CB]/30 dark:border-[#2C2321] relative overflow-y-auto">
+    <div className="min-h-screen bg-[#F7E7F0] dark:bg-[#0E0A10] flex justify-center selection:bg-[#FAD3E1] selection:text-[#C93468]">
+      <div className="w-full max-w-md min-h-screen bg-[#FFF6F9] dark:bg-[#181220] flex flex-col p-6 shadow-2xl border-x border-[#FAD3E1]/30 dark:border-[#2D2131] relative overflow-y-auto">
         {/* Top bar with back button */}
         <div className="flex items-center justify-between mb-6 pt-2">
           <button
             onClick={() => navigate('/')}
-            className="w-10 h-10 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] flex items-center justify-center text-[#8C4A3C] dark:text-[#F3D6CB] hover:bg-[#FBEFEA] transition active:scale-95 cursor-pointer shadow-xs"
+            className="w-10 h-10 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] flex items-center justify-center text-[#C93468] dark:text-[#FAD3E1] hover:bg-[#FFEFF5] transition active:scale-95 cursor-pointer shadow-xs"
             aria-label="Voltar"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -90,28 +92,28 @@ export const LoginPage: React.FC = () => {
 
         {/* Title */}
         <div className="mb-6">
-          <h2 className="font-serif text-2xl font-bold text-[#8C4A3C] dark:text-[#F3D6CB] mb-1">
+          <h2 className="font-serif text-2xl font-bold text-[#C93468] dark:text-[#FAD3E1] mb-1">
             {t('auth.sign_in')}
           </h2>
-          <p className="text-sm text-[#3D3230]/75 dark:text-[#D1C2BE]">
+          <p className="text-sm text-[#3A2440]/75 dark:text-[#DCC9DD]">
             {t('auth.welcome')}
           </p>
         </div>
 
         {/* Purchase Email Warning Banner */}
-        <div className="p-3.5 mb-6 rounded-2xl bg-[#FBEFEA] dark:bg-[#2B1F1C] border border-[#F3D6CB] dark:border-[#422C28] flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 text-[#8C4A3C] shrink-0 mt-0.5" />
-          <p className="text-xs font-medium text-[#8C4A3C] dark:text-[#F3D6CB] leading-relaxed">
+        <div className="p-3.5 mb-6 rounded-2xl bg-[#FFEFF5] dark:bg-[#2C1F31] border border-[#FAD3E1] dark:border-[#452E4A] flex items-start gap-2.5">
+          <AlertCircle className="w-4 h-4 text-[#C93468] shrink-0 mt-0.5" />
+          <p className="text-xs font-medium text-[#C93468] dark:text-[#FAD3E1] leading-relaxed">
             {t('auth.purchase_email_warning')}
           </p>
         </div>
 
         {/* Demo Mode Quick Pick */}
         {isDemoMode && (
-          <div className="mb-5 p-3 rounded-2xl bg-[#EEF3EA] dark:bg-[#1E271B] border border-[#6F7F62]/20 text-xs text-[#435139] dark:text-[#C5D6BF]">
+          <div className="mb-5 p-3 rounded-2xl bg-[#E3F7F2] dark:bg-[#0F2C27] border border-[#13806E]/20 text-xs text-[#116B5C] dark:text-[#B9EBDD]">
             <div className="flex items-center justify-between mb-2">
               <span className="font-semibold flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#6F7F62]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#13806E]" />
                 Modo Demonstração
               </span>
               <span className="text-[10px] opacity-75">Qualquer e-mail funciona</span>
@@ -120,14 +122,14 @@ export const LoginPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleQuickDemo('mariana.gestante@exemplo.com')}
-                className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#251E1C] border border-[#6F7F62]/30 text-[11px] font-medium text-[#435139] dark:text-[#C5D6BF] hover:bg-[#EEF3EA] cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#251B29] border border-[#13806E]/30 text-[11px] font-medium text-[#116B5C] dark:text-[#B9EBDD] hover:bg-[#E3F7F2] cursor-pointer"
               >
                 Preencher Mariana (Gestante)
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickDemo('clara.mae@exemplo.com')}
-                className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#251E1C] border border-[#6F7F62]/30 text-[11px] font-medium text-[#435139] dark:text-[#C5D6BF] hover:bg-[#EEF3EA] cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#251B29] border border-[#13806E]/30 text-[11px] font-medium text-[#116B5C] dark:text-[#B9EBDD] hover:bg-[#E3F7F2] cursor-pointer"
               >
                 Preencher Clara (Mãe)
               </button>
@@ -137,7 +139,7 @@ export const LoginPage: React.FC = () => {
 
         {/* Error message */}
         {errorMsg && (
-          <div className="mb-4 p-3 rounded-xl bg-[#B03622]/10 border border-[#B03622]/30 text-[#B03622] text-xs flex items-center gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-[#C62841]/10 border border-[#C62841]/30 text-[#C62841] text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
@@ -146,11 +148,11 @@ export const LoginPage: React.FC = () => {
         {/* Form */}
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#3D3230] dark:text-[#E0D0CC] mb-1.5">
+            <label className="block text-xs font-semibold text-[#3A2440] dark:text-[#EBD8E6] mb-1.5">
               {t('auth.email')}
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#3D3230]/40 dark:text-[#A79895]">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#3A2440]/40 dark:text-[#8E7A93]">
                 <Mail className="w-4 h-4" />
               </div>
               <input
@@ -159,26 +161,26 @@ export const LoginPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t('auth.email_placeholder')}
-                className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#251E1C] border border-[#F3D6CB] dark:border-[#3E2B27] rounded-2xl text-sm text-[#3D3230] dark:text-[#F8ECE8] focus:outline-none focus:ring-2 focus:ring-[#8C4A3C]/40 min-h-[48px]"
+                className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#251B29] border border-[#FAD3E1] dark:border-[#402B45] rounded-2xl text-sm text-[#3A2440] dark:text-[#FCEFF5] focus:outline-none focus:ring-2 focus:ring-[#C93468]/40 min-h-[48px]"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-semibold text-[#3D3230] dark:text-[#E0D0CC]">
+              <label className="text-xs font-semibold text-[#3A2440] dark:text-[#EBD8E6]">
                 {t('auth.password')}
               </label>
               <button
                 type="button"
                 onClick={() => setShowForgotModal(true)}
-                className="text-xs text-[#8C4A3C] dark:text-[#F3D6CB] hover:underline cursor-pointer"
+                className="text-xs text-[#C93468] dark:text-[#FAD3E1] hover:underline cursor-pointer"
               >
                 {t('auth.forgot_password')}
               </button>
             </div>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#3D3230]/40 dark:text-[#A79895]">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#3A2440]/40 dark:text-[#8E7A93]">
                 <Lock className="w-4 h-4" />
               </div>
               <input
@@ -187,7 +189,7 @@ export const LoginPage: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={t('auth.password_placeholder')}
-                className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#251E1C] border border-[#F3D6CB] dark:border-[#3E2B27] rounded-2xl text-sm text-[#3D3230] dark:text-[#F8ECE8] focus:outline-none focus:ring-2 focus:ring-[#8C4A3C]/40 min-h-[48px]"
+                className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#251B29] border border-[#FAD3E1] dark:border-[#402B45] rounded-2xl text-sm text-[#3A2440] dark:text-[#FCEFF5] focus:outline-none focus:ring-2 focus:ring-[#C93468]/40 min-h-[48px]"
               />
             </div>
           </div>
@@ -195,7 +197,7 @@ export const LoginPage: React.FC = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-4 rounded-2xl bg-[#8C4A3C] hover:bg-[#73392E] text-white font-medium text-base shadow-sm transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 min-h-[50px] disabled:opacity-60"
+            className="w-full py-3.5 px-4 rounded-2xl bg-[#C93468] hover:bg-[#A2244F] text-white font-medium text-base shadow-sm transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 min-h-[50px] disabled:opacity-60"
           >
             {loading ? (
               <Loader2 className="w-5 h-5 animate-spin" />
@@ -205,10 +207,13 @@ export const LoginPage: React.FC = () => {
           </button>
         </form>
 
+        {/* Login com Google: só aparece depois de configurado no Supabase (VITE_GOOGLE_LOGIN=true) */}
+        {GOOGLE_LOGIN_ENABLED && (
+        <>
         {/* Divider */}
         <div className="relative my-6 flex items-center justify-center">
-          <div className="border-t border-[#F3D6CB] dark:border-[#382C29] w-full" />
-          <span className="bg-[#FBF3EF] dark:bg-[#1A1514] px-3 text-xs text-[#3D3230]/50 dark:text-[#A79895] uppercase tracking-wider absolute">
+          <div className="border-t border-[#FAD3E1] dark:border-[#3B2A3F] w-full" />
+          <span className="bg-[#FFF6F9] dark:bg-[#181220] px-3 text-xs text-[#3A2440]/50 dark:text-[#8E7A93] uppercase tracking-wider absolute">
             {t('auth.or')}
           </span>
         </div>
@@ -218,7 +223,7 @@ export const LoginPage: React.FC = () => {
           type="button"
           onClick={handleGoogleLogin}
           disabled={loading}
-          className="w-full py-3.5 px-4 rounded-2xl bg-white dark:bg-[#251E1C] hover:bg-[#FBEFEA] dark:hover:bg-[#2F2422] text-[#3D3230] dark:text-[#F8ECE8] border border-[#F3D6CB] dark:border-[#3E2B27] font-medium text-sm transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 min-h-[48px]"
+          className="w-full py-3.5 px-4 rounded-2xl bg-white dark:bg-[#251B29] hover:bg-[#FFEFF5] dark:hover:bg-[#2E222F] text-[#3A2440] dark:text-[#FCEFF5] border border-[#FAD3E1] dark:border-[#402B45] font-medium text-sm transition active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 min-h-[48px]"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
@@ -240,13 +245,15 @@ export const LoginPage: React.FC = () => {
           </svg>
           <span>{t('auth.continue_with_google')}</span>
         </button>
+        </>
+        )}
 
         {/* Footer sign up link */}
-        <div className="mt-auto pt-6 text-center text-xs text-[#3D3230]/75 dark:text-[#D1C2BE]">
+        <div className="mt-auto pt-6 text-center text-xs text-[#3A2440]/75 dark:text-[#DCC9DD]">
           <span>{t('auth.dont_have_account')} </span>
           <Link
             to="/register"
-            className="font-semibold text-[#8C4A3C] dark:text-[#F3D6CB] hover:underline cursor-pointer"
+            className="font-semibold text-[#C93468] dark:text-[#FAD3E1] hover:underline cursor-pointer"
           >
             {t('auth.sign_up')}
           </Link>
@@ -255,16 +262,16 @@ export const LoginPage: React.FC = () => {
         {/* Forgot Password Modal */}
         {showForgotModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-            <div className="w-full max-w-sm rounded-3xl bg-[#FBF3EF] dark:bg-[#251E1C] p-6 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29]">
-              <h3 className="text-lg font-serif font-bold text-[#8C4A3C] dark:text-[#F3D6CB] mb-2">
+            <div className="w-full max-w-sm rounded-3xl bg-[#FFF6F9] dark:bg-[#251B29] p-6 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F]">
+              <h3 className="text-lg font-serif font-bold text-[#C93468] dark:text-[#FAD3E1] mb-2">
                 {t('auth.forgot_password')}
               </h3>
-              <p className="text-xs text-[#3D3230]/80 dark:text-[#D1C2BE] mb-4">
+              <p className="text-xs text-[#3A2440]/80 dark:text-[#DCC9DD] mb-4">
                 Digite o e-mail cadastrado na compra para receber o link de redefinição de senha.
               </p>
 
               {resetSent ? (
-                <div className="p-3 mb-4 rounded-xl bg-[#EEF3EA] dark:bg-[#20291D] text-[#435139] dark:text-[#C5D6BF] text-xs">
+                <div className="p-3 mb-4 rounded-xl bg-[#E3F7F2] dark:bg-[#10302A] text-[#116B5C] dark:text-[#B9EBDD] text-xs">
                   {t('auth.reset_link_sent')}
                 </div>
               ) : (
@@ -274,7 +281,7 @@ export const LoginPage: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t('auth.email_placeholder')}
-                    className="w-full px-4 py-3 bg-white dark:bg-[#1E1817] border border-[#F3D6CB] dark:border-[#3E2B27] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8C4A3C]/40"
+                    className="w-full px-4 py-3 bg-white dark:bg-[#1D1521] border border-[#FAD3E1] dark:border-[#402B45] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#C93468]/40"
                   />
                 </div>
               )}
@@ -286,7 +293,7 @@ export const LoginPage: React.FC = () => {
                     setShowForgotModal(false);
                     setResetSent(false);
                   }}
-                  className="flex-1 py-2.5 rounded-xl border border-[#F3D6CB] dark:border-[#422C28] text-xs font-semibold text-[#3D3230] dark:text-[#E0D0CC] hover:bg-black/5 cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl border border-[#FAD3E1] dark:border-[#452E4A] text-xs font-semibold text-[#3A2440] dark:text-[#EBD8E6] hover:bg-black/5 cursor-pointer"
                 >
                   {t('common.close')}
                 </button>
@@ -294,7 +301,7 @@ export const LoginPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleSendReset}
-                    className="flex-1 py-2.5 rounded-xl bg-[#8C4A3C] hover:bg-[#73392E] text-white text-xs font-semibold cursor-pointer shadow-xs"
+                    className="flex-1 py-2.5 rounded-xl bg-[#C93468] hover:bg-[#A2244F] text-white text-xs font-semibold cursor-pointer shadow-xs"
                   >
                     {t('auth.send_reset_link')}
                   </button>

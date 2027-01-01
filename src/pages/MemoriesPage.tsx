@@ -33,7 +33,7 @@ export const MemoriesPage: React.FC = () => {
   return (
     <div className="p-4 space-y-4 animate-in fade-in duration-300">
       {/* Memories Header Card */}
-      <div className="p-5 rounded-3xl bg-gradient-to-br from-[#8C4A3C] to-[#73392E] text-white shadow-md">
+      <div className="p-5 rounded-3xl bg-gradient-to-br from-[#C93468] to-[#A2244F] text-white shadow-md">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
@@ -61,13 +61,13 @@ export const MemoriesPage: React.FC = () => {
       </div>
 
       {/* Sub Tabs */}
-      <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#FBF3EF] dark:bg-[#1E1817] border border-[#F3D6CB]/60 dark:border-[#382C29]">
+      <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#FFF6F9] dark:bg-[#1D1521] border border-[#FAD3E1]/60 dark:border-[#3B2A3F]">
         <button
           onClick={() => setActiveTab('milestones')}
           className={`py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition ${
             activeTab === 'milestones'
-              ? 'bg-[#8C4A3C] text-white shadow-xs'
-              : 'text-[#3D3230]/70 dark:text-[#A79895]'
+              ? 'bg-[#C93468] text-white shadow-xs'
+              : 'text-[#3A2440]/70 dark:text-[#8E7A93]'
           }`}
         >
           <Star className="w-4 h-4" />
@@ -78,8 +78,8 @@ export const MemoriesPage: React.FC = () => {
           onClick={() => setActiveTab('letters')}
           className={`py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition ${
             activeTab === 'letters'
-              ? 'bg-[#8C4A3C] text-white shadow-xs'
-              : 'text-[#3D3230]/70 dark:text-[#A79895]'
+              ? 'bg-[#C93468] text-white shadow-xs'
+              : 'text-[#3A2440]/70 dark:text-[#8E7A93]'
           }`}
         >
           <Feather className="w-4 h-4" />

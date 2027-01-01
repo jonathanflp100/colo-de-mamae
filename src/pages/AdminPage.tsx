@@ -307,33 +307,33 @@ export const AdminPage: React.FC = () => {
     <div className="flex-1 flex flex-col pb-24 animate-in fade-in duration-200">
       {/* Toast Notification */}
       {actionSuccessMessage && (
-        <div className="fixed top-4 right-4 z-50 px-4 py-3 rounded-2xl bg-[#6F7F62] text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 animate-in slide-in-from-top-2">
+        <div className="fixed top-4 right-4 z-50 px-4 py-3 rounded-2xl bg-[#13806E] text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 animate-in slide-in-from-top-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{actionSuccessMessage}</span>
         </div>
       )}
 
       {/* Admin Top Header */}
-      <div className="p-4 sm:p-6 bg-white dark:bg-[#251E1C] border-b border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs">
+      <div className="p-4 sm:p-6 bg-white dark:bg-[#251B29] border-b border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button
               onClick={() => navigate('/mais')}
-              className="w-9 h-9 rounded-2xl bg-[#FBF3EF] dark:bg-[#1E1817] border border-[#F3D6CB]/60 dark:border-[#382C29] text-[#8C4A3C] dark:text-[#F3D6CB] flex items-center justify-center hover:bg-[#F3D6CB]/40 transition active:scale-95 cursor-pointer"
+              className="w-9 h-9 rounded-2xl bg-[#FFF6F9] dark:bg-[#1D1521] border border-[#FAD3E1]/60 dark:border-[#3B2A3F] text-[#C93468] dark:text-[#FAD3E1] flex items-center justify-center hover:bg-[#FAD3E1]/40 transition active:scale-95 cursor-pointer"
               title="Voltar para Mais"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-serif font-bold text-lg sm:text-2xl text-[#8C4A3C] dark:text-[#F3D6CB] leading-tight">
+                <h1 className="font-serif font-bold text-lg sm:text-2xl text-[#C93468] dark:text-[#FAD3E1] leading-tight">
                   Painel de Administração
                 </h1>
-                <span className="px-2 py-0.5 rounded-full bg-[#8C4A3C] text-white text-[10px] font-bold uppercase tracking-wider shadow-2xs">
+                <span className="px-2 py-0.5 rounded-full bg-[#C93468] text-white text-[10px] font-bold uppercase tracking-wider shadow-2xs">
                   Moderação
                 </span>
               </div>
-              <p className="text-xs text-[#3D3230]/70 dark:text-[#D1C2BE]">
+              <p className="text-xs text-[#3A2440]/70 dark:text-[#DCC9DD]">
                 Gestão da comunidade anônima, acolhimento humano e suporte a acessos
               </p>
             </div>
@@ -342,7 +342,7 @@ export const AdminPage: React.FC = () => {
           <button
             onClick={loadAdminData}
             disabled={loading}
-            className="flex items-center gap-1.5 py-2 px-3 rounded-xl bg-[#FBEFEA] dark:bg-[#342421] text-[#8C4A3C] dark:text-[#F3D6CB] text-xs font-semibold hover:bg-[#F3D6CB]/60 transition active:scale-95 cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 py-2 px-3 rounded-xl bg-[#FFEFF5] dark:bg-[#35233A] text-[#C93468] dark:text-[#FAD3E1] text-xs font-semibold hover:bg-[#FAD3E1]/60 transition active:scale-95 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Atualizar Dados</span>
@@ -351,13 +351,13 @@ export const AdminPage: React.FC = () => {
 
         {/* Admin Navigation Tabs */}
         <div className="max-w-5xl mx-auto mt-5">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar border-b border-[#F3D6CB]/40 dark:border-[#382C29]">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar border-b border-[#FAD3E1]/40 dark:border-[#3B2A3F]">
             <button
               onClick={() => setActiveTab('resumo')}
               className={`py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer ${
                 activeTab === 'resumo'
-                  ? 'bg-[#8C4A3C] text-white shadow-xs'
-                  : 'text-[#3D3230]/70 dark:text-[#D1C2BE] hover:bg-black/5 dark:hover:bg-white/5'
+                  ? 'bg-[#C93468] text-white shadow-xs'
+                  : 'text-[#3A2440]/70 dark:text-[#DCC9DD] hover:bg-black/5 dark:hover:bg-white/5'
               }`}
             >
               <LayoutDashboard className="w-4 h-4" />
@@ -368,14 +368,14 @@ export const AdminPage: React.FC = () => {
               onClick={() => setActiveTab('moderacao')}
               className={`py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer relative ${
                 activeTab === 'moderacao'
-                  ? 'bg-[#8C4A3C] text-white shadow-xs'
-                  : 'text-[#3D3230]/70 dark:text-[#D1C2BE] hover:bg-black/5 dark:hover:bg-white/5'
+                  ? 'bg-[#C93468] text-white shadow-xs'
+                  : 'text-[#3A2440]/70 dark:text-[#DCC9DD] hover:bg-black/5 dark:hover:bg-white/5'
               }`}
             >
               <ShieldAlert className="w-4 h-4" />
               <span>Moderação</span>
               {openReportsCount + pendingRiskAlertsCount > 0 && (
-                <span className="w-5 h-5 rounded-full bg-[#B03622] text-white text-[10px] font-bold flex items-center justify-center">
+                <span className="w-5 h-5 rounded-full bg-[#C62841] text-white text-[10px] font-bold flex items-center justify-center">
                   {openReportsCount + pendingRiskAlertsCount}
                 </span>
               )}
@@ -385,8 +385,8 @@ export const AdminPage: React.FC = () => {
               onClick={() => setActiveTab('perguntas')}
               className={`py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer ${
                 activeTab === 'perguntas'
-                  ? 'bg-[#8C4A3C] text-white shadow-xs'
-                  : 'text-[#3D3230]/70 dark:text-[#D1C2BE] hover:bg-black/5 dark:hover:bg-white/5'
+                  ? 'bg-[#C93468] text-white shadow-xs'
+                  : 'text-[#3A2440]/70 dark:text-[#DCC9DD] hover:bg-black/5 dark:hover:bg-white/5'
               }`}
             >
               <HelpCircle className="w-4 h-4" />
@@ -397,8 +397,8 @@ export const AdminPage: React.FC = () => {
               onClick={() => setActiveTab('turmas')}
               className={`py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer ${
                 activeTab === 'turmas'
-                  ? 'bg-[#8C4A3C] text-white shadow-xs'
-                  : 'text-[#3D3230]/70 dark:text-[#D1C2BE] hover:bg-black/5 dark:hover:bg-white/5'
+                  ? 'bg-[#C93468] text-white shadow-xs'
+                  : 'text-[#3A2440]/70 dark:text-[#DCC9DD] hover:bg-black/5 dark:hover:bg-white/5'
               }`}
             >
               <Layers className="w-4 h-4" />
@@ -409,8 +409,8 @@ export const AdminPage: React.FC = () => {
               onClick={() => setActiveTab('maes')}
               className={`py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer ${
                 activeTab === 'maes'
-                  ? 'bg-[#8C4A3C] text-white shadow-xs'
-                  : 'text-[#3D3230]/70 dark:text-[#D1C2BE] hover:bg-black/5 dark:hover:bg-white/5'
+                  ? 'bg-[#C93468] text-white shadow-xs'
+                  : 'text-[#3A2440]/70 dark:text-[#DCC9DD] hover:bg-black/5 dark:hover:bg-white/5'
               }`}
             >
               <Users className="w-4 h-4" />
@@ -429,70 +429,70 @@ export const AdminPage: React.FC = () => {
           <div className="space-y-6">
             {/* KPI Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-              <div className="p-4 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs">
+              <div className="p-4 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-semibold text-[#3D3230]/65 dark:text-[#A79895] uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-[#3A2440]/65 dark:text-[#8E7A93] uppercase tracking-wider">
                     Acesso Ativo
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-[#6F7F62]/10 text-[#6F7F62] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#13806E]/10 text-[#13806E] flex items-center justify-center">
                     <UserCheck className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="font-serif font-bold text-2xl sm:text-3xl text-[#3D3230] dark:text-[#F8ECE8]">
+                <div className="font-serif font-bold text-2xl sm:text-3xl text-[#3A2440] dark:text-[#FCEFF5]">
                   {stats?.totalActiveMothers || 486}
                 </div>
-                <p className="text-[11px] text-[#6F7F62] font-semibold mt-1">
+                <p className="text-[11px] text-[#13806E] font-semibold mt-1">
                   Mães com acesso regular
                 </p>
               </div>
 
-              <div className="p-4 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs">
+              <div className="p-4 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-semibold text-[#3D3230]/65 dark:text-[#A79895] uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-[#3A2440]/65 dark:text-[#8E7A93] uppercase tracking-wider">
                     Novas (7 dias)
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-[#8C4A3C]/10 text-[#8C4A3C] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#C93468]/10 text-[#C93468] flex items-center justify-center">
                     <UserPlus className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="font-serif font-bold text-2xl sm:text-3xl text-[#8C4A3C] dark:text-[#F3D6CB]">
+                <div className="font-serif font-bold text-2xl sm:text-3xl text-[#C93468] dark:text-[#FAD3E1]">
                   +{stats?.newMothersLast7Days || 34}
                 </div>
-                <p className="text-[11px] text-[#8C4A3C] font-semibold mt-1">
+                <p className="text-[11px] text-[#C93468] font-semibold mt-1">
                   Novos cadastros na semana
                 </p>
               </div>
 
-              <div className="p-4 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs">
+              <div className="p-4 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-semibold text-[#3D3230]/65 dark:text-[#A79895] uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-[#3A2440]/65 dark:text-[#8E7A93] uppercase tracking-wider">
                     Ativas Hoje
                   </span>
                   <div className="w-8 h-8 rounded-xl bg-[#E8C547]/20 text-[#A67C00] flex items-center justify-center">
                     <TrendingUp className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="font-serif font-bold text-2xl sm:text-3xl text-[#3D3230] dark:text-[#F8ECE8]">
+                <div className="font-serif font-bold text-2xl sm:text-3xl text-[#3A2440] dark:text-[#FCEFF5]">
                   {stats?.activeMothersToday || 128}
                 </div>
-                <p className="text-[11px] text-[#3D3230]/60 dark:text-[#A79895] mt-1">
+                <p className="text-[11px] text-[#3A2440]/60 dark:text-[#8E7A93] mt-1">
                   Participação em posts & salas
                 </p>
               </div>
 
-              <div className="p-4 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs">
+              <div className="p-4 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-semibold text-[#3D3230]/65 dark:text-[#A79895] uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-[#3A2440]/65 dark:text-[#8E7A93] uppercase tracking-wider">
                     Posts e Respostas
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-[#8C4A3C]/10 text-[#8C4A3C] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#C93468]/10 text-[#C93468] flex items-center justify-center">
                     <MessageCircle className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="font-serif font-bold text-2xl sm:text-3xl text-[#3D3230] dark:text-[#F8ECE8]">
+                <div className="font-serif font-bold text-2xl sm:text-3xl text-[#3A2440] dark:text-[#FCEFF5]">
                   {stats?.postsAndCommentsToday || 62}
                 </div>
-                <p className="text-[11px] text-[#3D3230]/60 dark:text-[#A79895] mt-1">
+                <p className="text-[11px] text-[#3A2440]/60 dark:text-[#8E7A93] mt-1">
                   Interações geradas hoje
                 </p>
               </div>
@@ -500,21 +500,21 @@ export const AdminPage: React.FC = () => {
 
             {/* Moderation Alert Bar if pending items */}
             {openReportsCount + pendingRiskAlertsCount > 0 && (
-              <div className="p-4 rounded-2xl bg-[#B03622]/10 border border-[#B03622]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-[#C62841]/10 border border-[#C62841]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <AlertTriangle className="w-5 h-5 text-[#B03622] shrink-0" />
+                  <AlertTriangle className="w-5 h-5 text-[#C62841] shrink-0" />
                   <div>
-                    <h4 className="font-bold text-xs sm:text-sm text-[#B03622]">
+                    <h4 className="font-bold text-xs sm:text-sm text-[#C62841]">
                       Atenção da moderação necessária
                     </h4>
-                    <p className="text-xs text-[#B03622]/90">
+                    <p className="text-xs text-[#C62841]/90">
                       Há {openReportsCount} denúncia(s) aberta(s) e {pendingRiskAlertsCount} alerta(s) de palavras de risco aguardando checagem.
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setActiveTab('moderacao')}
-                  className="py-2 px-3.5 rounded-xl bg-[#B03622] text-white text-xs font-bold hover:bg-[#8f2b1a] transition cursor-pointer"
+                  className="py-2 px-3.5 rounded-xl bg-[#C62841] text-white text-xs font-bold hover:bg-[#A01E33] transition cursor-pointer"
                 >
                   Abrir Fila de Moderação
                 </button>
@@ -522,24 +522,24 @@ export const AdminPage: React.FC = () => {
             )}
 
             {/* 30-Day Activity Chart */}
-            <div className="p-5 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs space-y-4">
+            <div className="p-5 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h3 className="font-serif font-bold text-base text-[#8C4A3C] dark:text-[#F3D6CB]">
+                  <h3 className="font-serif font-bold text-base text-[#C93468] dark:text-[#FAD3E1]">
                     Evolução da Comunidade (Últimos 30 Dias)
                   </h3>
-                  <p className="text-xs text-[#3D3230]/60 dark:text-[#A79895]">
+                  <p className="text-xs text-[#3A2440]/60 dark:text-[#8E7A93]">
                     Crescimento orgânico de mães ativas e volume de mensagens acolhidas
                   </p>
                 </div>
                 <div className="flex items-center gap-3 text-xs">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-3 h-3 rounded-full bg-[#8C4A3C]" />
-                    <span className="font-medium text-[#3D3230] dark:text-[#E0D0CC]">Mães Ativas</span>
+                    <span className="w-3 h-3 rounded-full bg-[#C93468]" />
+                    <span className="font-medium text-[#3A2440] dark:text-[#EBD8E6]">Mães Ativas</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-3 h-3 rounded-full bg-[#6F7F62]" />
-                    <span className="font-medium text-[#3D3230] dark:text-[#E0D0CC]">Posts / Dia</span>
+                    <span className="w-3 h-3 rounded-full bg-[#13806E]" />
+                    <span className="font-medium text-[#3A2440] dark:text-[#EBD8E6]">Posts / Dia</span>
                   </div>
                 </div>
               </div>
@@ -549,16 +549,16 @@ export const AdminPage: React.FC = () => {
                 <svg className="w-full h-full" viewBox="0 0 600 200" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="mothersGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#8C4A3C" stopOpacity="0.25" />
-                      <stop offset="100%" stopColor="#8C4A3C" stopOpacity="0.0" />
+                      <stop offset="0%" stopColor="#C93468" stopOpacity="0.25" />
+                      <stop offset="100%" stopColor="#C93468" stopOpacity="0.0" />
                     </linearGradient>
                   </defs>
 
                   {/* Horizontal grid lines */}
-                  <line x1="0" y1="40" x2="600" y2="40" stroke="#F3D6CB" strokeDasharray="3 3" strokeOpacity="0.5" />
-                  <line x1="0" y1="90" x2="600" y2="90" stroke="#F3D6CB" strokeDasharray="3 3" strokeOpacity="0.5" />
-                  <line x1="0" y1="140" x2="600" y2="140" stroke="#F3D6CB" strokeDasharray="3 3" strokeOpacity="0.5" />
-                  <line x1="0" y1="180" x2="600" y2="180" stroke="#F3D6CB" strokeOpacity="0.7" />
+                  <line x1="0" y1="40" x2="600" y2="40" stroke="#FAD3E1" strokeDasharray="3 3" strokeOpacity="0.5" />
+                  <line x1="0" y1="90" x2="600" y2="90" stroke="#FAD3E1" strokeDasharray="3 3" strokeOpacity="0.5" />
+                  <line x1="0" y1="140" x2="600" y2="140" stroke="#FAD3E1" strokeDasharray="3 3" strokeOpacity="0.5" />
+                  <line x1="0" y1="180" x2="600" y2="180" stroke="#FAD3E1" strokeOpacity="0.7" />
 
                   {stats?.chart30Days && stats.chart30Days.length > 0 && (
                     <>
@@ -585,7 +585,7 @@ export const AdminPage: React.FC = () => {
                           })
                           .join(' ')}`}
                         fill="none"
-                        stroke="#8C4A3C"
+                        stroke="#C93468"
                         strokeWidth="2.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -603,7 +603,7 @@ export const AdminPage: React.FC = () => {
                             width="5"
                             height={barHeight}
                             rx="2"
-                            fill="#6F7F62"
+                            fill="#13806E"
                             opacity="0.85"
                           />
                         );
@@ -613,7 +613,7 @@ export const AdminPage: React.FC = () => {
                 </svg>
 
                 {/* X Axis Labels */}
-                <div className="flex justify-between text-[10px] text-[#3D3230]/50 dark:text-[#A79895] px-1 pt-1">
+                <div className="flex justify-between text-[10px] text-[#3A2440]/50 dark:text-[#8E7A93] px-1 pt-1">
                   <span>30 dias atrás</span>
                   <span>15 dias atrás</span>
                   <span>Hoje ({new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })})</span>
@@ -622,8 +622,8 @@ export const AdminPage: React.FC = () => {
             </div>
 
             {/* Most Active Turmas ranking */}
-            <div className="p-5 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs space-y-4">
-              <h3 className="font-serif font-bold text-base text-[#8C4A3C] dark:text-[#F3D6CB]">
+            <div className="p-5 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs space-y-4">
+              <h3 className="font-serif font-bold text-base text-[#C93468] dark:text-[#FAD3E1]">
                 Turmas Mais Ativas
               </h3>
 
@@ -634,24 +634,24 @@ export const AdminPage: React.FC = () => {
                   return (
                     <div
                       key={t.id}
-                      className="p-3.5 rounded-2xl bg-[#FBF3EF] dark:bg-[#1E1817] border border-[#F3D6CB]/60 dark:border-[#382C29]"
+                      className="p-3.5 rounded-2xl bg-[#FFF6F9] dark:bg-[#1D1521] border border-[#FAD3E1]/60 dark:border-[#3B2A3F]"
                     >
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
-                          <span className="w-6 h-6 rounded-full bg-[#8C4A3C] text-white text-[11px] font-bold flex items-center justify-center">
+                          <span className="w-6 h-6 rounded-full bg-[#C93468] text-white text-[11px] font-bold flex items-center justify-center">
                             #{idx + 1}
                           </span>
-                          <span className="font-bold text-xs sm:text-sm text-[#3D3230] dark:text-[#F8ECE8]">
+                          <span className="font-bold text-xs sm:text-sm text-[#3A2440] dark:text-[#FCEFF5]">
                             {t.label}
                           </span>
                         </div>
-                        <span className="text-xs font-bold text-[#8C4A3C] dark:text-[#F3D6CB]">
+                        <span className="text-xs font-bold text-[#C93468] dark:text-[#FAD3E1]">
                           {t.count} mães
                         </span>
                       </div>
                       <div className="w-full h-2 rounded-full bg-black/5 dark:bg-white/10 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#8C4A3C] to-[#A65D4F]"
+                          className="h-full rounded-full bg-gradient-to-r from-[#C93468] to-[#D9578A]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -669,17 +669,17 @@ export const AdminPage: React.FC = () => {
         {activeTab === 'moderacao' && (
           <div className="space-y-6">
             {/* Moderation Sub-tabs */}
-            <div className="flex gap-2 p-1.5 rounded-2xl bg-[#FBEFEA] dark:bg-[#201918] max-w-md">
+            <div className="flex gap-2 p-1.5 rounded-2xl bg-[#FFEFF5] dark:bg-[#1F1820] max-w-md">
               <button
                 onClick={() => setModerationSubTab('denuncias')}
                 className={`flex-1 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 ${
                   moderationSubTab === 'denuncias'
-                    ? 'bg-white dark:bg-[#2F211D] text-[#8C4A3C] dark:text-[#F3D6CB] shadow-xs'
-                    : 'text-[#3D3230]/70 dark:text-[#D1C2BE]'
+                    ? 'bg-white dark:bg-[#302136] text-[#C93468] dark:text-[#FAD3E1] shadow-xs'
+                    : 'text-[#3A2440]/70 dark:text-[#DCC9DD]'
                 }`}
               >
                 <span>Fila de Denúncias</span>
-                <span className="px-1.5 py-0.2 rounded-full bg-[#8C4A3C] text-white text-[10px]">
+                <span className="px-1.5 py-0.2 rounded-full bg-[#C93468] text-white text-[10px]">
                   {openReportsCount}
                 </span>
               </button>
@@ -688,14 +688,14 @@ export const AdminPage: React.FC = () => {
                 onClick={() => setModerationSubTab('risco')}
                 className={`flex-1 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 ${
                   moderationSubTab === 'risco'
-                    ? 'bg-white dark:bg-[#2F211D] text-[#8C4A3C] dark:text-[#F3D6CB] shadow-xs'
-                    : 'text-[#3D3230]/70 dark:text-[#D1C2BE]'
+                    ? 'bg-white dark:bg-[#302136] text-[#C93468] dark:text-[#FAD3E1] shadow-xs'
+                    : 'text-[#3A2440]/70 dark:text-[#DCC9DD]'
                 }`}
               >
-                <HeartHandshake className="w-3.5 h-3.5 text-[#B03622]" />
+                <HeartHandshake className="w-3.5 h-3.5 text-[#C62841]" />
                 <span>Alertas de Risco</span>
                 {pendingRiskAlertsCount > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-[#B03622] text-white text-[10px]">
+                  <span className="px-1.5 py-0.2 rounded-full bg-[#C62841] text-white text-[10px]">
                     {pendingRiskAlertsCount}
                   </span>
                 )}
@@ -706,21 +706,21 @@ export const AdminPage: React.FC = () => {
             {moderationSubTab === 'denuncias' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-serif font-bold text-base text-[#8C4A3C] dark:text-[#F3D6CB]">
+                  <h3 className="font-serif font-bold text-base text-[#C93468] dark:text-[#FAD3E1]">
                     Denúncias Abertas ({openReportsCount})
                   </h3>
-                  <span className="text-xs text-[#3D3230]/60 dark:text-[#A79895]">
+                  <span className="text-xs text-[#3A2440]/60 dark:text-[#8E7A93]">
                     {reports.length} histórico total
                   </span>
                 </div>
 
                 {reports.filter((r) => r.status === 'aberta').length === 0 ? (
-                  <div className="p-8 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 text-center space-y-2">
-                    <CheckCircle2 className="w-10 h-10 text-[#6F7F62] mx-auto" />
-                    <h4 className="font-serif font-bold text-base text-[#3D3230] dark:text-[#F8ECE8]">
+                  <div className="p-8 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 text-center space-y-2">
+                    <CheckCircle2 className="w-10 h-10 text-[#13806E] mx-auto" />
+                    <h4 className="font-serif font-bold text-base text-[#3A2440] dark:text-[#FCEFF5]">
                       Nenhuma denúncia pendente!
                     </h4>
-                    <p className="text-xs text-[#3D3230]/65 dark:text-[#D1C2BE] max-w-sm mx-auto">
+                    <p className="text-xs text-[#3A2440]/65 dark:text-[#DCC9DD] max-w-sm mx-auto">
                       A comunidade está tranquila e com acolhimento mútuo respeitado.
                     </p>
                   </div>
@@ -730,47 +730,47 @@ export const AdminPage: React.FC = () => {
                     .map((report) => (
                       <div
                         key={report.id}
-                        className="p-5 rounded-3xl bg-white dark:bg-[#251E1C] border-2 border-[#B03622]/20 dark:border-[#B03622]/40 shadow-xs space-y-3.5"
+                        className="p-5 rounded-3xl bg-white dark:bg-[#251B29] border-2 border-[#C62841]/20 dark:border-[#C62841]/40 shadow-xs space-y-3.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="px-2.5 py-1 rounded-xl bg-[#B03622]/10 text-[#B03622] text-xs font-bold uppercase tracking-wider">
+                            <span className="px-2.5 py-1 rounded-xl bg-[#C62841]/10 text-[#C62841] text-xs font-bold uppercase tracking-wider">
                               {report.target_type}
                             </span>
-                            <span className="text-xs text-[#3D3230]/60 dark:text-[#A79895]">
-                              Denunciado por <strong className="text-[#3D3230] dark:text-[#F8ECE8]">{report.reporter_nickname}</strong>
+                            <span className="text-xs text-[#3A2440]/60 dark:text-[#8E7A93]">
+                              Denunciado por <strong className="text-[#3A2440] dark:text-[#FCEFF5]">{report.reporter_nickname}</strong>
                             </span>
                           </div>
-                          <span className="text-[11px] text-[#3D3230]/50 dark:text-[#A79895]">
+                          <span className="text-[11px] text-[#3A2440]/50 dark:text-[#8E7A93]">
                             {new Date(report.created_at).toLocaleString('pt-BR')}
                           </span>
                         </div>
 
                         {/* Motivo */}
-                        <div className="p-3 rounded-2xl bg-[#FBEFEA] dark:bg-[#2E1E1C] text-xs space-y-1">
-                          <span className="font-bold text-[#8C4A3C] dark:text-[#F3D6CB] block">
+                        <div className="p-3 rounded-2xl bg-[#FFEFF5] dark:bg-[#2C1C2E] text-xs space-y-1">
+                          <span className="font-bold text-[#C93468] dark:text-[#FAD3E1] block">
                             Motivo alegado:
                           </span>
-                          <p className="text-[#3D3230] dark:text-[#E0D0CC] italic">
+                          <p className="text-[#3A2440] dark:text-[#EBD8E6] italic">
                             "{report.reason}"
                           </p>
                         </div>
 
                         {/* Conteúdo Reportado */}
-                        <div className="p-3.5 rounded-2xl bg-[#FBF3EF] dark:bg-[#1E1817] border border-[#F3D6CB]/60 dark:border-[#382C29] space-y-1">
-                          <div className="flex items-center justify-between text-[11px] text-[#3D3230]/60 dark:text-[#A79895]">
+                        <div className="p-3.5 rounded-2xl bg-[#FFF6F9] dark:bg-[#1D1521] border border-[#FAD3E1]/60 dark:border-[#3B2A3F] space-y-1">
+                          <div className="flex items-center justify-between text-[11px] text-[#3A2440]/60 dark:text-[#8E7A93]">
                             <span>Conteúdo do autor: <strong>{report.author_nickname}</strong></span>
                           </div>
-                          <p className="text-xs sm:text-sm text-[#3D3230] dark:text-[#F8ECE8] font-medium leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[#3A2440] dark:text-[#FCEFF5] font-medium leading-relaxed">
                             {report.target_content}
                           </p>
                         </div>
 
                         {/* Moderation Action Buttons */}
-                        <div className="pt-2 border-t border-[#F3D6CB]/40 dark:border-[#382C29] flex flex-wrap items-center justify-end gap-2">
+                        <div className="pt-2 border-t border-[#FAD3E1]/40 dark:border-[#3B2A3F] flex flex-wrap items-center justify-end gap-2">
                           <button
                             onClick={() => handleResolveReport(report, 'manter')}
-                            className="py-2 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/15 text-[#3D3230] dark:text-[#F8ECE8] text-xs font-semibold transition cursor-pointer"
+                            className="py-2 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/15 text-[#3A2440] dark:text-[#FCEFF5] text-xs font-semibold transition cursor-pointer"
                           >
                             Manter Conteúdo (Resolver)
                           </button>
@@ -785,7 +785,7 @@ export const AdminPage: React.FC = () => {
 
                           <button
                             onClick={() => handleResolveReport(report, 'advertir')}
-                            className="py-2 px-3 rounded-xl bg-[#8C4A3C]/15 hover:bg-[#8C4A3C]/25 text-[#8C4A3C] dark:text-[#F3D6CB] text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                            className="py-2 px-3 rounded-xl bg-[#C93468]/15 hover:bg-[#C93468]/25 text-[#C93468] dark:text-[#FAD3E1] text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                           >
                             <AlertCircle className="w-3.5 h-3.5" />
                             <span>Advertir Mãe</span>
@@ -793,7 +793,7 @@ export const AdminPage: React.FC = () => {
 
                           <button
                             onClick={() => setBanConfirmTarget(report)}
-                            className="py-2 px-3 rounded-xl bg-[#B03622] hover:bg-[#8f2b1a] text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-xs"
+                            className="py-2 px-3 rounded-xl bg-[#C62841] hover:bg-[#A01E33] text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-xs"
                           >
                             <Ban className="w-3.5 h-3.5" />
                             <span>Banir da Comunidade</span>
@@ -808,53 +808,53 @@ export const AdminPage: React.FC = () => {
             {/* SUB-TAB 2: ALERTAS DE RISCO */}
             {moderationSubTab === 'risco' && (
               <div className="space-y-4">
-                <div className="p-4 rounded-3xl bg-[#B03622]/10 border border-[#B03622]/30 space-y-1.5">
-                  <div className="flex items-center gap-2 text-[#B03622] font-bold text-sm">
+                <div className="p-4 rounded-3xl bg-[#C62841]/10 border border-[#C62841]/30 space-y-1.5">
+                  <div className="flex items-center gap-2 text-[#C62841] font-bold text-sm">
                     <HeartHandshake className="w-4 h-4" />
                     <span>Acolhimento Humano e Prevenção de Crise</span>
                   </div>
-                  <p className="text-xs text-[#3D3230]/80 dark:text-[#D1C2BE]">
+                  <p className="text-xs text-[#3A2440]/80 dark:text-[#DCC9DD]">
                     Estes textos acionaram as palavras de risco cadastradas (ex: desespero extremo, intenção autolesiva ou ideação).
                     O app já exibiu o modal acolhedor com CVV 188 e SAMU 192 no momento do envio. Aqui você faz o acompanhamento humanizado.
                   </p>
                 </div>
 
                 {riskAlerts.length === 0 ? (
-                  <p className="text-xs text-[#3D3230]/60 text-center py-8">
+                  <p className="text-xs text-[#3A2440]/60 text-center py-8">
                     Nenhum alerta de risco registrado.
                   </p>
                 ) : (
                   riskAlerts.map((alert) => (
                     <div
                       key={alert.id}
-                      className={`p-4 rounded-3xl bg-white dark:bg-[#251E1C] border ${
+                      className={`p-4 rounded-3xl bg-white dark:bg-[#251B29] border ${
                         alert.status === 'pendente'
-                          ? 'border-[#B03622]/40 shadow-xs'
-                          : 'border-[#F3D6CB]/60 opacity-80'
+                          ? 'border-[#C62841]/40 shadow-xs'
+                          : 'border-[#FAD3E1]/60 opacity-80'
                       } space-y-2.5`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded-lg bg-[#B03622] text-white text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded-lg bg-[#C62841] text-white text-[10px] font-bold">
                             Expressão: "{alert.matched_word}"
                           </span>
-                          <span className="text-xs font-bold text-[#3D3230] dark:text-[#F8ECE8]">
+                          <span className="text-xs font-bold text-[#3A2440] dark:text-[#FCEFF5]">
                             {alert.user_nickname || 'Mãe Anônima'}
                           </span>
                         </div>
-                        <span className="text-[11px] text-[#3D3230]/50 dark:text-[#A79895]">
+                        <span className="text-[11px] text-[#3A2440]/50 dark:text-[#8E7A93]">
                           {new Date(alert.created_at).toLocaleString('pt-BR')}
                         </span>
                       </div>
 
-                      <p className="text-xs sm:text-sm text-[#3D3230] dark:text-[#F8ECE8] italic bg-[#FBF3EF] dark:bg-[#1E1817] p-3 rounded-2xl border border-[#F3D6CB]/40">
+                      <p className="text-xs sm:text-sm text-[#3A2440] dark:text-[#FCEFF5] italic bg-[#FFF6F9] dark:bg-[#1D1521] p-3 rounded-2xl border border-[#FAD3E1]/40">
                         "{alert.text}"
                       </p>
 
                       <div className="flex items-center justify-between pt-1">
                         <span
                           className={`text-xs font-bold ${
-                            alert.status === 'pendente' ? 'text-[#B03622]' : 'text-[#6F7F62]'
+                            alert.status === 'pendente' ? 'text-[#C62841]' : 'text-[#13806E]'
                           }`}
                         >
                           {alert.status === 'pendente' ? '● Pendente de acolhimento' : '✓ Acompanhado'}
@@ -863,7 +863,7 @@ export const AdminPage: React.FC = () => {
                         {alert.status === 'pendente' && (
                           <button
                             onClick={() => handleMarkAccompanied(alert.id)}
-                            className="py-1.5 px-3 rounded-xl bg-[#6F7F62] hover:bg-[#5b6a50] text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                            className="py-1.5 px-3 rounded-xl bg-[#13806E] hover:bg-[#5b6a50] text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>Marcar como Acompanhado</span>
@@ -886,19 +886,19 @@ export const AdminPage: React.FC = () => {
             {/* Header with suggestions trigger */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="font-serif font-bold text-base sm:text-lg text-[#8C4A3C] dark:text-[#F3D6CB]">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[#C93468] dark:text-[#FAD3E1]">
                   Pergunta do Dia para as Turmas
                 </h3>
-                <p className="text-xs text-[#3D3230]/65 dark:text-[#D1C2BE]">
+                <p className="text-xs text-[#3A2440]/65 dark:text-[#DCC9DD]">
                   Agende perguntas acolhedoras diárias que aparecem no topo de cada turma
                 </p>
               </div>
 
               <button
                 onClick={() => setShowSuggestionsDrawer(!showSuggestionsDrawer)}
-                className="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FBEFEA] to-[#F3D6CB]/60 dark:from-[#322320] dark:to-[#251E1C] border border-[#8C4A3C]/30 text-[#8C4A3C] dark:text-[#F3D6CB] text-xs font-bold flex items-center justify-center gap-2 hover:border-[#8C4A3C] transition shadow-xs cursor-pointer"
+                className="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FFEFF5] to-[#FAD3E1]/60 dark:from-[#33223A] dark:to-[#251B29] border border-[#C93468]/30 text-[#C93468] dark:text-[#FAD3E1] text-xs font-bold flex items-center justify-center gap-2 hover:border-[#C93468] transition shadow-xs cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-[#8C4A3C]" />
+                <Sparkles className="w-4 h-4 text-[#C93468]" />
                 <span>{showSuggestionsDrawer ? 'Fechar Sugestões' : 'Ver 30 Sugestões Prontas'}</span>
                 {showSuggestionsDrawer ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
               </button>
@@ -906,21 +906,21 @@ export const AdminPage: React.FC = () => {
 
             {/* 30 Suggestions Box Drawer */}
             {showSuggestionsDrawer && (
-              <div className="p-5 rounded-3xl bg-[#FBF3EF] dark:bg-[#1E1817] border border-[#F3D6CB] dark:border-[#382C29] space-y-3 animate-in fade-in duration-150">
+              <div className="p-5 rounded-3xl bg-[#FFF6F9] dark:bg-[#1D1521] border border-[#FAD3E1] dark:border-[#3B2A3F] space-y-3 animate-in fade-in duration-150">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-serif font-bold text-sm text-[#8C4A3C] dark:text-[#F3D6CB]">
+                  <h4 className="font-serif font-bold text-sm text-[#C93468] dark:text-[#FAD3E1]">
                     Banco de 30 Sugestões Acolhedoras (1 toque para usar):
                   </h4>
-                  <span className="text-[11px] text-[#3D3230]/60">30 perguntas prontas</span>
+                  <span className="text-[11px] text-[#3A2440]/60">30 perguntas prontas</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-72 overflow-y-auto p-1 pr-2">
                   {READY_QUESTION_SUGGESTIONS.map((sug, idx) => (
                     <div
                       key={idx}
-                      className="p-2.5 rounded-2xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/60 hover:border-[#8C4A3C] transition flex items-center justify-between gap-2"
+                      className="p-2.5 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/60 hover:border-[#C93468] transition flex items-center justify-between gap-2"
                     >
-                      <p className="text-xs text-[#3D3230] dark:text-[#F8ECE8] leading-tight">
+                      <p className="text-xs text-[#3A2440] dark:text-[#FCEFF5] leading-tight">
                         {idx + 1}. {sug}
                       </p>
                       <button
@@ -929,7 +929,7 @@ export const AdminPage: React.FC = () => {
                           setNewQuestionText(sug);
                           showToast('Sugestão copiada para o formulário!');
                         }}
-                        className="py-1 px-2.5 rounded-xl bg-[#8C4A3C] text-white text-[10px] font-bold shrink-0 hover:bg-[#73392E] cursor-pointer"
+                        className="py-1 px-2.5 rounded-xl bg-[#C93468] text-white text-[10px] font-bold shrink-0 hover:bg-[#A2244F] cursor-pointer"
                       >
                         Usar
                       </button>
@@ -942,15 +942,15 @@ export const AdminPage: React.FC = () => {
             {/* Create & Schedule Form */}
             <form
               onSubmit={handleSaveScheduledQuestion}
-              className="p-5 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs space-y-4"
+              className="p-5 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs space-y-4"
             >
-              <h4 className="font-serif font-bold text-sm text-[#3D3230] dark:text-[#F8ECE8] uppercase tracking-wider">
+              <h4 className="font-serif font-bold text-sm text-[#3A2440] dark:text-[#FCEFF5] uppercase tracking-wider">
                 Nova Pergunta Programada
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#3D3230] dark:text-[#E0D0CC] mb-1">
+                  <label className="block text-xs font-semibold text-[#3A2440] dark:text-[#EBD8E6] mb-1">
                     Data de Exibição
                   </label>
                   <input
@@ -958,18 +958,18 @@ export const AdminPage: React.FC = () => {
                     required
                     value={newQuestionDate}
                     onChange={(e) => setNewQuestionDate(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#FBF3EF] dark:bg-[#1E1817] border border-[#F3D6CB] dark:border-[#3E2B27] rounded-xl text-xs sm:text-sm text-[#3D3230] dark:text-[#F8ECE8] focus:outline-none focus:ring-2 focus:ring-[#8C4A3C]/40"
+                    className="w-full px-3.5 py-2.5 bg-[#FFF6F9] dark:bg-[#1D1521] border border-[#FAD3E1] dark:border-[#402B45] rounded-xl text-xs sm:text-sm text-[#3A2440] dark:text-[#FCEFF5] focus:outline-none focus:ring-2 focus:ring-[#C93468]/40"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#3D3230] dark:text-[#E0D0CC] mb-1">
+                  <label className="block text-xs font-semibold text-[#3A2440] dark:text-[#EBD8E6] mb-1">
                     Turma Alvo
                   </label>
                   <select
                     value={newQuestionTurma}
                     onChange={(e) => setNewQuestionTurma(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#FBF3EF] dark:bg-[#1E1817] border border-[#F3D6CB] dark:border-[#3E2B27] rounded-xl text-xs sm:text-sm text-[#3D3230] dark:text-[#F8ECE8] focus:outline-none focus:ring-2 focus:ring-[#8C4A3C]/40"
+                    className="w-full px-3.5 py-2.5 bg-[#FFF6F9] dark:bg-[#1D1521] border border-[#FAD3E1] dark:border-[#402B45] rounded-xl text-xs sm:text-sm text-[#3A2440] dark:text-[#FCEFF5] focus:outline-none focus:ring-2 focus:ring-[#C93468]/40"
                   >
                     <option value="all">Todas as turmas ativas simultaneamente</option>
                     {turmas.map((t) => (
@@ -982,7 +982,7 @@ export const AdminPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#3D3230] dark:text-[#E0D0CC] mb-1">
+                <label className="block text-xs font-semibold text-[#3A2440] dark:text-[#EBD8E6] mb-1">
                   Texto da Pergunta
                 </label>
                 <textarea
@@ -991,7 +991,7 @@ export const AdminPage: React.FC = () => {
                   placeholder="Ex: O que ninguém te contou sobre o puerpério e você gostaria de ter sabido antes?"
                   value={newQuestionText}
                   onChange={(e) => setNewQuestionText(e.target.value)}
-                  className="w-full p-3.5 bg-[#FBF3EF] dark:bg-[#1E1817] border border-[#F3D6CB] dark:border-[#3E2B27] rounded-2xl text-xs sm:text-sm text-[#3D3230] dark:text-[#F8ECE8] focus:outline-none focus:ring-2 focus:ring-[#8C4A3C]/40 resize-none"
+                  className="w-full p-3.5 bg-[#FFF6F9] dark:bg-[#1D1521] border border-[#FAD3E1] dark:border-[#402B45] rounded-2xl text-xs sm:text-sm text-[#3A2440] dark:text-[#FCEFF5] focus:outline-none focus:ring-2 focus:ring-[#C93468]/40 resize-none"
                 />
               </div>
 
@@ -999,7 +999,7 @@ export const AdminPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSavingQuestion || !newQuestionText.trim()}
-                  className="py-2.5 px-5 rounded-2xl bg-[#8C4A3C] hover:bg-[#73392E] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition active:scale-95 cursor-pointer disabled:opacity-50"
+                  className="py-2.5 px-5 rounded-2xl bg-[#C93468] hover:bg-[#A2244F] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition active:scale-95 cursor-pointer disabled:opacity-50"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{isSavingQuestion ? 'Salvando...' : 'Agendar Pergunta'}</span>
@@ -1009,12 +1009,12 @@ export const AdminPage: React.FC = () => {
 
             {/* List of Scheduled / Active Questions */}
             <div className="space-y-3">
-              <h4 className="font-serif font-bold text-sm text-[#8C4A3C] dark:text-[#F3D6CB] uppercase tracking-wider">
+              <h4 className="font-serif font-bold text-sm text-[#C93468] dark:text-[#FAD3E1] uppercase tracking-wider">
                 Cronograma de Perguntas ({scheduledQuestions.length})
               </h4>
 
               {scheduledQuestions.length === 0 ? (
-                <p className="text-xs text-[#3D3230]/60 text-center py-6">
+                <p className="text-xs text-[#3A2440]/60 text-center py-6">
                   Nenhuma pergunta agendada no momento.
                 </p>
               ) : (
@@ -1026,10 +1026,10 @@ export const AdminPage: React.FC = () => {
                   return (
                     <div
                       key={q.id}
-                      className={`p-4 rounded-3xl bg-white dark:bg-[#251E1C] border ${
+                      className={`p-4 rounded-3xl bg-white dark:bg-[#251B29] border ${
                         isToday
-                          ? 'border-[#8C4A3C] shadow-xs'
-                          : 'border-[#F3D6CB]/60 dark:border-[#382C29]'
+                          ? 'border-[#C93468] shadow-xs'
+                          : 'border-[#FAD3E1]/60 dark:border-[#3B2A3F]'
                       } flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3`}
                     >
                       <div className="space-y-1">
@@ -1037,15 +1037,15 @@ export const AdminPage: React.FC = () => {
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                               isToday
-                                ? 'bg-[#8C4A3C] text-white'
+                                ? 'bg-[#C93468] text-white'
                                 : isFuture
-                                ? 'bg-[#6F7F62]/15 text-[#6F7F62]'
+                                ? 'bg-[#13806E]/15 text-[#13806E]'
                                 : 'bg-gray-200 text-gray-700'
                             }`}
                           >
                             {isToday ? 'Hoje em Destaque' : isFuture ? 'Agendada' : 'Passada'}
                           </span>
-                          <span className="text-xs font-semibold text-[#3D3230]/70 dark:text-[#A79895]">
+                          <span className="text-xs font-semibold text-[#3A2440]/70 dark:text-[#8E7A93]">
                             {new Date(q.date + 'T12:00:00').toLocaleDateString('pt-BR', {
                               weekday: 'short',
                               day: '2-digit',
@@ -1053,14 +1053,14 @@ export const AdminPage: React.FC = () => {
                             })}
                           </span>
                         </div>
-                        <p className="text-xs sm:text-sm font-bold text-[#3D3230] dark:text-[#F8ECE8]">
+                        <p className="text-xs sm:text-sm font-bold text-[#3A2440] dark:text-[#FCEFF5]">
                           "{q.question}"
                         </p>
                       </div>
 
                       <button
                         onClick={() => handleDeleteScheduledQuestion(q.id)}
-                        className="p-2 rounded-xl text-[#B03622] hover:bg-[#B03622]/10 transition cursor-pointer shrink-0"
+                        className="p-2 rounded-xl text-[#C62841] hover:bg-[#C62841]/10 transition cursor-pointer shrink-0"
                         title="Remover pergunta"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -1080,10 +1080,10 @@ export const AdminPage: React.FC = () => {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="font-serif font-bold text-base sm:text-lg text-[#8C4A3C] dark:text-[#F3D6CB]">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[#C93468] dark:text-[#FAD3E1]">
                   Turmas da Maternidade
                 </h3>
-                <p className="text-xs text-[#3D3230]/65 dark:text-[#D1C2BE]">
+                <p className="text-xs text-[#3A2440]/65 dark:text-[#DCC9DD]">
                   Monitore o número de mães por mês e junte turmas pequenas para não deixar ninguém sem acolhimento
                 </p>
               </div>
@@ -1093,15 +1093,15 @@ export const AdminPage: React.FC = () => {
               {turmas.map((turma) => (
                 <div
                   key={turma.id}
-                  className="p-5 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                  className="p-5 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <h4 className="font-serif font-bold text-base text-[#3D3230] dark:text-[#F8ECE8]">
+                      <h4 className="font-serif font-bold text-base text-[#3A2440] dark:text-[#FCEFF5]">
                         {turma.label}
                       </h4>
                       {turma.is_merged && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#6F7F62]/15 text-[#6F7F62] text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#13806E]/15 text-[#13806E] text-[10px] font-bold">
                           Unida com {turma.merged_with_label}
                         </span>
                       )}
@@ -1112,7 +1112,7 @@ export const AdminPage: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-[#3D3230]/70 dark:text-[#D1C2BE]">
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-[#3A2440]/70 dark:text-[#DCC9DD]">
                       <span><strong>{turma.mothers_count}</strong> mães acolhidas</span>
                       <span>•</span>
                       <span><strong>{turma.posts_this_week || 12}</strong> posts esta semana</span>
@@ -1124,7 +1124,7 @@ export const AdminPage: React.FC = () => {
                     {turma.is_merged ? (
                       <button
                         onClick={() => handleToggleMergeTurma(turma.id)}
-                        className="py-2 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/15 text-[#3D3230] dark:text-[#F8ECE8] text-xs font-semibold transition cursor-pointer"
+                        className="py-2 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/15 text-[#3A2440] dark:text-[#FCEFF5] text-xs font-semibold transition cursor-pointer"
                       >
                         Desfazer Junção
                       </button>
@@ -1137,7 +1137,7 @@ export const AdminPage: React.FC = () => {
                             handleToggleMergeTurma(turma.id, adjacent.id);
                           }
                         }}
-                        className="py-2 px-3.5 rounded-xl bg-[#6F7F62] hover:bg-[#5b6a50] text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-xs"
+                        className="py-2 px-3.5 rounded-xl bg-[#13806E] hover:bg-[#5b6a50] text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-xs"
                       >
                         <Layers className="w-3.5 h-3.5" />
                         <span>Juntar com Turma Vizinha</span>
@@ -1157,16 +1157,16 @@ export const AdminPage: React.FC = () => {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="font-serif font-bold text-base sm:text-lg text-[#8C4A3C] dark:text-[#F3D6CB]">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[#C93468] dark:text-[#FAD3E1]">
                   Mães e Suporte a Acessos
                 </h3>
-                <p className="text-xs text-[#3D3230]/65 dark:text-[#D1C2BE]">
+                <p className="text-xs text-[#3A2440]/65 dark:text-[#DCC9DD]">
                   Buscar por apelido anônimo ou e-mail para estender ou liberar acesso manualmente
                 </p>
               </div>
 
               {/* Privacy badge */}
-              <div className="px-3 py-1.5 rounded-2xl bg-[#6F7F62]/10 border border-[#6F7F62]/30 text-[#6F7F62] text-xs font-bold flex items-center gap-2">
+              <div className="px-3 py-1.5 rounded-2xl bg-[#13806E]/10 border border-[#13806E]/30 text-[#13806E] text-xs font-bold flex items-center gap-2">
                 <Lock className="w-3.5 h-3.5" />
                 <span>Registros pessoais preservados e estritamente privados</span>
               </div>
@@ -1174,20 +1174,20 @@ export const AdminPage: React.FC = () => {
 
             {/* Search Input */}
             <div className="relative">
-              <Search className="w-4 h-4 text-[#3D3230]/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#3A2440]/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Buscar por apelido anônimo ou e-mail da mãe..."
                 value={searchMother}
                 onChange={(e) => setSearchMother(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#251E1C] border border-[#F3D6CB] dark:border-[#3E2B27] rounded-2xl text-xs sm:text-sm text-[#3D3230] dark:text-[#F8ECE8] focus:outline-none focus:ring-2 focus:ring-[#8C4A3C]/40 shadow-xs"
+                className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#251B29] border border-[#FAD3E1] dark:border-[#402B45] rounded-2xl text-xs sm:text-sm text-[#3A2440] dark:text-[#FCEFF5] focus:outline-none focus:ring-2 focus:ring-[#C93468]/40 shadow-xs"
               />
             </div>
 
             {/* Mothers List */}
             <div className="space-y-3">
               {mothers.length === 0 ? (
-                <p className="text-xs text-[#3D3230]/60 text-center py-8">
+                <p className="text-xs text-[#3A2440]/60 text-center py-8">
                   Nenhuma mãe encontrada com o termo pesquisado.
                 </p>
               ) : (
@@ -1203,7 +1203,7 @@ export const AdminPage: React.FC = () => {
                   return (
                     <div
                       key={mother.id}
-                      className="p-5 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                      className="p-5 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
                     >
                       <div className="flex items-center gap-3">
                         <div
@@ -1215,14 +1215,14 @@ export const AdminPage: React.FC = () => {
 
                         <div>
                           <div className="flex items-center gap-2">
-                            <h4 className="font-serif font-bold text-sm sm:text-base text-[#3D3230] dark:text-[#F8ECE8]">
+                            <h4 className="font-serif font-bold text-sm sm:text-base text-[#3A2440] dark:text-[#FCEFF5]">
                               {mother.nickname || 'Mãe Sem Apelido'}
                             </h4>
-                            <span className="px-2 py-0.5 rounded-md bg-[#FBEFEA] dark:bg-[#342421] text-[#8C4A3C] text-[10px] font-bold capitalize">
+                            <span className="px-2 py-0.5 rounded-md bg-[#FFEFF5] dark:bg-[#35233A] text-[#C93468] text-[10px] font-bold capitalize">
                               {mother.phase === 'gestante' ? 'Gestante' : 'Mãe'}
                             </span>
                             {mother.banned_community && (
-                              <span className="px-2 py-0.5 rounded-md bg-[#B03622] text-white text-[10px] font-bold">
+                              <span className="px-2 py-0.5 rounded-md bg-[#C62841] text-white text-[10px] font-bold">
                                 Banida
                               </span>
                             )}
@@ -1233,19 +1233,19 @@ export const AdminPage: React.FC = () => {
                             )}
                           </div>
 
-                          <p className="text-xs text-[#3D3230]/60 dark:text-[#A79895] font-mono mt-0.5">
+                          <p className="text-xs text-[#3A2440]/60 dark:text-[#8E7A93] font-mono mt-0.5">
                             {mother.email || 'email-demonstracao@exemplo.com'}
                           </p>
 
                           <div className="flex items-center gap-2 mt-1 text-xs">
                             <span
                               className={`font-semibold flex items-center gap-1 ${
-                                isAccessActive ? 'text-[#6F7F62]' : 'text-[#B03622]'
+                                isAccessActive ? 'text-[#13806E]' : 'text-[#C62841]'
                               }`}
                             >
                               <span
                                 className={`w-2 h-2 rounded-full ${
-                                  isAccessActive ? 'bg-[#6F7F62]' : 'bg-[#B03622]'
+                                  isAccessActive ? 'bg-[#13806E]' : 'bg-[#C62841]'
                                 }`}
                               />
                               {isAccessActive
@@ -1253,7 +1253,7 @@ export const AdminPage: React.FC = () => {
                                 : 'Acesso expirado'}
                             </span>
                             {accessUntilDate && (
-                              <span className="text-[11px] text-[#3D3230]/40">
+                              <span className="text-[11px] text-[#3A2440]/40">
                                 • até {accessUntilDate.toLocaleDateString('pt-BR')}
                               </span>
                             )}
@@ -1265,7 +1265,7 @@ export const AdminPage: React.FC = () => {
                       <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
                         <button
                           onClick={() => setSelectedMotherForAccess(mother)}
-                          className="py-2 px-3 rounded-xl bg-[#8C4A3C] hover:bg-[#73392E] text-white text-xs font-bold flex items-center gap-1.5 transition active:scale-95 cursor-pointer shadow-xs"
+                          className="py-2 px-3 rounded-xl bg-[#C93468] hover:bg-[#A2244F] text-white text-xs font-bold flex items-center gap-1.5 transition active:scale-95 cursor-pointer shadow-xs"
                         >
                           <Calendar className="w-3.5 h-3.5" />
                           <span>Liberar / Estender Acesso</span>
@@ -1273,7 +1273,7 @@ export const AdminPage: React.FC = () => {
 
                         <button
                           onClick={() => handleWarnMother(mother)}
-                          className="py-2 px-3 rounded-xl bg-[#FBEFEA] hover:bg-[#F3D6CB]/60 text-[#8C4A3C] dark:bg-[#342421] dark:text-[#F3D6CB] text-xs font-semibold transition cursor-pointer"
+                          className="py-2 px-3 rounded-xl bg-[#FFEFF5] hover:bg-[#FAD3E1]/60 text-[#C93468] dark:bg-[#35233A] dark:text-[#FAD3E1] text-xs font-semibold transition cursor-pointer"
                         >
                           Advertir
                         </button>
@@ -1281,14 +1281,14 @@ export const AdminPage: React.FC = () => {
                         {mother.banned_community ? (
                           <button
                             onClick={() => handleToggleMotherBan(mother, false)}
-                            className="py-2 px-3 rounded-xl bg-[#6F7F62]/15 text-[#6F7F62] text-xs font-bold hover:bg-[#6F7F62]/25 transition cursor-pointer"
+                            className="py-2 px-3 rounded-xl bg-[#13806E]/15 text-[#13806E] text-xs font-bold hover:bg-[#13806E]/25 transition cursor-pointer"
                           >
                             Reativar Comunidade
                           </button>
                         ) : (
                           <button
                             onClick={() => setMotherBanConfirm(mother)}
-                            className="py-2 px-3 rounded-xl bg-[#B03622]/10 hover:bg-[#B03622]/20 text-[#B03622] text-xs font-bold transition cursor-pointer"
+                            className="py-2 px-3 rounded-xl bg-[#C62841]/10 hover:bg-[#C62841]/20 text-[#C62841] text-xs font-bold transition cursor-pointer"
                           >
                             Banir
                           </button>
@@ -1306,46 +1306,46 @@ export const AdminPage: React.FC = () => {
       {/* MODAL: EXTEND ACCESS DIALOG */}
       {selectedMotherForAccess && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="w-full max-w-sm rounded-3xl bg-[#FBF3EF] dark:bg-[#251E1C] p-6 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29] space-y-4">
+          <div className="w-full max-w-sm rounded-3xl bg-[#FFF6F9] dark:bg-[#251B29] p-6 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F] space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-serif font-bold text-base text-[#8C4A3C] dark:text-[#F3D6CB]">
+              <h3 className="font-serif font-bold text-base text-[#C93468] dark:text-[#FAD3E1]">
                 Estender Acesso de Suporte
               </h3>
               <button
                 onClick={() => setSelectedMotherForAccess(null)}
-                className="w-7 h-7 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3D3230]/70 cursor-pointer"
+                className="w-7 h-7 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3A2440]/70 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-[#3D3230]/70 dark:text-[#D1C2BE]">
+            <p className="text-xs text-[#3A2440]/70 dark:text-[#DCC9DD]">
               Usuária: <strong>{selectedMotherForAccess.nickname || selectedMotherForAccess.email}</strong>
             </p>
 
             <div className="grid grid-cols-3 gap-2">
               <button
                 onClick={() => handleExtendAccessDays(selectedMotherForAccess, 30)}
-                className="py-2.5 px-2 rounded-xl bg-white dark:bg-[#1E1817] border border-[#F3D6CB] text-[#8C4A3C] text-xs font-bold hover:bg-[#FBEFEA] transition cursor-pointer"
+                className="py-2.5 px-2 rounded-xl bg-white dark:bg-[#1D1521] border border-[#FAD3E1] text-[#C93468] text-xs font-bold hover:bg-[#FFEFF5] transition cursor-pointer"
               >
                 +30 Dias
               </button>
               <button
                 onClick={() => handleExtendAccessDays(selectedMotherForAccess, 60)}
-                className="py-2.5 px-2 rounded-xl bg-white dark:bg-[#1E1817] border border-[#F3D6CB] text-[#8C4A3C] text-xs font-bold hover:bg-[#FBEFEA] transition cursor-pointer"
+                className="py-2.5 px-2 rounded-xl bg-white dark:bg-[#1D1521] border border-[#FAD3E1] text-[#C93468] text-xs font-bold hover:bg-[#FFEFF5] transition cursor-pointer"
               >
                 +60 Dias
               </button>
               <button
                 onClick={() => handleExtendAccessDays(selectedMotherForAccess, 365)}
-                className="py-2.5 px-2 rounded-xl bg-[#8C4A3C] text-white text-xs font-bold hover:bg-[#73392E] transition cursor-pointer shadow-xs"
+                className="py-2.5 px-2 rounded-xl bg-[#C93468] text-white text-xs font-bold hover:bg-[#A2244F] transition cursor-pointer shadow-xs"
               >
                 +1 Ano
               </button>
             </div>
 
-            <div className="pt-2 border-t border-[#F3D6CB]/40 space-y-2">
-              <label className="block text-xs font-semibold text-[#3D3230] dark:text-[#E0D0CC]">
+            <div className="pt-2 border-t border-[#FAD3E1]/40 space-y-2">
+              <label className="block text-xs font-semibold text-[#3A2440] dark:text-[#EBD8E6]">
                 Ou escolher data específica:
               </label>
               <div className="flex gap-2">
@@ -1353,12 +1353,12 @@ export const AdminPage: React.FC = () => {
                   type="date"
                   value={customAccessDate}
                   onChange={(e) => setCustomAccessDate(e.target.value)}
-                  className="flex-1 px-3 py-2 bg-white dark:bg-[#1E1817] border border-[#F3D6CB] rounded-xl text-xs text-[#3D3230] dark:text-[#F8ECE8]"
+                  className="flex-1 px-3 py-2 bg-white dark:bg-[#1D1521] border border-[#FAD3E1] rounded-xl text-xs text-[#3A2440] dark:text-[#FCEFF5]"
                 />
                 <button
                   disabled={!customAccessDate}
                   onClick={() => handleCustomDateExtend(selectedMotherForAccess)}
-                  className="py-2 px-3 rounded-xl bg-[#8C4A3C] text-white text-xs font-bold disabled:opacity-50 cursor-pointer"
+                  className="py-2 px-3 rounded-xl bg-[#C93468] text-white text-xs font-bold disabled:opacity-50 cursor-pointer"
                 >
                   Salvar
                 </button>
@@ -1371,21 +1371,21 @@ export const AdminPage: React.FC = () => {
       {/* MODAL: CONFIRM BAN FROM REPORT */}
       {banConfirmTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="w-full max-w-sm rounded-3xl bg-[#FBF3EF] dark:bg-[#251E1C] p-6 shadow-2xl border border-[#B03622]/40 space-y-4">
-            <div className="w-12 h-12 rounded-full bg-[#B03622]/15 text-[#B03622] flex items-center justify-center mx-auto">
+          <div className="w-full max-w-sm rounded-3xl bg-[#FFF6F9] dark:bg-[#251B29] p-6 shadow-2xl border border-[#C62841]/40 space-y-4">
+            <div className="w-12 h-12 rounded-full bg-[#C62841]/15 text-[#C62841] flex items-center justify-center mx-auto">
               <Ban className="w-6 h-6" />
             </div>
 
             <div className="text-center space-y-1">
-              <h3 className="font-serif font-bold text-lg text-[#B03622]">
+              <h3 className="font-serif font-bold text-lg text-[#C62841]">
                 Confirmar Banimento da Comunidade?
               </h3>
-              <p className="text-xs text-[#3D3230]/80 dark:text-[#D1C2BE]">
+              <p className="text-xs text-[#3A2440]/80 dark:text-[#DCC9DD]">
                 A usuária <strong>{banConfirmTarget.author_nickname}</strong> não poderá mais postar, responder ou enviar mensagens privadas na comunidade.
               </p>
             </div>
 
-            <div className="p-3 rounded-2xl bg-[#6F7F62]/10 border border-[#6F7F62]/30 text-xs text-[#6F7F62] flex items-start gap-2">
+            <div className="p-3 rounded-2xl bg-[#13806E]/10 border border-[#13806E]/30 text-xs text-[#13806E] flex items-start gap-2">
               <Lock className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
                 <strong>Privacidade garantida:</strong> os registros pessoais dela (diário, mamadas, contrações e cartas) permanecem intactos e acessíveis exclusivamente por ela.
@@ -1395,13 +1395,13 @@ export const AdminPage: React.FC = () => {
             <div className="flex gap-2">
               <button
                 onClick={() => setBanConfirmTarget(null)}
-                className="flex-1 py-2.5 rounded-2xl bg-white dark:bg-[#1E1817] border border-[#F3D6CB] text-xs font-bold text-[#3D3230] hover:bg-[#FBEFEA] cursor-pointer"
+                className="flex-1 py-2.5 rounded-2xl bg-white dark:bg-[#1D1521] border border-[#FAD3E1] text-xs font-bold text-[#3A2440] hover:bg-[#FFEFF5] cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 onClick={() => handleResolveReport(banConfirmTarget, 'banir')}
-                className="flex-1 py-2.5 rounded-2xl bg-[#B03622] hover:bg-[#8f2b1a] text-xs font-bold text-white shadow-xs cursor-pointer"
+                className="flex-1 py-2.5 rounded-2xl bg-[#C62841] hover:bg-[#A01E33] text-xs font-bold text-white shadow-xs cursor-pointer"
               >
                 Sim, Banir da Turma
               </button>
@@ -1413,22 +1413,22 @@ export const AdminPage: React.FC = () => {
       {/* MODAL: DIRECT CONFIRM BAN FROM MOTHERS LIST */}
       {motherBanConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="w-full max-w-sm rounded-3xl bg-[#FBF3EF] dark:bg-[#251E1C] p-6 shadow-2xl border border-[#B03622]/40 space-y-4">
-            <div className="w-12 h-12 rounded-full bg-[#B03622]/15 text-[#B03622] flex items-center justify-center mx-auto">
+          <div className="w-full max-w-sm rounded-3xl bg-[#FFF6F9] dark:bg-[#251B29] p-6 shadow-2xl border border-[#C62841]/40 space-y-4">
+            <div className="w-12 h-12 rounded-full bg-[#C62841]/15 text-[#C62841] flex items-center justify-center mx-auto">
               <Ban className="w-6 h-6" />
             </div>
 
             <div className="text-center space-y-1">
-              <h3 className="font-serif font-bold text-lg text-[#B03622]">
+              <h3 className="font-serif font-bold text-lg text-[#C62841]">
                 Suspender da Comunidade?
               </h3>
-              <p className="text-xs text-[#3D3230]/80 dark:text-[#D1C2BE]">
+              <p className="text-xs text-[#3A2440]/80 dark:text-[#DCC9DD]">
                 Usuária: <strong>{motherBanConfirm.nickname || motherBanConfirm.email}</strong>.
                 Esta ação impede novas postagens e mensagens privadas.
               </p>
             </div>
 
-            <div className="p-3 rounded-2xl bg-[#6F7F62]/10 border border-[#6F7F62]/30 text-xs text-[#6F7F62] flex items-start gap-2">
+            <div className="p-3 rounded-2xl bg-[#13806E]/10 border border-[#13806E]/30 text-xs text-[#13806E] flex items-start gap-2">
               <Lock className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
                 Seus registros pessoais continuam preservados e disponíveis para sua jornada individual.
@@ -1438,13 +1438,13 @@ export const AdminPage: React.FC = () => {
             <div className="flex gap-2">
               <button
                 onClick={() => setMotherBanConfirm(null)}
-                className="flex-1 py-2.5 rounded-2xl bg-white dark:bg-[#1E1817] border border-[#F3D6CB] text-xs font-bold text-[#3D3230] hover:bg-[#FBEFEA] cursor-pointer"
+                className="flex-1 py-2.5 rounded-2xl bg-white dark:bg-[#1D1521] border border-[#FAD3E1] text-xs font-bold text-[#3A2440] hover:bg-[#FFEFF5] cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 onClick={() => handleToggleMotherBan(motherBanConfirm, true)}
-                className="flex-1 py-2.5 rounded-2xl bg-[#B03622] hover:bg-[#8f2b1a] text-xs font-bold text-white shadow-xs cursor-pointer"
+                className="flex-1 py-2.5 rounded-2xl bg-[#C62841] hover:bg-[#A01E33] text-xs font-bold text-white shadow-xs cursor-pointer"
               >
                 Confirmar Suspensão
               </button>

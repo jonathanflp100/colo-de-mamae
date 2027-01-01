@@ -5,6 +5,7 @@ import { I18nProvider } from './i18n';
 import { Layout } from './components/Layout';
 import { SplashPage } from './pages/SplashPage';
 import { LoginPage } from './pages/LoginPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { AccessControlPage } from './pages/AccessControlPage';
 import { OnboardingPage } from './pages/OnboardingPage';
@@ -24,9 +25,9 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode; title?: string }> = 
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FBF3EF] dark:bg-[#1A1514] flex flex-col items-center justify-center p-6 text-[#8C4A3C]">
+      <div className="min-h-screen bg-[#FFF6F9] dark:bg-[#181220] flex flex-col items-center justify-center p-6 text-[#C93468]">
         <AppLogo size="md" showText={false} className="mb-4 animate-pulse" />
-        <Loader2 className="w-6 h-6 animate-spin text-[#8C4A3C]" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#C93468]" />
       </div>
     );
   }
@@ -55,8 +56,8 @@ const OnboardingRoute: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FBF3EF] dark:bg-[#1A1514] flex flex-col items-center justify-center p-6">
-        <Loader2 className="w-6 h-6 animate-spin text-[#8C4A3C]" />
+      <div className="min-h-screen bg-[#FFF6F9] dark:bg-[#181220] flex flex-col items-center justify-center p-6">
+        <Loader2 className="w-6 h-6 animate-spin text-[#C93468]" />
       </div>
     );
   }
@@ -78,8 +79,8 @@ const PublicRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FBF3EF] dark:bg-[#1A1514] flex flex-col items-center justify-center p-6">
-        <Loader2 className="w-6 h-6 animate-spin text-[#8C4A3C]" />
+      <div className="min-h-screen bg-[#FFF6F9] dark:bg-[#181220] flex flex-col items-center justify-center p-6">
+        <Loader2 className="w-6 h-6 animate-spin text-[#C93468]" />
       </div>
     );
   }
@@ -126,6 +127,9 @@ export default function App() {
             />
 
             {/* Access Control Screen */}
+            {/* Link do e-mail "esqueci minha senha" (pública: a sessão de recuperação vem no link) */}
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
+
             <Route path="/access-pending" element={<AccessControlPage />} />
 
             {/* Onboarding Wizard */}

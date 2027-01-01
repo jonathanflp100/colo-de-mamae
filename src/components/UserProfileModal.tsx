@@ -47,10 +47,10 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full max-w-sm rounded-3xl bg-[#FBF3EF] dark:bg-[#251E1C] p-6 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29] relative text-center">
+      <div className="w-full max-w-sm rounded-3xl bg-[#FFF6F9] dark:bg-[#251B29] p-6 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F] relative text-center">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3D3230]/70 cursor-pointer"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3A2440]/70 cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -63,23 +63,23 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           {avatar.initial}
         </div>
 
-        <h3 className="font-serif font-bold text-xl text-[#3D3230] dark:text-[#F8ECE8] mb-1">
+        <h3 className="font-serif font-bold text-xl text-[#3A2440] dark:text-[#FCEFF5] mb-1">
           {nickname}
         </h3>
 
-        <span className="inline-block px-3 py-1 rounded-full bg-[#FBEFEA] dark:bg-[#322320] text-[#8C4A3C] dark:text-[#F3D6CB] text-xs font-semibold mb-4">
+        <span className="inline-block px-3 py-1 rounded-full bg-[#FFEFF5] dark:bg-[#33223A] text-[#C93468] dark:text-[#FAD3E1] text-xs font-semibold mb-4">
           {phase === 'mae' ? 'Mãe de Recém-Nascido' : 'Gestante'}
         </span>
 
         {/* Info card */}
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#1E1817] border border-[#F3D6CB]/60 dark:border-[#382C29] text-xs space-y-2 mb-6 text-left">
-          <div className="flex items-center gap-2 text-[#3D3230]/80 dark:text-[#D1C2BE]">
-            <Users className="w-4 h-4 text-[#6F7F62]" />
+        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#1D1521] border border-[#FAD3E1]/60 dark:border-[#3B2A3F] text-xs space-y-2 mb-6 text-left">
+          <div className="flex items-center gap-2 text-[#3A2440]/80 dark:text-[#DCC9DD]">
+            <Users className="w-4 h-4 text-[#13806E]" />
             <span>{turmaLabel}</span>
           </div>
 
-          <div className="flex items-center gap-2 text-[#3D3230]/80 dark:text-[#D1C2BE]">
-            <Calendar className="w-4 h-4 text-[#8C4A3C]" />
+          <div className="flex items-center gap-2 text-[#3A2440]/80 dark:text-[#DCC9DD]">
+            <Calendar className="w-4 h-4 text-[#C93468]" />
             <span>
               Na comunidade desde {createdAt ? formatFriendlyDate(createdAt.split('T')[0], locale) : 'o início da turma'}
             </span>
@@ -95,14 +95,14 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               onStartDm(userId, nickname);
               onClose();
             }}
-            className="w-full py-3 px-4 rounded-2xl bg-[#8C4A3C] hover:bg-[#73392E] text-white text-xs sm:text-sm font-semibold shadow-xs transition active:scale-95 cursor-pointer flex items-center justify-center gap-2 min-h-[46px] disabled:opacity-40"
+            className="w-full py-3 px-4 rounded-2xl bg-[#C93468] hover:bg-[#A2244F] text-white text-xs sm:text-sm font-semibold shadow-xs transition active:scale-95 cursor-pointer flex items-center justify-center gap-2 min-h-[46px] disabled:opacity-40"
           >
             <MessageSquare className="w-4 h-4" />
             <span>Enviar mensagem privada</span>
           </button>
 
           {!canDm && (
-            <p className="text-[10px] text-[#3D3230]/60 dark:text-[#A79895] leading-relaxed">
+            <p className="text-[10px] text-[#3A2440]/60 dark:text-[#8E7A93] leading-relaxed">
               *Mensagens privadas exigem que ambas as mães sejam da mesma turma e tenham pelo menos 3 dias de cadastro na comunidade.
             </p>
           )}
@@ -115,7 +115,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 onClose();
               }
             }}
-            className="w-full py-2.5 px-4 rounded-2xl bg-[#B03622]/10 dark:bg-[#341F1C] text-[#B03622] hover:bg-[#B03622]/20 text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-2 min-h-[40px]"
+            className="w-full py-2.5 px-4 rounded-2xl bg-[#C62841]/10 dark:bg-[#321C34] text-[#C62841] hover:bg-[#C62841]/20 text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-2 min-h-[40px]"
           >
             <ShieldOff className="w-4 h-4" />
             <span>Bloquear esta mãe</span>

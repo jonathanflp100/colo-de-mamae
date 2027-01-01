@@ -4,6 +4,7 @@ import { BottomNav } from './BottomNav';
 import { WarningSignsModal } from './WarningSignsModal';
 import { PWAInstallBanner } from './PWAInstallBanner';
 import { useAuth } from '../hooks/useAuth';
+import { KindToastHost } from './KindToastHost';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -28,9 +29,9 @@ export const Layout: React.FC<LayoutProps> = ({
   const defaultTab = profile?.phase === 'mae' ? 'bebe' : 'gestante';
 
   return (
-    <div className="min-h-screen bg-[#F0E6E1] dark:bg-[#0F0C0B] flex justify-center selection:bg-[#F3D6CB] selection:text-[#8C4A3C]">
+    <div className="min-h-screen bg-[#F7E7F0] dark:bg-[#0E0A10] flex justify-center selection:bg-[#FAD3E1] selection:text-[#C93468]">
       {/* Mobile-first frame */}
-      <div className="w-full max-w-md min-h-screen bg-[#FBF3EF] dark:bg-[#1A1514] flex flex-col relative shadow-2xl border-x border-[#F3D6CB]/30 dark:border-[#2C2321]">
+      <div className="w-full max-w-md min-h-screen bg-[#FFF6F9] dark:bg-[#181220] flex flex-col relative shadow-2xl border-x border-[#FAD3E1]/30 dark:border-[#2D2131]">
         {withHeader && (
           <Header
             title={title}
@@ -46,6 +47,8 @@ export const Layout: React.FC<LayoutProps> = ({
         </main>
 
         {withNav && <BottomNav />}
+
+        <KindToastHost />
 
         <WarningSignsModal
           isOpen={warningSignsOpen}

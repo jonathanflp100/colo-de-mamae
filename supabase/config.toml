@@ -11,3 +11,6 @@ verify_jwt = false
 
 [functions.lemonsqueezy-webhook]
 verify_jwt = false
+
+[functions.wiven-webhook]
+verify_jwt = false

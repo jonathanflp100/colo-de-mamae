@@ -6,21 +6,21 @@ export const APP_NAME = 'Colo de Mãe';
 export const APP_SHORT_NAME = 'Colo de Mãe';
 export const APP_TAGLINE = 'Sua turma de mães, do positivo ao primeiro ano do bebê';
 
-// Sales page URL for subscriptions / purchases
-export const SALES_URL = 'https://pay.hotmart.com/colo-de-mae-acesso';
+// Página de vendas / checkout (Wiven). Defina VITE_SALES_URL no Cloudflare.
+export const SALES_URL = import.meta.env.VITE_SALES_URL || 'https://wiven.com.br';
 
 // Palette reference
 export const THEME_COLORS = {
-  terracotta: '#8C4A3C',
-  terracottaDark: '#73392E',
-  terracottaLight: '#A65D4F',
-  roseSoft: '#F3D6CB',
-  roseLight: '#FBEFEA',
-  cream: '#FBF3EF',
-  sage: '#6F7F62',
-  sageLight: '#EEF3EA',
-  textMain: '#3D3230',
-  alertRed: '#B03622',
+  terracotta: '#C93468',
+  terracottaDark: '#A2244F',
+  terracottaLight: '#D9578A',
+  roseSoft: '#FAD3E1',
+  roseLight: '#FFEFF5',
+  cream: '#FFF6F9',
+  sage: '#13806E',
+  sageLight: '#E3F7F2',
+  textMain: '#3A2440',
+  alertRed: '#C62841',
 };
 
 // Nickname generator wordlists (cute, cozy, neutral, poetic)

@@ -42,38 +42,38 @@ export const CommunityRulesModal: React.FC<CommunityRulesModalProps> = ({ isOpen
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full max-w-md max-h-[88vh] rounded-3xl bg-[#FBF3EF] dark:bg-[#251E1C] p-6 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29] flex flex-col overflow-hidden">
+      <div className="w-full max-w-md max-h-[88vh] rounded-3xl bg-[#FFF6F9] dark:bg-[#251B29] p-6 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#F3D6CB]/60 dark:border-[#382C29]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#FAD3E1]/60 dark:border-[#3B2A3F]">
           <div className="flex items-center gap-2.5">
-            <ShieldCheck className="w-6 h-6 text-[#8C4A3C] dark:text-[#F3D6CB]" />
-            <h3 className="font-serif font-bold text-lg text-[#8C4A3C] dark:text-[#F3D6CB]">
+            <ShieldCheck className="w-6 h-6 text-[#C93468] dark:text-[#FAD3E1]" />
+            <h3 className="font-serif font-bold text-lg text-[#C93468] dark:text-[#FAD3E1]">
               Regras da Comunidade
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3D3230]/70 cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3A2440]/70 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Rules List */}
-        <div className="overflow-y-auto space-y-3 py-4 pr-1 text-xs text-[#3D3230] dark:text-[#E0D0CC]">
+        <div className="overflow-y-auto space-y-3 py-4 pr-1 text-xs text-[#3A2440] dark:text-[#EBD8E6]">
           {rules.map((rule, idx) => (
             <div
               key={idx}
-              className="p-3.5 rounded-2xl bg-white dark:bg-[#1E1817] border border-[#F3D6CB]/60 dark:border-[#382C29] flex items-start gap-3 shadow-xs"
+              className="p-3.5 rounded-2xl bg-white dark:bg-[#1D1521] border border-[#FAD3E1]/60 dark:border-[#3B2A3F] flex items-start gap-3 shadow-xs"
             >
-              <div className="w-6 h-6 rounded-full bg-[#FBEFEA] dark:bg-[#322320] text-[#8C4A3C] dark:text-[#F3D6CB] font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-full bg-[#FFEFF5] dark:bg-[#33223A] text-[#C93468] dark:text-[#FAD3E1] font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                 {idx + 1}
               </div>
               <div>
-                <h4 className="font-bold text-xs sm:text-sm text-[#8C4A3C] dark:text-[#F3D6CB] mb-0.5">
+                <h4 className="font-bold text-xs sm:text-sm text-[#C93468] dark:text-[#FAD3E1] mb-0.5">
                   {rule.title}
                 </h4>
-                <p className="leading-relaxed text-[#3D3230]/80 dark:text-[#D1C2BE]">
+                <p className="leading-relaxed text-[#3A2440]/80 dark:text-[#DCC9DD]">
                   {rule.desc}
                 </p>
               </div>
@@ -84,7 +84,7 @@ export const CommunityRulesModal: React.FC<CommunityRulesModalProps> = ({ isOpen
         {/* Footer */}
         <button
           onClick={onClose}
-          className="w-full py-3 rounded-2xl bg-[#8C4A3C] hover:bg-[#73392E] text-white text-xs font-semibold shadow-xs transition active:scale-95 cursor-pointer min-h-[44px]"
+          className="w-full py-3 rounded-2xl bg-[#C93468] hover:bg-[#A2244F] text-white text-xs font-semibold shadow-xs transition active:scale-95 cursor-pointer min-h-[44px]"
         >
           Li e me comprometo com o respeito mútuo
         </button>

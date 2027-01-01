@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, Share2, Download, Palette, Sparkles, Check, Heart } from 'lucide-react';
 import { APP_NAME } from '../config/constants';
+import { loadImage, BABY_3D_IMAGE } from '../lib/weekImages';
 
 interface StoryCardModalProps {
   isOpen: boolean;
@@ -9,6 +10,8 @@ interface StoryCardModalProps {
   week: number;
   fruit?: string;
   emoji?: string;
+  /** Fruta 3D (gestante) ou foto do bebê (mãe). Sem ela, usa o emoji. */
+  imageUrl?: string;
   size?: string;
   daysRemaining?: number;
   babyName?: string;
@@ -24,6 +27,7 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
   week,
   fruit = 'uma maçã',
   emoji = '🍎',
+  imageUrl,
   size = '10 cm',
   daysRemaining = 140,
   babyName = '',
@@ -34,6 +38,22 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
   const [customName, setCustomName] = useState<string>(babyName || '');
   const [generatedDataUrl, setGeneratedDataUrl] = useState<string>('');
   const [isSharing, setIsSharing] = useState<boolean>(false);
+  const [centerImage, setCenterImage] = useState<HTMLImageElement | null>(null);
+
+  // Carrega a imagem do centro antes de desenhar (fruta 3D, foto do bebê ou bebê 3D)
+  const centerSrc = imageUrl || (isMother ? BABY_3D_IMAGE : undefined);
+  const isPhoto = Boolean(isMother && imageUrl);
+  useEffect(() => {
+    let alive = true;
+    setCenterImage(null);
+    if (!isOpen || !centerSrc) return;
+    loadImage(centerSrc)
+      .then((img) => alive && setCenterImage(img))
+      .catch(() => alive && setCenterImage(null));
+    return () => {
+      alive = false;
+    };
+  }, [isOpen, centerSrc]);
 
   // Render to 1080x1920 canvas
   const renderCard = () => {
@@ -48,36 +68,36 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
     canvas.height = height;
 
     // Palette themes
-    let bgGradStart = '#FBF3EF';
-    let bgGradEnd = '#F3D6CB';
+    let bgGradStart = '#FFF6F9';
+    let bgGradEnd = '#FAD3E1';
     let circleBg = '#FFFFFF';
-    let primaryText = '#8C4A3C';
-    let secondaryText = '#3D3230';
-    let accentBadge = '#8C4A3C';
+    let primaryText = '#C93468';
+    let secondaryText = '#3A2440';
+    let accentBadge = '#C93468';
     let badgeText = '#FFFFFF';
-    let decorCircle1 = 'rgba(140, 74, 60, 0.08)';
-    let decorCircle2 = 'rgba(243, 214, 203, 0.35)';
+    let decorCircle1 = 'rgba(201, 52, 104, 0.08)';
+    let decorCircle2 = 'rgba(250, 211, 225, 0.35)';
 
     if (theme === 'sage') {
       bgGradStart = '#F8FAF7';
-      bgGradEnd = '#EEF3EA';
+      bgGradEnd = '#E3F7F2';
       circleBg = '#FFFFFF';
-      primaryText = '#4A5B40';
+      primaryText = '#13806E';
       secondaryText = '#2C3527';
-      accentBadge = '#6F7F62';
+      accentBadge = '#13806E';
       badgeText = '#FFFFFF';
-      decorCircle1 = 'rgba(111, 127, 98, 0.12)';
-      decorCircle2 = 'rgba(238, 243, 234, 0.6)';
+      decorCircle1 = 'rgba(19, 128, 110, 0.12)';
+      decorCircle2 = 'rgba(227, 247, 242, 0.6)';
     } else if (theme === 'night') {
-      bgGradStart = '#1D1716';
-      bgGradEnd = '#2E2220';
-      circleBg = '#362927';
-      primaryText = '#F3D6CB';
-      secondaryText = '#EADBDA';
-      accentBadge = '#8C4A3C';
+      bgGradStart = '#1C161D';
+      bgGradEnd = '#2D202E';
+      circleBg = '#352736';
+      primaryText = '#FAD3E1';
+      secondaryText = '#EADAE3';
+      accentBadge = '#C93468';
       badgeText = '#FFFFFF';
-      decorCircle1 = 'rgba(243, 214, 203, 0.06)';
-      decorCircle2 = 'rgba(140, 74, 60, 0.15)';
+      decorCircle1 = 'rgba(250, 211, 225, 0.06)';
+      decorCircle2 = 'rgba(201, 52, 104, 0.15)';
     }
 
     // 1. Draw Background Gradient
@@ -134,12 +154,36 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
     ctx.fill();
     ctx.shadowColor = 'transparent';
 
-    // Emoji in center
-    ctx.font = '160px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(isMother ? '👶' : emoji, circleX, circleY + 8);
-    ctx.textBaseline = 'alphabetic';
+    // Centro: foto do bebê (recortada no círculo), fruta 3D ou emoji
+    if (centerImage && isPhoto) {
+      const inner = circleR - 12;
+      const side = Math.min(centerImage.naturalWidth, centerImage.naturalHeight);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(circleX, circleY, inner, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(
+        centerImage,
+        (centerImage.naturalWidth - side) / 2,
+        (centerImage.naturalHeight - side) / 2,
+        side,
+        side,
+        circleX - inner,
+        circleY - inner,
+        inner * 2,
+        inner * 2,
+      );
+      ctx.restore();
+    } else if (centerImage) {
+      const imgSize = 250;
+      ctx.drawImage(centerImage, circleX - imgSize / 2, circleY - imgSize / 2, imgSize, imgSize);
+    } else {
+      ctx.font = "160px 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif";
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(isMother ? '👶' : emoji, circleX, circleY + 8);
+      ctx.textBaseline = 'alphabetic';
+    }
 
     // 5. Week Title in Big Fraunces Font
     ctx.font = 'bold 118px Fraunces, Georgia, serif';
@@ -284,7 +328,7 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
         renderCard();
       }, 50);
     }
-  }, [isOpen, theme, customName, week, fruit, emoji, size, daysRemaining]);
+  }, [isOpen, theme, customName, week, fruit, emoji, size, daysRemaining, centerImage]);
 
   if (!isOpen) return null;
 
@@ -332,18 +376,18 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-sm rounded-3xl bg-[#FBF3EF] dark:bg-[#251E1C] p-5 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29] flex flex-col max-h-[92vh] overflow-y-auto">
+      <div className="w-full max-w-sm rounded-3xl bg-[#FFF6F9] dark:bg-[#251B29] p-5 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F] flex flex-col max-h-[92vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#8C4A3C] dark:text-[#F3D6CB]" />
-            <h3 className="font-serif font-bold text-base text-[#8C4A3C] dark:text-[#F3D6CB]">
+            <Sparkles className="w-4 h-4 text-[#C93468] dark:text-[#FAD3E1]" />
+            <h3 className="font-serif font-bold text-base text-[#C93468] dark:text-[#FAD3E1]">
               Cartão da Semana (Stories)
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3D3230]/70 dark:text-[#D1C2BE] cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center text-[#3A2440]/70 dark:text-[#DCC9DD] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -353,7 +397,7 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
         <canvas ref={canvasRef} className="hidden" />
 
         {/* Preview image */}
-        <div className="relative mx-auto w-48 sm:w-56 aspect-[9/16] rounded-2xl overflow-hidden shadow-lg border-2 border-white dark:border-[#382C29] mb-4 bg-neutral-100 flex items-center justify-center">
+        <div className="relative mx-auto w-48 sm:w-56 aspect-[9/16] rounded-2xl overflow-hidden shadow-lg border-2 border-white dark:border-[#3B2A3F] mb-4 bg-neutral-100 flex items-center justify-center">
           {generatedDataUrl ? (
             <img
               src={generatedDataUrl}
@@ -367,8 +411,8 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
 
         {/* Color Theme Selector (3 Styles: Rosé, Sálvia, Noite) */}
         <div className="mb-4">
-          <label className="block text-xs font-semibold text-[#3D3230] dark:text-[#E0D0CC] mb-2 flex items-center gap-1.5">
-            <Palette className="w-3.5 h-3.5 text-[#8C4A3C]" />
+          <label className="block text-xs font-semibold text-[#3A2440] dark:text-[#EBD8E6] mb-2 flex items-center gap-1.5">
+            <Palette className="w-3.5 h-3.5 text-[#C93468]" />
             <span>Escolha o estilo de cor:</span>
           </label>
           <div className="grid grid-cols-3 gap-2">
@@ -377,11 +421,11 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
               onClick={() => setTheme('rose')}
               className={`p-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition border cursor-pointer ${
                 theme === 'rose'
-                  ? 'bg-[#FBEFEA] dark:bg-[#342421] border-[#8C4A3C] text-[#8C4A3C] dark:text-[#F3D6CB]'
-                  : 'bg-white dark:bg-[#1E1817] border-[#F3D6CB]/60 dark:border-[#382C29] text-[#3D3230]/75 dark:text-[#D1C2BE]'
+                  ? 'bg-[#FFEFF5] dark:bg-[#35233A] border-[#C93468] text-[#C93468] dark:text-[#FAD3E1]'
+                  : 'bg-white dark:bg-[#1D1521] border-[#FAD3E1]/60 dark:border-[#3B2A3F] text-[#3A2440]/75 dark:text-[#DCC9DD]'
               }`}
             >
-              <span className="w-3 h-3 rounded-full bg-[#8C4A3C]" />
+              <span className="w-3 h-3 rounded-full bg-[#C93468]" />
               <span>Rosé</span>
             </button>
 
@@ -390,11 +434,11 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
               onClick={() => setTheme('sage')}
               className={`p-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition border cursor-pointer ${
                 theme === 'sage'
-                  ? 'bg-[#EEF3EA] dark:bg-[#20291D] border-[#6F7F62] text-[#435139] dark:text-[#C5D6BF]'
-                  : 'bg-white dark:bg-[#1E1817] border-[#F3D6CB]/60 dark:border-[#382C29] text-[#3D3230]/75 dark:text-[#D1C2BE]'
+                  ? 'bg-[#E3F7F2] dark:bg-[#10302A] border-[#13806E] text-[#116B5C] dark:text-[#B9EBDD]'
+                  : 'bg-white dark:bg-[#1D1521] border-[#FAD3E1]/60 dark:border-[#3B2A3F] text-[#3A2440]/75 dark:text-[#DCC9DD]'
               }`}
             >
-              <span className="w-3 h-3 rounded-full bg-[#6F7F62]" />
+              <span className="w-3 h-3 rounded-full bg-[#13806E]" />
               <span>Sálvia</span>
             </button>
 
@@ -403,11 +447,11 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
               onClick={() => setTheme('night')}
               className={`p-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition border cursor-pointer ${
                 theme === 'night'
-                  ? 'bg-[#251E1C] border-[#F3D6CB] text-[#F3D6CB]'
-                  : 'bg-white dark:bg-[#1E1817] border-[#F3D6CB]/60 dark:border-[#382C29] text-[#3D3230]/75 dark:text-[#D1C2BE]'
+                  ? 'bg-[#251B29] border-[#FAD3E1] text-[#FAD3E1]'
+                  : 'bg-white dark:bg-[#1D1521] border-[#FAD3E1]/60 dark:border-[#3B2A3F] text-[#3A2440]/75 dark:text-[#DCC9DD]'
               }`}
             >
-              <span className="w-3 h-3 rounded-full bg-[#2E2220]" />
+              <span className="w-3 h-3 rounded-full bg-[#2D202E]" />
               <span>Noite</span>
             </button>
           </div>
@@ -415,7 +459,7 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
 
         {/* Optional Custom Name (defaulting to anonymous) */}
         <div className="mb-4">
-          <label className="block text-[11px] font-semibold text-[#3D3230]/80 dark:text-[#E0D0CC] mb-1">
+          <label className="block text-[11px] font-semibold text-[#3A2440]/80 dark:text-[#EBD8E6] mb-1">
             Nome no cartão (opcional, padrão anônimo):
           </label>
           <input
@@ -424,7 +468,7 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
             value={customName}
             onChange={(e) => setCustomName(e.target.value)}
             placeholder={isMother ? 'Ex: Theo, Alice...' : 'Ex: Meu bebê, Nosso pacotinho...'}
-            className="w-full px-3.5 py-2 bg-white dark:bg-[#1E1817] border border-[#F3D6CB] dark:border-[#3E2B27] rounded-xl text-xs text-[#3D3230] dark:text-[#F8ECE8] focus:outline-none focus:ring-2 focus:ring-[#8C4A3C]/40"
+            className="w-full px-3.5 py-2 bg-white dark:bg-[#1D1521] border border-[#FAD3E1] dark:border-[#402B45] rounded-xl text-xs text-[#3A2440] dark:text-[#FCEFF5] focus:outline-none focus:ring-2 focus:ring-[#C93468]/40"
           />
         </div>
 
@@ -434,7 +478,7 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
             type="button"
             onClick={handleShare}
             disabled={isSharing}
-            className="py-3 px-3 rounded-2xl bg-[#8C4A3C] hover:bg-[#73392E] text-white text-xs font-semibold shadow-xs transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 min-h-[44px]"
+            className="py-3 px-3 rounded-2xl bg-[#C93468] hover:bg-[#A2244F] text-white text-xs font-semibold shadow-xs transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 min-h-[44px]"
           >
             <Share2 className="w-4 h-4" />
             <span>Compartilhar</span>
@@ -443,7 +487,7 @@ export const StoryCardModal: React.FC<StoryCardModalProps> = ({
           <button
             type="button"
             onClick={handleSaveImage}
-            className="py-3 px-3 rounded-2xl bg-white dark:bg-[#1E1817] hover:bg-[#FBEFEA] dark:hover:bg-[#2D2321] border border-[#F3D6CB] dark:border-[#422C28] text-[#8C4A3C] dark:text-[#F3D6CB] text-xs font-semibold shadow-xs transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 min-h-[44px]"
+            className="py-3 px-3 rounded-2xl bg-white dark:bg-[#1D1521] hover:bg-[#FFEFF5] dark:hover:bg-[#2C212D] border border-[#FAD3E1] dark:border-[#452E4A] text-[#C93468] dark:text-[#FAD3E1] text-xs font-semibold shadow-xs transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 min-h-[44px]"
           >
             <Download className="w-4 h-4" />
             <span>Salvar imagem</span>

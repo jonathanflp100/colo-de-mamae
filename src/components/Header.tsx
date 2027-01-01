@@ -13,15 +13,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenWarningSigns, title, subti
   const { t } = useI18n();
 
   return (
-    <header className="sticky top-0 z-30 bg-[#FBF3EF]/90 dark:bg-[#1A1514]/90 backdrop-blur-md border-b border-[#F3D6CB]/50 dark:border-[#382C29] px-4 py-3 safe-top">
+    <header className="sticky top-0 z-30 bg-[#FFF6F9]/90 dark:bg-[#181220]/90 backdrop-blur-md border-b border-[#FAD3E1]/50 dark:border-[#3B2A3F] px-4 py-3 safe-top">
       <div className="flex items-center justify-between gap-3">
         {title ? (
           <div className="flex flex-col">
-            <h1 className="font-serif font-bold text-lg text-[#8C4A3C] dark:text-[#F3D6CB] leading-tight">
+            <h1 className="font-serif font-bold text-lg text-[#C93468] dark:text-[#FAD3E1] leading-tight">
               {title}
             </h1>
             {subtitle && (
-              <span className="text-xs text-[#3D3230]/70 dark:text-[#D1C2BE]">
+              <span className="text-xs text-[#3A2440]/70 dark:text-[#DCC9DD]">
                 {subtitle}
               </span>
             )}
@@ -33,10 +33,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenWarningSigns, title, subti
         {/* Discreet fixed Warning Signs button */}
         <button
           onClick={onOpenWarningSigns}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#FBEFEA] dark:bg-[#322320] text-[#B03622] dark:text-[#F29486] border border-[#F3D6CB] dark:border-[#4E342F] text-xs font-semibold shadow-xs hover:bg-[#F3D6CB]/60 dark:hover:bg-[#422C28] transition active:scale-95 cursor-pointer min-h-[38px]"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#FFEFF5] dark:bg-[#33223A] text-[#C62841] dark:text-[#FF9EBE] border border-[#FAD3E1] dark:border-[#4B2F4E] text-xs font-semibold shadow-xs hover:bg-[#FAD3E1]/60 dark:hover:bg-[#452E4A] transition active:scale-95 cursor-pointer min-h-[38px]"
           title={t('warning_signs.btn_label')}
         >
-          <Siren className="w-4 h-4 text-[#B03622] dark:text-[#F29486] shrink-0" />
+          <Siren className="w-4 h-4 text-[#C62841] dark:text-[#FF9EBE] shrink-0" />
           <span className="text-[12px] whitespace-nowrap">{t('warning_signs.btn_label')}</span>
         </button>
       </div>

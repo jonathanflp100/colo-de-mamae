@@ -1,298 +1,346 @@
 /**
- * Web Audio API procedural sound synthesizer for "Acalmar o bebê".
- * Generates White Noise, Pink Noise, rhythmic Shhh, and Heartbeat (womb pulse)
- * with zero audio assets, 100% offline, and low memory footprint.
+ * Sintetizador de sons para "Acalmar o bebê" (Web Audio API).
+ * Gera batimento do útero, chuva, ruído rosa, ruído branco, "shhh" e cantiga
+ * de ninar sem nenhum arquivo de áudio: funciona offline e ocupa pouca memória.
+ *
+ * Os sons rítmicos (coração e cantiga) são agendados aos poucos, com um
+ * agendador que olha um pouco à frente, para tocarem sem parar pelo tempo
+ * que a mãe escolher.
  */
 
 export type SoundType = 'heartbeat' | 'rain' | 'pink' | 'lullaby' | 'white' | 'shhh';
 
+const LOOKAHEAD_SECONDS = 1.5; // quanto tempo à frente os eventos são agendados
+const SCHEDULER_TICK_MS = 250; // de quanto em quanto tempo o agendador roda
+
 class SoundSynthesizer {
   private audioCtx: AudioContext | null = null;
-  private currentSource: AudioNode | null = null;
-  private gainNode: GainNode | null = null;
-  private isRunning: boolean = false;
-  private timerId: any = null;
+  private masterGain: GainNode | null = null;
+  private nodes: AudioNode[] = [];
+  private intervalIds: ReturnType<typeof setInterval>[] = [];
+  private timerId: ReturnType<typeof setTimeout> | null = null;
+  private fadeTimerId: ReturnType<typeof setTimeout> | null = null;
+  private isRunning = false;
   private currentSoundType: SoundType | null = null;
-  private intervalIds: any[] = [];
+  private volume = 0.5;
+  private noiseBuffer: AudioBuffer | null = null;
 
-  private initContext() {
+  private ensureContext(): AudioContext | null {
     if (!this.audioCtx) {
-      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
-      this.audioCtx = new AudioContextClass();
+      const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+      if (!Ctx) return null;
+      this.audioCtx = new Ctx();
     }
     if (this.audioCtx.state === 'suspended') {
-      this.audioCtx.resume();
+      // Precisa acontecer dentro do toque da mãe no botão (regra dos navegadores)
+      this.audioCtx.resume().catch(() => undefined);
     }
+    return this.audioCtx;
+  }
+
+  /** Ruído branco de 2 s, reaproveitado por todos os sons de ruído. */
+  private getNoiseBuffer(ctx: AudioContext): AudioBuffer {
+    if (!this.noiseBuffer || this.noiseBuffer.sampleRate !== ctx.sampleRate) {
+      const size = ctx.sampleRate * 2;
+      const buffer = ctx.createBuffer(1, size, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < size; i++) data[i] = Math.random() * 2 - 1;
+      this.noiseBuffer = buffer;
+    }
+    return this.noiseBuffer;
+  }
+
+  private track<T extends AudioNode>(node: T): T {
+    this.nodes.push(node);
+    return node;
+  }
+
+  private loopNoise(ctx: AudioContext, buffer?: AudioBuffer): AudioBufferSourceNode {
+    const src = this.track(ctx.createBufferSource());
+    src.buffer = buffer ?? this.getNoiseBuffer(ctx);
+    src.loop = true;
+    return src;
   }
 
   public play(type: SoundType, volume: number = 0.5, durationMinutes: number = 0) {
     this.stop();
-    this.initContext();
-    if (!this.audioCtx) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
 
+    this.volume = volume;
     this.currentSoundType = type;
-    this.gainNode = this.audioCtx.createGain();
-    this.gainNode.gain.setValueAtTime(volume, this.audioCtx.currentTime);
-    this.gainNode.connect(this.audioCtx.destination);
-
-    if (type === 'white') {
-      this.startWhiteNoise();
-    } else if (type === 'pink') {
-      this.startPinkNoise();
-    } else if (type === 'shhh') {
-      this.startShhh();
-    } else if (type === 'heartbeat') {
-      this.startHeartbeat();
-    } else if (type === 'rain') {
-      this.startRain();
-    } else if (type === 'lullaby') {
-      this.startLullaby();
-    }
-
     this.isRunning = true;
 
-    // Optional duration timer with smooth fade out
+    this.masterGain = ctx.createGain();
+    // Começa em silêncio e sobe em 1,5 s, para não assustar o bebê
+    this.masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    this.masterGain.gain.linearRampToValueAtTime(this.levelFor(type, volume), ctx.currentTime + 1.5);
+    this.masterGain.connect(ctx.destination);
+
+    switch (type) {
+      case 'white':
+        this.startWhiteNoise(ctx);
+        break;
+      case 'pink':
+        this.startPinkNoise(ctx);
+        break;
+      case 'shhh':
+        this.startShhh(ctx);
+        break;
+      case 'heartbeat':
+        this.startHeartbeat(ctx);
+        break;
+      case 'rain':
+        this.startRain(ctx);
+        break;
+      case 'lullaby':
+        this.startLullaby(ctx);
+        break;
+    }
+
     if (durationMinutes > 0) {
       const durationMs = durationMinutes * 60 * 1000;
-      this.timerId = setTimeout(() => {
-        this.fadeOutAndStop(10); // 10s smooth fade out
-      }, Math.max(1000, durationMs - 10000));
+      this.timerId = setTimeout(() => this.fadeOutAndStop(10), Math.max(1000, durationMs - 10000));
     }
   }
 
-  private startWhiteNoise() {
-    if (!this.audioCtx || !this.gainNode) return;
-    const bufferSize = this.audioCtx.sampleRate * 2;
-    const buffer = this.audioCtx.createBuffer(1, bufferSize, this.audioCtx.sampleRate);
-    const output = buffer.getChannelData(0);
-
-    for (let i = 0; i < bufferSize; i++) {
-      output[i] = Math.random() * 2 - 1;
-    }
-
-    const whiteNoise = this.audioCtx.createBufferSource();
-    whiteNoise.buffer = buffer;
-    whiteNoise.loop = true;
-
-    // Gentle low-pass filter to soften harsh treble
-    const filter = this.audioCtx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 3500;
-
-    whiteNoise.connect(filter);
-    filter.connect(this.gainNode);
-    whiteNoise.start(0);
-    this.currentSource = whiteNoise;
+  /** Cada som tem um volume base diferente para soarem parecidos. */
+  private levelFor(type: SoundType, volume: number): number {
+    const base: Record<SoundType, number> = {
+      heartbeat: 1.0,
+      rain: 0.9,
+      pink: 0.9,
+      white: 0.45,
+      shhh: 0.8,
+      lullaby: 1.0,
+    };
+    return Math.max(0.0001, Math.min(1, volume) * base[type]);
   }
 
-  private startPinkNoise() {
-    if (!this.audioCtx || !this.gainNode) return;
-    const bufferSize = this.audioCtx.sampleRate * 2;
-    const buffer = this.audioCtx.createBuffer(1, bufferSize, this.audioCtx.sampleRate);
-    const output = buffer.getChannelData(0);
+  private startWhiteNoise(ctx: AudioContext) {
+    const src = this.loopNoise(ctx);
+    const lowpass = this.track(ctx.createBiquadFilter());
+    lowpass.type = 'lowpass';
+    lowpass.frequency.value = 6000;
+    src.connect(lowpass).connect(this.masterGain!);
+    src.start();
+  }
 
+  private startPinkNoise(ctx: AudioContext) {
+    const size = ctx.sampleRate * 4;
+    const buffer = ctx.createBuffer(1, size, ctx.sampleRate);
+    const out = buffer.getChannelData(0);
     let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-    for (let i = 0; i < bufferSize; i++) {
+    for (let i = 0; i < size; i++) {
       const white = Math.random() * 2 - 1;
       b0 = 0.99886 * b0 + white * 0.0555179;
       b1 = 0.99332 * b1 + white * 0.0750759;
-      b2 = 0.96900 * b2 + white * 0.1538520;
-      b3 = 0.86650 * b3 + white * 0.3104856;
-      b4 = 0.55000 * b4 + white * 0.5329522;
-      b5 = -0.7616 * b5 - white * 0.0168980;
-      output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+      b2 = 0.969 * b2 + white * 0.153852;
+      b3 = 0.8665 * b3 + white * 0.3104856;
+      b4 = 0.55 * b4 + white * 0.5329522;
+      b5 = -0.7616 * b5 - white * 0.016898;
+      out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
       b6 = white * 0.115926;
     }
-
-    const pinkNoise = this.audioCtx.createBufferSource();
-    pinkNoise.buffer = buffer;
-    pinkNoise.loop = true;
-    pinkNoise.connect(this.gainNode);
-    pinkNoise.start(0);
-    this.currentSource = pinkNoise;
+    const src = this.loopNoise(ctx, buffer);
+    src.connect(this.masterGain!);
+    src.start();
   }
 
-  private startShhh() {
-    if (!this.audioCtx || !this.gainNode) return;
-    const bufferSize = this.audioCtx.sampleRate * 2;
-    const buffer = this.audioCtx.createBuffer(1, bufferSize, this.audioCtx.sampleRate);
-    const output = buffer.getChannelData(0);
+  private startShhh(ctx: AudioContext) {
+    const src = this.loopNoise(ctx);
+    const band = this.track(ctx.createBiquadFilter());
+    band.type = 'bandpass';
+    band.frequency.value = 2500;
+    band.Q.value = 0.9;
 
-    for (let i = 0; i < bufferSize; i++) {
-      output[i] = Math.random() * 2 - 1;
-    }
+    // "Shhh... shhh..." respirando a cada ~2,5 s
+    const swell = this.track(ctx.createGain());
+    swell.gain.value = 0.55;
+    const lfo = this.track(ctx.createOscillator());
+    lfo.frequency.value = 0.4;
+    const lfoDepth = this.track(ctx.createGain());
+    lfoDepth.gain.value = 0.45;
+    lfo.connect(lfoDepth).connect(swell.gain);
 
-    const noise = this.audioCtx.createBufferSource();
-    noise.buffer = buffer;
-    noise.loop = true;
-
-    // Bandpass filter to isolate soothing human "shhh" frequencies
-    const filter = this.audioCtx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = 1800;
-    filter.Q.value = 1.2;
-
-    // LFO modulator to gently swell and soften every ~2.5 seconds (human shhh cadence)
-    const lfo = this.audioCtx.createOscillator();
-    lfo.frequency.value = 0.4; // 0.4 Hz = 2.5s cycle
-
-    const lfoGain = this.audioCtx.createGain();
-    lfoGain.gain.value = 0.4;
-
-    const shhhGain = this.audioCtx.createGain();
-    shhhGain.gain.value = 0.5;
-
-    lfo.connect(lfoGain);
-    lfoGain.connect(shhhGain.gain);
-
-    noise.connect(filter);
-    filter.connect(shhhGain);
-    shhhGain.connect(this.gainNode);
-
-    lfo.start(0);
-    noise.start(0);
-    this.currentSource = noise;
+    src.connect(band).connect(swell).connect(this.masterGain!);
+    lfo.start();
+    src.start();
   }
 
-  private startHeartbeat() {
-    if (!this.audioCtx || !this.gainNode) return;
+  private startRain(ctx: AudioContext) {
+    // Base: chuva grossa (ruído com graves)
+    const bed = this.loopNoise(ctx);
+    const bedFilter = this.track(ctx.createBiquadFilter());
+    bedFilter.type = 'lowpass';
+    bedFilter.frequency.value = 1200;
+    const bedGain = this.track(ctx.createGain());
+    bedGain.gain.value = 0.8;
+    bed.connect(bedFilter).connect(bedGain).connect(this.masterGain!);
+    bed.start();
 
-    // Generate repetitive gentle lub-dub pulse every ~900ms (~66 BPM)
-    const osc = this.audioCtx.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.value = 55; // deep warm thud
-
-    const pulseGain = this.audioCtx.createGain();
-    pulseGain.gain.setValueAtTime(0.01, this.audioCtx.currentTime);
-
-    // Schedule rhythmic lub-dub pulses
-    const bpm = 66;
-    const beatInterval = 60 / bpm;
-    const now = this.audioCtx.currentTime;
-
-    // Pre-schedule pulse envelopes
-    for (let t = 0; t < 60; t++) {
-      const beatTime = now + t * beatInterval;
-      // Lub
-      pulseGain.gain.setValueAtTime(0.01, beatTime);
-      pulseGain.gain.exponentialRampToValueAtTime(0.8, beatTime + 0.05);
-      pulseGain.gain.exponentialRampToValueAtTime(0.01, beatTime + 0.22);
-      // Dub (slightly softer)
-      pulseGain.gain.setValueAtTime(0.01, beatTime + 0.3);
-      pulseGain.gain.exponentialRampToValueAtTime(0.55, beatTime + 0.35);
-      pulseGain.gain.exponentialRampToValueAtTime(0.01, beatTime + 0.52);
-    }
-
-    osc.connect(pulseGain);
-    pulseGain.connect(this.gainNode);
-    osc.start(0);
-    this.currentSource = osc;
+    // Por cima: gotas finas (ruído agudo bem baixinho)
+    const drops = this.loopNoise(ctx);
+    const dropFilter = this.track(ctx.createBiquadFilter());
+    dropFilter.type = 'highpass';
+    dropFilter.frequency.value = 3000;
+    const dropGain = this.track(ctx.createGain());
+    dropGain.gain.value = 0.12;
+    drops.connect(dropFilter).connect(dropGain).connect(this.masterGain!);
+    drops.start(0, 0.7);
   }
 
-  private startRain() {
-    if (!this.audioCtx || !this.gainNode) return;
-    const bufferSize = this.audioCtx.sampleRate * 2;
-    const buffer = this.audioCtx.createBuffer(1, bufferSize, this.audioCtx.sampleRate);
-    const output = buffer.getChannelData(0);
+  /**
+   * Batimento do útero (~66 bpm). Cada batida tem um "tum" grave com
+   * harmônicos (para dar para ouvir até em caixinha de celular) e um
+   * sopro abafado, como o som de dentro da barriga.
+   */
+  private startHeartbeat(ctx: AudioContext) {
+    // Sopro do útero, contínuo e bem baixo
+    const whoosh = this.loopNoise(ctx);
+    const whooshFilter = this.track(ctx.createBiquadFilter());
+    whooshFilter.type = 'lowpass';
+    whooshFilter.frequency.value = 400;
+    const whooshGain = this.track(ctx.createGain());
+    whooshGain.gain.value = 0.18;
+    whoosh.connect(whooshFilter).connect(whooshGain).connect(this.masterGain!);
+    whoosh.start();
 
-    // Filtered noise with soft rain droplets character
-    for (let i = 0; i < bufferSize; i++) {
-      output[i] = (Math.random() * 2 - 1) * 0.4;
-    }
+    const beatInterval = 60 / 66;
+    let nextBeat = ctx.currentTime + 0.1;
 
-    const rainSource = this.audioCtx.createBufferSource();
-    rainSource.buffer = buffer;
-    rainSource.loop = true;
+    const thump = (time: number, strength: number) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(110, time);
+      osc.frequency.exponentialRampToValueAtTime(55, time + 0.12);
 
-    const filter1 = this.audioCtx.createBiquadFilter();
-    filter1.type = 'lowpass';
-    filter1.frequency.value = 1400;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 700;
 
-    const filter2 = this.audioCtx.createBiquadFilter();
-    filter2.type = 'peaking';
-    filter2.frequency.value = 800;
-    filter2.gain.value = 4;
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, time);
+      env.gain.exponentialRampToValueAtTime(strength, time + 0.015);
+      env.gain.exponentialRampToValueAtTime(0.0001, time + 0.18);
 
-    rainSource.connect(filter1);
-    filter1.connect(filter2);
-    filter2.connect(this.gainNode);
-    rainSource.start(0);
-    this.currentSource = rainSource;
-  }
-
-  private startLullaby() {
-    if (!this.audioCtx || !this.gainNode) return;
-
-    // Pentatonic scale frequencies for gentle music box
-    // C4, D4, E4, G4, A4, C5, D5, E5
-    const notes = [261.63, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63];
-    let noteIndex = 0;
-
-    const playNextNote = () => {
-      if (!this.audioCtx || !this.gainNode || !this.isRunning) return;
-
-      const osc = this.audioCtx.createOscillator();
-      const noteGain = this.audioCtx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(notes[noteIndex % notes.length], this.audioCtx.currentTime);
-      noteIndex++;
-
-      const now = this.audioCtx.currentTime;
-      noteGain.gain.setValueAtTime(0, now);
-      noteGain.gain.linearRampToValueAtTime(0.3, now + 0.08); // soft gentle chime
-      noteGain.gain.exponentialRampToValueAtTime(0.001, now + 1.8);
-
-      osc.connect(noteGain);
-      noteGain.connect(this.gainNode);
-
-      osc.start(now);
-      osc.stop(now + 2.0);
+      osc.connect(filter).connect(env).connect(this.masterGain!);
+      osc.start(time);
+      osc.stop(time + 0.22);
+      osc.onended = () => env.disconnect();
     };
 
-    // Play first note immediately and loop softly every 1.5 seconds
-    playNextNote();
-    const interval = setInterval(playNextNote, 1500);
-    this.intervalIds.push(interval);
+    const schedule = () => {
+      if (!this.isRunning || !this.masterGain) return;
+      while (nextBeat < ctx.currentTime + LOOKAHEAD_SECONDS) {
+        thump(nextBeat, 0.9); // tum
+        thump(nextBeat + 0.28, 0.6); // tum (mais fraco)
+        nextBeat += beatInterval;
+      }
+    };
+    schedule();
+    this.intervalIds.push(setInterval(schedule, SCHEDULER_TICK_MS));
+  }
+
+  /** Caixinha de música tocando "Brilha, brilha, estrelinha" bem devagar. */
+  private startLullaby(ctx: AudioContext) {
+    const C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23, G4 = 392.0, A4 = 440.0;
+    // [frequência, duração em tempos]; 0 = pausa
+    const melody: [number, number][] = [
+      [C4, 1], [C4, 1], [G4, 1], [G4, 1], [A4, 1], [A4, 1], [G4, 2],
+      [F4, 1], [F4, 1], [E4, 1], [E4, 1], [D4, 1], [D4, 1], [C4, 2],
+      [G4, 1], [G4, 1], [F4, 1], [F4, 1], [E4, 1], [E4, 1], [D4, 2],
+      [G4, 1], [G4, 1], [F4, 1], [F4, 1], [E4, 1], [E4, 1], [D4, 2],
+      [C4, 1], [C4, 1], [G4, 1], [G4, 1], [A4, 1], [A4, 1], [G4, 2],
+      [F4, 1], [F4, 1], [E4, 1], [E4, 1], [D4, 1], [D4, 1], [C4, 2],
+      [0, 3],
+    ];
+    const beat = 0.75; // segundos por tempo (bem lento)
+    let index = 0;
+    let nextTime = ctx.currentTime + 0.2;
+
+    const bell = (freq: number, time: number) => {
+      // Fundamental + um harmônico suave = timbre de caixinha de música
+      [1, 2.01].forEach((mult, i) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = freq * 2 * mult; // uma oitava acima: mais delicado
+        const env = ctx.createGain();
+        const peak = i === 0 ? 0.35 : 0.08;
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.exponentialRampToValueAtTime(peak, time + 0.01);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 1.6);
+        osc.connect(env).connect(this.masterGain!);
+        osc.start(time);
+        osc.stop(time + 1.7);
+        osc.onended = () => env.disconnect();
+      });
+    };
+
+    const schedule = () => {
+      if (!this.isRunning || !this.masterGain) return;
+      while (nextTime < ctx.currentTime + LOOKAHEAD_SECONDS) {
+        const [freq, len] = melody[index % melody.length];
+        if (freq > 0) bell(freq, nextTime);
+        nextTime += len * beat;
+        index++;
+      }
+    };
+    schedule();
+    this.intervalIds.push(setInterval(schedule, SCHEDULER_TICK_MS));
   }
 
   public setVolume(vol: number) {
-    if (this.gainNode && this.audioCtx) {
-      this.gainNode.gain.setValueAtTime(vol, this.audioCtx.currentTime);
+    this.volume = vol;
+    if (this.masterGain && this.audioCtx && this.currentSoundType) {
+      const now = this.audioCtx.currentTime;
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+      this.masterGain.gain.linearRampToValueAtTime(this.levelFor(this.currentSoundType, vol), now + 0.1);
     }
   }
 
   public fadeOutAndStop(fadeSeconds: number = 5) {
-    if (this.gainNode && this.audioCtx) {
-      this.gainNode.gain.linearRampToValueAtTime(0.001, this.audioCtx.currentTime + fadeSeconds);
-      setTimeout(() => {
-        this.stop();
-      }, fadeSeconds * 1000);
+    if (this.masterGain && this.audioCtx) {
+      const now = this.audioCtx.currentTime;
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+      this.masterGain.gain.linearRampToValueAtTime(0.0001, now + fadeSeconds);
+      this.fadeTimerId = setTimeout(() => this.stop(), fadeSeconds * 1000);
     } else {
       this.stop();
     }
   }
 
   public stop() {
-    if (this.timerId) {
-      clearTimeout(this.timerId);
-      this.timerId = null;
-    }
+    if (this.timerId) clearTimeout(this.timerId);
+    if (this.fadeTimerId) clearTimeout(this.fadeTimerId);
+    this.timerId = null;
+    this.fadeTimerId = null;
     this.intervalIds.forEach((id) => clearInterval(id));
     this.intervalIds = [];
 
-    if (this.currentSource) {
+    this.nodes.forEach((node) => {
       try {
-        (this.currentSource as any).stop?.();
+        (node as any).stop?.();
       } catch {
-        // already stopped
+        // já estava parado
       }
-      this.currentSource.disconnect();
-      this.currentSource = null;
-    }
-    if (this.gainNode) {
-      this.gainNode.disconnect();
-      this.gainNode = null;
+      try {
+        node.disconnect();
+      } catch {
+        // já estava desconectado
+      }
+    });
+    this.nodes = [];
+
+    if (this.masterGain) {
+      try {
+        this.masterGain.disconnect();
+      } catch {
+        // já estava desconectado
+      }
+      this.masterGain = null;
     }
     this.isRunning = false;
     this.currentSoundType = null;

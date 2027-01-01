@@ -13,7 +13,10 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         manifest: false,
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2,json}'],
+          // Telas de abertura do iPhone, prints da loja e e-books não precisam ser baixados de cara
+          globIgnores: ['splash/**', 'screenshots/**', 'ebooks/**'],
+          navigateFallbackDenylist: [/^\/ebooks\//],
           navigateFallback: '/index.html',
           runtimeCaching: [
             {

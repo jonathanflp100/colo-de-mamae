@@ -54,7 +54,7 @@ create index if not exists profiles_email_idx on public.profiles (lower(email));
 create table if not exists public.entitlements (
   id uuid primary key default gen_random_uuid(),
   email text not null,
-  source text not null check (source in ('kiwify', 'hotmart', 'lemonsqueezy', 'manual')),
+  source text not null check (source in ('kiwify', 'hotmart', 'lemonsqueezy', 'wiven', 'manual')),
   external_id text not null,
   product text,
   status text not null check (status in ('active', 'refunded', 'canceled', 'chargeback')),

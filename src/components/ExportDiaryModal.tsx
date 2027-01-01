@@ -92,25 +92,25 @@ export const ExportDiaryModal: React.FC<ExportDiaryModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
-      <div className="w-full max-w-lg bg-white dark:bg-[#251E1C] rounded-3xl p-6 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29] max-h-[90vh] flex flex-col">
+      <div className="w-full max-w-lg bg-white dark:bg-[#251B29] rounded-3xl p-6 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F] max-h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#F3D6CB]/60 dark:border-[#382C29]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#FAD3E1]/60 dark:border-[#3B2A3F]">
           <div className="flex items-center gap-2">
-            <BookMarked className="w-5 h-5 text-[#8C4A3C]" />
-            <h3 className="font-serif font-bold text-lg text-[#3D3230] dark:text-[#F8ECE8]">
+            <BookMarked className="w-5 h-5 text-[#C93468]" />
+            <h3 className="font-serif font-bold text-lg text-[#3A2440] dark:text-[#FCEFF5]">
               Livro de Recordações
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-full text-[#3D3230]/40 hover:text-[#3D3230]"
+            className="p-1 rounded-full text-[#3A2440]/40 hover:text-[#3A2440]"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Formatted Content */}
-        <div className="my-4 p-5 rounded-2xl bg-[#FBF3EF] dark:bg-[#1E1817] border border-[#F3D6CB]/60 dark:border-[#382C29] overflow-y-auto flex-1 font-serif text-xs leading-relaxed text-[#3D3230] dark:text-[#F8ECE8] whitespace-pre-wrap select-all">
+        <div className="my-4 p-5 rounded-2xl bg-[#FFF6F9] dark:bg-[#1D1521] border border-[#FAD3E1]/60 dark:border-[#3B2A3F] overflow-y-auto flex-1 font-serif text-xs leading-relaxed text-[#3A2440] dark:text-[#FCEFF5] whitespace-pre-wrap select-all">
           {generateFullText()}
         </div>
 
@@ -118,14 +118,14 @@ export const ExportDiaryModal: React.FC<ExportDiaryModalProps> = ({
         <div className="flex gap-3 pt-2">
           <button
             onClick={handleCopy}
-            className="flex-1 py-3 rounded-2xl border border-[#8C4A3C] text-[#8C4A3C] dark:text-[#F3D6CB] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-[#8C4A3C]/10 transition"
+            className="flex-1 py-3 rounded-2xl border border-[#C93468] text-[#C93468] dark:text-[#FAD3E1] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-[#C93468]/10 transition"
           >
             {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             <span>{copied ? 'Copiado!' : 'Copiar Texto'}</span>
           </button>
           <button
             onClick={() => window.print()}
-            className="flex-1 py-3 rounded-2xl bg-[#8C4A3C] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md hover:brightness-105 transition"
+            className="flex-1 py-3 rounded-2xl bg-[#C93468] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md hover:brightness-105 transition"
           >
             <Printer className="w-4 h-4" />
             <span>Imprimir / PDF</span>

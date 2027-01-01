@@ -269,6 +269,8 @@ export interface DataService {
   signInWithGoogle(): Promise<{ user: AuthUser | null; error: Error | null }>;
   signOut(): Promise<void>;
   resetPassword(email: string): Promise<{ success: boolean; error: Error | null }>;
+  /** Troca a senha de quem abriu o link de recuperação do e-mail. */
+  updatePassword(newPassword: string): Promise<{ success: boolean; error: Error | null }>;
 
   // Profiles
   getProfile(userId: string): Promise<Profile | null>;

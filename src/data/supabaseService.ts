@@ -130,6 +130,14 @@ class SupabaseService implements DataService {
     return { success: !error, error };
   }
 
+  async updatePassword(newPassword: string): Promise<{ success: boolean; error: Error | null }> {
+    const { error } = await this.client.auth.updateUser({ password: newPassword });
+    return {
+      success: !error,
+      error: error ? friendlyError(error, 'Não foi possível trocar a senha. Abra o link do e-mail de novo.') : null,
+    };
+  }
+
   // --- Profiles ---
   async getProfile(userId: string): Promise<Profile | null> {
     const { data, error } = await this.client

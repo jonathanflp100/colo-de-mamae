@@ -4,30 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Colo de Mãe</title>
-    <meta name="description" content="Companhia acolhedora para gestantes e mães de recém-nascidos, com comunidade anônima e segura." />
+    <meta name="description" content="Sua turma de mães, do positivo ao primeiro ano do bebê: gestação semana a semana, diário do bebê e comunidade anônima." />
     
     <!-- OpenGraph & Twitter -->
     <meta property="og:title" content="Colo de Mãe" />
-    <meta property="og:description" content="Companhia acolhedora para gestantes e mães de recém-nascidos, com comunidade anônima e segura." />
+    <meta property="og:description" content="Sua turma de mães, do positivo ao primeiro ano do bebê: gestação semana a semana, diário do bebê e comunidade anônima." />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="/screenshots/tela-larga.webp" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- PWA & Mobile Web App -->
-    <meta name="theme-color" content="#8C4A3C" />
+    <meta name="theme-color" content="#FFF6F9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#150F18" media="(prefers-color-scheme: dark)" />
+    <meta name="application-name" content="Colo de Mãe" />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Colo de Mãe" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="alternate icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!-- Telas de abertura no iPhone (sem elas o iPhone mostra tela branca ao abrir) -->
+    <link rel="apple-touch-startup-image" href="/splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
 
-    <!-- Google Fonts: Fraunces (titles) and Inter (body) -->
+    <!-- Google Fonts: Fraunces (títulos), Inter (texto) e Noto Color Emoji (emojis iguais em todo aparelho) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Inter:wght@300;400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[#FBF3EF] text-[#3D3230] font-sans antialiased selection:bg-[#F3D6CB] selection:text-[#8C4A3C]">
+  <body class="bg-[#FFF6F9] text-[#3A2440] font-sans antialiased selection:bg-[#FAD3E1] selection:text-[#C93468]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

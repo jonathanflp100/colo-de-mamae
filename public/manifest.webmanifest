@@ -2,37 +2,62 @@
   "id": "/",
   "name": "Colo de Mãe",
   "short_name": "Colo de Mãe",
-  "description": "Companhia acolhedora para gestantes e mães de recém-nascidos, com comunidade anônima e segura.",
-  "theme_color": "#8C4A3C",
-  "background_color": "#FBF3EF",
-  "display": "standalone",
-  "orientation": "portrait",
-  "start_url": "/",
+  "description": "Sua turma de mães, do positivo ao primeiro ano do bebê: gestação semana a semana, diário do bebê, histórias do dia e uma comunidade anônima de mães do mesmo mês.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/?origem=app",
   "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "theme_color": "#FFF6F9",
+  "background_color": "#FFF6F9",
+  "categories": ["health", "lifestyle", "medical", "social"],
+  "prefer_related_applications": false,
+  "launch_handler": { "client_mode": "focus-existing" },
   "icons": [
+    { "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-maskable-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/pwa-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/pwa-monochrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
+  ],
+  "shortcuts": [
     {
-      "src": "/pwa-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "name": "Minha turma",
+      "short_name": "Turma",
+      "description": "Conversar com as mães do mesmo mês",
+      "url": "/turma?origem=atalho",
+      "icons": [{ "src": "/shortcuts/turma.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "src": "/pwa-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "name": "Diário do bebê",
+      "short_name": "Bebê",
+      "description": "Registrar mamada, fralda ou sono",
+      "url": "/jornada?origem=atalho",
+      "icons": [{ "src": "/shortcuts/bebe.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "src": "/pwa-maskable-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "name": "Contador de chutes",
+      "short_name": "Chutes",
+      "description": "Contar os movimentos do bebê",
+      "url": "/jornada?ferramenta=chutes&origem=atalho",
+      "icons": [{ "src": "/shortcuts/chutes.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "src": "/icon.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "name": "Memórias",
+      "short_name": "Memórias",
+      "description": "Cartas, marcos e lembranças",
+      "url": "/memorias?origem=atalho",
+      "icons": [{ "src": "/shortcuts/memorias.png", "sizes": "192x192", "type": "image/png" }]
     }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/tela-1.webp", "sizes": "1080x2160", "type": "image/webp", "form_factor": "narrow", "label": "Cada semana, um encontro com o seu bebê" },
+    { "src": "/screenshots/tela-2.webp", "sizes": "1080x2160", "type": "image/webp", "form_factor": "narrow", "label": "Histórias novas todos os dias" },
+    { "src": "/screenshots/tela-3.webp", "sizes": "1080x2160", "type": "image/webp", "form_factor": "narrow", "label": "Sua turma de mães do mesmo mês" },
+    { "src": "/screenshots/tela-4.webp", "sizes": "1080x2160", "type": "image/webp", "form_factor": "narrow", "label": "Diário do bebê para a família" },
+    { "src": "/screenshots/tela-5.webp", "sizes": "1080x2160", "type": "image/webp", "form_factor": "narrow", "label": "Contador de chutes e contrações" },
+    { "src": "/screenshots/tela-larga.webp", "sizes": "1920x1080", "type": "image/webp", "form_factor": "wide", "label": "Colo de Mãe no computador e no tablet" }
   ]
 }

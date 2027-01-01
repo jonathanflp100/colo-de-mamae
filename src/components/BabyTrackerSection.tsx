@@ -4,6 +4,10 @@ import { dataService } from '../data/dataService';
 import { Feeding, Diaper, Sleep, FeedingSide, DiaperKind, DiaperColor } from '../data/types';
 import { useAuth } from '../hooks/useAuth';
 import { FamilyInviteCard } from './FamilyInviteCard';
+import { NextNapCard } from './NextNapCard';
+import { PediatricReportModal } from './PediatricReportModal';
+import { showKindToast } from '../lib/kindMessages';
+import { Stethoscope, ChevronRight } from 'lucide-react';
 
 export const BabyTrackerSection: React.FC = () => {
   const { user, profile } = useAuth();
@@ -16,6 +20,7 @@ export const BabyTrackerSection: React.FC = () => {
 
   // Modals / active drawers
   const [activeModal, setActiveModal] = useState<'feeding' | 'diaper' | 'sleep' | null>(null);
+  const [showReport, setShowReport] = useState(false);
 
   // Feeding State
   const [feedingMode, setFeedingMode] = useState<'breast' | 'bottle'>('breast');
@@ -108,6 +113,7 @@ export const BabyTrackerSection: React.FC = () => {
     setFeedingStartTime(null);
     setActiveModal(null);
     await loadData();
+    showKindToast(feedingMode === 'bottle' ? 'mamadeira' : 'mamada');
   };
 
   const handleSaveDiaper = async () => {
@@ -122,6 +128,7 @@ export const BabyTrackerSection: React.FC = () => {
     setDiaperColor(null);
     setActiveModal(null);
     await loadData();
+    showKindToast('fralda');
   };
 
   const handleToggleSleep = async () => {
@@ -129,6 +136,7 @@ export const BabyTrackerSection: React.FC = () => {
     if (!isSleepTimerActive) {
       setSleepStartTime(Date.now());
       setIsSleepTimerActive(true);
+      showKindToast('sono_inicio');
     } else {
       const end = new Date();
       const start = sleepStartTime ? new Date(sleepStartTime) : new Date(end.getTime() - sleepElapsed * 1000);
@@ -145,6 +153,7 @@ export const BabyTrackerSection: React.FC = () => {
       setSleepStartTime(null);
       setActiveModal(null);
       await loadData();
+      showKindToast('sono_fim');
     }
   };
 
@@ -221,20 +230,27 @@ export const BabyTrackerSection: React.FC = () => {
     <div className="space-y-4">
       <FamilyInviteCard />
 
+      <NextNapCard
+        sleeps={sleeps}
+        birthDate={profile?.baby_birth_date}
+        babyName={profile?.baby_name}
+        activeSleepStart={isSleepTimerActive ? sleepStartTime : null}
+      />
+
       {/* Three Big Action Buttons */}
       <div className="grid grid-cols-3 gap-2.5">
         {/* Feeding Button */}
         <button
           onClick={() => setActiveModal('feeding')}
-          className="p-3.5 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/80 dark:border-[#382C29] flex flex-col items-center justify-center text-center shadow-xs hover:border-[#8C4A3C] active:scale-95 transition"
+          className="p-3.5 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/80 dark:border-[#3B2A3F] flex flex-col items-center justify-center text-center shadow-xs hover:border-[#C93468] active:scale-95 transition"
         >
-          <div className="w-12 h-12 rounded-2xl bg-[#FBEFEA] dark:bg-[#342421] text-[#8C4A3C] flex items-center justify-center mb-1.5 shadow-xs">
+          <div className="w-12 h-12 rounded-2xl bg-[#FFEFF5] dark:bg-[#35233A] text-[#C93468] flex items-center justify-center mb-1.5 shadow-xs">
             <Milk className="w-6 h-6" />
           </div>
-          <span className="font-serif font-bold text-xs text-[#3D3230] dark:text-[#F8ECE8]">
+          <span className="font-serif font-bold text-xs text-[#3A2440] dark:text-[#FCEFF5]">
             Amamentar
           </span>
-          <span className="text-[10px] text-[#3D3230]/60 dark:text-[#A79895]">
+          <span className="text-[10px] text-[#3A2440]/60 dark:text-[#8E7A93]">
             Peito ou Frasco
           </span>
         </button>
@@ -242,15 +258,15 @@ export const BabyTrackerSection: React.FC = () => {
         {/* Diaper Button */}
         <button
           onClick={() => setActiveModal('diaper')}
-          className="p-3.5 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/80 dark:border-[#382C29] flex flex-col items-center justify-center text-center shadow-xs hover:border-[#8C4A3C] active:scale-95 transition"
+          className="p-3.5 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/80 dark:border-[#3B2A3F] flex flex-col items-center justify-center text-center shadow-xs hover:border-[#C93468] active:scale-95 transition"
         >
-          <div className="w-12 h-12 rounded-2xl bg-[#EEF3EA] dark:bg-[#1E281C] text-[#435139] dark:text-[#C5D6BF] flex items-center justify-center mb-1.5 shadow-xs">
+          <div className="w-12 h-12 rounded-2xl bg-[#E3F7F2] dark:bg-[#10302A] text-[#116B5C] dark:text-[#B9EBDD] flex items-center justify-center mb-1.5 shadow-xs">
             <Baby className="w-6 h-6" />
           </div>
-          <span className="font-serif font-bold text-xs text-[#3D3230] dark:text-[#F8ECE8]">
+          <span className="font-serif font-bold text-xs text-[#3A2440] dark:text-[#FCEFF5]">
             Fralda
           </span>
-          <span className="text-[10px] text-[#3D3230]/60 dark:text-[#A79895]">
+          <span className="text-[10px] text-[#3A2440]/60 dark:text-[#8E7A93]">
             Xixi & Cocô
           </span>
         </button>
@@ -258,32 +274,32 @@ export const BabyTrackerSection: React.FC = () => {
         {/* Sleep Button */}
         <button
           onClick={() => setActiveModal('sleep')}
-          className="p-3.5 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/80 dark:border-[#382C29] flex flex-col items-center justify-center text-center shadow-xs hover:border-[#8C4A3C] active:scale-95 transition"
+          className="p-3.5 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/80 dark:border-[#3B2A3F] flex flex-col items-center justify-center text-center shadow-xs hover:border-[#C93468] active:scale-95 transition"
         >
           <div
             className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-1.5 shadow-xs transition ${
               isSleepTimerActive
-                ? 'bg-[#8C4A3C] text-white animate-pulse'
+                ? 'bg-[#C93468] text-white animate-pulse'
                 : 'bg-purple-100 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300'
             }`}
           >
             <Moon className="w-6 h-6" />
           </div>
-          <span className="font-serif font-bold text-xs text-[#3D3230] dark:text-[#F8ECE8]">
+          <span className="font-serif font-bold text-xs text-[#3A2440] dark:text-[#FCEFF5]">
             {isSleepTimerActive ? formatTimer(sleepElapsed) : 'Sono'}
           </span>
-          <span className="text-[10px] text-[#3D3230]/60 dark:text-[#A79895]">
+          <span className="text-[10px] text-[#3A2440]/60 dark:text-[#8E7A93]">
             {isSleepTimerActive ? 'Dormindo...' : 'Registrar'}
           </span>
         </button>
       </div>
 
       {/* 24-Hour Summary Bar */}
-      <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FBF3EF] to-[#F5E6DF] dark:from-[#251E1C] dark:to-[#1E1817] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs">
-        <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-[#8C4A3C] dark:text-[#F3D6CB] mb-1.5">
+      <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FFF6F9] to-[#F5DFEC] dark:from-[#251B29] dark:to-[#1D1521] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs">
+        <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-[#C93468] dark:text-[#FAD3E1] mb-1.5">
           Resumo das Últimas 24h
         </h4>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#3D3230] dark:text-[#F8ECE8]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#3A2440] dark:text-[#FCEFF5]">
           <span>
             🍼 <strong>{recentFeedings.length}</strong> mamadas ({totalFeedingHours}h)
           </span>
@@ -298,19 +314,45 @@ export const BabyTrackerSection: React.FC = () => {
         </div>
       </div>
 
+      {/* Relatório para o pediatra */}
+      <button
+        type="button"
+        onClick={() => setShowReport(true)}
+        className="w-full p-3.5 rounded-2xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/80 dark:border-[#3B2A3F] flex items-center gap-3 text-left shadow-xs hover:border-[#13806E] active:scale-[0.99] transition cursor-pointer"
+      >
+        <span className="w-10 h-10 rounded-xl bg-[#E3F7F2] dark:bg-[#10302A] text-[#13806E] flex items-center justify-center shrink-0">
+          <Stethoscope className="w-5 h-5" />
+        </span>
+        <span className="flex-1">
+          <span className="block font-serif font-bold text-sm text-[#3A2440] dark:text-[#FCEFF5]">Relatório para o pediatra</span>
+          <span className="block text-[11px] text-[#3A2440]/60 dark:text-[#C4B1C6]">Mamadas, fraldas e sono em PDF ou WhatsApp</span>
+        </span>
+        <ChevronRight className="w-4 h-4 text-[#8E7A93]" />
+      </button>
+
+      <PediatricReportModal
+        isOpen={showReport}
+        onClose={() => setShowReport(false)}
+        feedings={feedings}
+        diapers={diapers}
+        sleeps={sleeps}
+        babyName={profile?.baby_name}
+        birthDate={profile?.baby_birth_date}
+      />
+
       {/* Timeline List */}
-      <div className="p-4 rounded-3xl bg-white dark:bg-[#251E1C] border border-[#F3D6CB]/70 dark:border-[#382C29] shadow-xs space-y-3">
+      <div className="p-4 rounded-3xl bg-white dark:bg-[#251B29] border border-[#FAD3E1]/70 dark:border-[#3B2A3F] shadow-xs space-y-3">
         <div className="flex items-center justify-between">
-          <h4 className="font-serif font-bold text-sm text-[#3D3230] dark:text-[#F8ECE8]">
+          <h4 className="font-serif font-bold text-sm text-[#3A2440] dark:text-[#FCEFF5]">
             Linha do Tempo de Hoje
           </h4>
-          <span className="text-[11px] text-[#3D3230]/60 dark:text-[#A79895]">
+          <span className="text-[11px] text-[#3A2440]/60 dark:text-[#8E7A93]">
             Sincronizado com a família
           </span>
         </div>
 
         {timelineItems.length === 0 ? (
-          <p className="text-xs text-[#3D3230]/50 dark:text-[#A79895] text-center py-6 italic">
+          <p className="text-xs text-[#3A2440]/50 dark:text-[#8E7A93] text-center py-6 italic">
             Nenhum registro ainda hoje. Toque nos botões acima para registrar a rotina do seu bebê!
           </p>
         ) : (
@@ -318,15 +360,15 @@ export const BabyTrackerSection: React.FC = () => {
             {timelineItems.map((item) => (
               <div
                 key={item.id}
-                className="p-3 rounded-2xl bg-[#FBF3EF]/50 dark:bg-[#1E1817] border border-[#F3D6CB]/40 dark:border-[#382C29] flex items-center justify-between gap-3 text-xs"
+                className="p-3 rounded-2xl bg-[#FFF6F9]/50 dark:bg-[#1D1521] border border-[#FAD3E1]/40 dark:border-[#3B2A3F] flex items-center justify-between gap-3 text-xs"
               >
                 <div className="flex items-center gap-3">
                   <div
                     className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                       item.type === 'feeding'
-                        ? 'bg-[#FBEFEA] text-[#8C4A3C]'
+                        ? 'bg-[#FFEFF5] text-[#C93468]'
                         : item.type === 'diaper'
-                        ? 'bg-[#EEF3EA] text-[#435139]'
+                        ? 'bg-[#E3F7F2] text-[#116B5C]'
                         : 'bg-purple-100 text-purple-700'
                     }`}
                   >
@@ -335,15 +377,15 @@ export const BabyTrackerSection: React.FC = () => {
                     {item.type === 'sleep' && <Moon className="w-4 h-4" />}
                   </div>
                   <div>
-                    <h5 className="font-bold text-[#3D3230] dark:text-[#F8ECE8]">
+                    <h5 className="font-bold text-[#3A2440] dark:text-[#FCEFF5]">
                       {item.title}
                     </h5>
-                    <p className="text-[11px] text-[#3D3230]/70 dark:text-[#A79895]">
+                    <p className="text-[11px] text-[#3A2440]/70 dark:text-[#8E7A93]">
                       {item.subtitle}
                     </p>
                   </div>
                 </div>
-                <span className="text-[11px] font-semibold text-[#8C4A3C] dark:text-[#F3D6CB]">
+                <span className="text-[11px] font-semibold text-[#C93468] dark:text-[#FAD3E1]">
                   {item.time}
                 </span>
               </div>
@@ -355,20 +397,20 @@ export const BabyTrackerSection: React.FC = () => {
       {/* --- Feeding Drawer / Modal --- */}
       {activeModal === 'feeding' && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
-          <div className="w-full max-w-md bg-white dark:bg-[#251E1C] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29] space-y-4">
-            <h3 className="font-serif font-bold text-lg text-[#3D3230] dark:text-[#F8ECE8] text-center">
+          <div className="w-full max-w-md bg-white dark:bg-[#251B29] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F] space-y-4">
+            <h3 className="font-serif font-bold text-lg text-[#3A2440] dark:text-[#FCEFF5] text-center">
               Registrar Alimentação
             </h3>
 
             {/* Toggle breast vs bottle */}
-            <div className="grid grid-cols-2 p-1 rounded-2xl bg-[#FBF3EF] dark:bg-[#1E1817]">
+            <div className="grid grid-cols-2 p-1 rounded-2xl bg-[#FFF6F9] dark:bg-[#1D1521]">
               <button
                 type="button"
                 onClick={() => setFeedingMode('breast')}
                 className={`py-2 rounded-xl text-xs font-bold transition ${
                   feedingMode === 'breast'
-                    ? 'bg-[#8C4A3C] text-white shadow-xs'
-                    : 'text-[#3D3230]/70 dark:text-[#A79895]'
+                    ? 'bg-[#C93468] text-white shadow-xs'
+                    : 'text-[#3A2440]/70 dark:text-[#8E7A93]'
                 }`}
               >
                 Peito (Amamentação)
@@ -378,8 +420,8 @@ export const BabyTrackerSection: React.FC = () => {
                 onClick={() => setFeedingMode('bottle')}
                 className={`py-2 rounded-xl text-xs font-bold transition ${
                   feedingMode === 'bottle'
-                    ? 'bg-[#8C4A3C] text-white shadow-xs'
-                    : 'text-[#3D3230]/70 dark:text-[#A79895]'
+                    ? 'bg-[#C93468] text-white shadow-xs'
+                    : 'text-[#3A2440]/70 dark:text-[#8E7A93]'
                 }`}
               >
                 Mamadeira
@@ -394,8 +436,8 @@ export const BabyTrackerSection: React.FC = () => {
                     onClick={() => setFeedingSide('esquerdo')}
                     className={`flex-1 py-3 px-4 rounded-2xl border text-xs font-bold transition ${
                       feedingSide === 'esquerdo'
-                        ? 'border-[#8C4A3C] bg-[#8C4A3C]/10 text-[#8C4A3C] dark:text-[#F3D6CB]'
-                        : 'border-[#F3D6CB] text-[#3D3230]/70'
+                        ? 'border-[#C93468] bg-[#C93468]/10 text-[#C93468] dark:text-[#FAD3E1]'
+                        : 'border-[#FAD3E1] text-[#3A2440]/70'
                     }`}
                   >
                     Peito Esquerdo
@@ -405,8 +447,8 @@ export const BabyTrackerSection: React.FC = () => {
                     onClick={() => setFeedingSide('direito')}
                     className={`flex-1 py-3 px-4 rounded-2xl border text-xs font-bold transition ${
                       feedingSide === 'direito'
-                        ? 'border-[#8C4A3C] bg-[#8C4A3C]/10 text-[#8C4A3C] dark:text-[#F3D6CB]'
-                        : 'border-[#F3D6CB] text-[#3D3230]/70'
+                        ? 'border-[#C93468] bg-[#C93468]/10 text-[#C93468] dark:text-[#FAD3E1]'
+                        : 'border-[#FAD3E1] text-[#3A2440]/70'
                     }`}
                   >
                     Peito Direito
@@ -415,7 +457,7 @@ export const BabyTrackerSection: React.FC = () => {
 
                 {/* Stopwatch display */}
                 <div className="py-2">
-                  <span className="font-serif text-3xl font-bold text-[#8C4A3C] dark:text-[#F3D6CB]">
+                  <span className="font-serif text-3xl font-bold text-[#C93468] dark:text-[#FAD3E1]">
                     {formatTimer(feedingElapsed)}
                   </span>
                   <div className="flex justify-center gap-2 mt-2">
@@ -429,7 +471,7 @@ export const BabyTrackerSection: React.FC = () => {
                           setIsFeedingTimerActive(false);
                         }
                       }}
-                      className="px-4 py-2 rounded-xl bg-[#8C4A3C] text-white text-xs font-bold shadow-xs"
+                      className="px-4 py-2 rounded-xl bg-[#C93468] text-white text-xs font-bold shadow-xs"
                     >
                       {isFeedingTimerActive ? 'Pausar' : 'Iniciar Cronômetro'}
                     </button>
@@ -438,7 +480,7 @@ export const BabyTrackerSection: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-3">
-                <label className="block text-xs font-bold uppercase text-[#3D3230]/70 dark:text-[#A79895]">
+                <label className="block text-xs font-bold uppercase text-[#3A2440]/70 dark:text-[#8E7A93]">
                   Quantidade em ML: {bottleMl} ml
                 </label>
                 <div className="grid grid-cols-4 gap-2">
@@ -449,8 +491,8 @@ export const BabyTrackerSection: React.FC = () => {
                       onClick={() => setBottleMl(ml)}
                       className={`py-2 rounded-xl text-xs font-bold border transition ${
                         bottleMl === ml
-                          ? 'border-[#8C4A3C] bg-[#8C4A3C] text-white'
-                          : 'border-[#F3D6CB] text-[#3D3230]/70'
+                          ? 'border-[#C93468] bg-[#C93468] text-white'
+                          : 'border-[#FAD3E1] text-[#3A2440]/70'
                       }`}
                     >
                       {ml} ml
@@ -467,14 +509,14 @@ export const BabyTrackerSection: React.FC = () => {
                   setIsFeedingTimerActive(false);
                   setActiveModal(null);
                 }}
-                className="flex-1 py-3 rounded-2xl border border-[#F3D6CB] text-xs font-bold text-[#3D3230]/70"
+                className="flex-1 py-3 rounded-2xl border border-[#FAD3E1] text-xs font-bold text-[#3A2440]/70"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={handleSaveFeeding}
-                className="flex-1 py-3 rounded-2xl bg-[#8C4A3C] text-white text-xs font-bold shadow-md"
+                className="flex-1 py-3 rounded-2xl bg-[#C93468] text-white text-xs font-bold shadow-md"
               >
                 Salvar Registro
               </button>
@@ -486,8 +528,8 @@ export const BabyTrackerSection: React.FC = () => {
       {/* --- Diaper Drawer / Modal --- */}
       {activeModal === 'diaper' && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
-          <div className="w-full max-w-md bg-white dark:bg-[#251E1C] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29] space-y-4">
-            <h3 className="font-serif font-bold text-lg text-[#3D3230] dark:text-[#F8ECE8] text-center">
+          <div className="w-full max-w-md bg-white dark:bg-[#251B29] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F] space-y-4">
+            <h3 className="font-serif font-bold text-lg text-[#3A2440] dark:text-[#FCEFF5] text-center">
               Troca de Fralda
             </h3>
 
@@ -504,8 +546,8 @@ export const BabyTrackerSection: React.FC = () => {
                   onClick={() => setDiaperKind(opt.kind)}
                   className={`py-3 rounded-2xl border text-xs font-bold transition ${
                     diaperKind === opt.kind
-                      ? 'border-[#8C4A3C] bg-[#8C4A3C] text-white'
-                      : 'border-[#F3D6CB] text-[#3D3230]/70'
+                      ? 'border-[#C93468] bg-[#C93468] text-white'
+                      : 'border-[#FAD3E1] text-[#3A2440]/70'
                   }`}
                 >
                   {opt.label}
@@ -516,7 +558,7 @@ export const BabyTrackerSection: React.FC = () => {
             {/* Visual Color Picker for stool */}
             {diaperKind !== 'xixi' && (
               <div className="space-y-2">
-                <label className="block text-xs font-bold uppercase text-[#3D3230]/70 dark:text-[#A79895]">
+                <label className="block text-xs font-bold uppercase text-[#3A2440]/70 dark:text-[#8E7A93]">
                   Cor do Cocô
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -534,8 +576,8 @@ export const BabyTrackerSection: React.FC = () => {
                       onClick={() => setDiaperColor(c.color)}
                       className={`p-2.5 rounded-xl border text-[11px] font-bold text-left flex items-center gap-2 transition ${
                         diaperColor === c.color
-                          ? 'border-[#8C4A3C] bg-[#8C4A3C]/10 text-[#8C4A3C] dark:text-[#F3D6CB]'
-                          : 'border-[#F3D6CB]/70 text-[#3D3230]/70'
+                          ? 'border-[#C93468] bg-[#C93468]/10 text-[#C93468] dark:text-[#FAD3E1]'
+                          : 'border-[#FAD3E1]/70 text-[#3A2440]/70'
                       }`}
                     >
                       <span className={`w-3.5 h-3.5 rounded-full shrink-0 ${c.bg} border border-black/10`} />
@@ -563,14 +605,14 @@ export const BabyTrackerSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="flex-1 py-3 rounded-2xl border border-[#F3D6CB] text-xs font-bold text-[#3D3230]/70"
+                className="flex-1 py-3 rounded-2xl border border-[#FAD3E1] text-xs font-bold text-[#3A2440]/70"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={handleSaveDiaper}
-                className="flex-1 py-3 rounded-2xl bg-[#8C4A3C] text-white text-xs font-bold shadow-md"
+                className="flex-1 py-3 rounded-2xl bg-[#C93468] text-white text-xs font-bold shadow-md"
               >
                 Salvar Fralda
               </button>
@@ -582,16 +624,16 @@ export const BabyTrackerSection: React.FC = () => {
       {/* --- Sleep Modal --- */}
       {activeModal === 'sleep' && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
-          <div className="w-full max-w-md bg-white dark:bg-[#251E1C] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#F3D6CB] dark:border-[#382C29] space-y-4 text-center">
-            <h3 className="font-serif font-bold text-lg text-[#3D3230] dark:text-[#F8ECE8]">
+          <div className="w-full max-w-md bg-white dark:bg-[#251B29] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#FAD3E1] dark:border-[#3B2A3F] space-y-4 text-center">
+            <h3 className="font-serif font-bold text-lg text-[#3A2440] dark:text-[#FCEFF5]">
               Controle do Sono do Bebê
             </h3>
 
             <div className="py-4">
-              <span className="font-serif text-4xl font-bold text-[#8C4A3C] dark:text-[#F3D6CB]">
+              <span className="font-serif text-4xl font-bold text-[#C93468] dark:text-[#FAD3E1]">
                 {formatTimer(sleepElapsed)}
               </span>
-              <p className="text-xs text-[#3D3230]/60 dark:text-[#A79895] mt-1">
+              <p className="text-xs text-[#3A2440]/60 dark:text-[#8E7A93] mt-1">
                 {isSleepTimerActive ? 'Bebê descansando...' : 'Pronto para iniciar'}
               </p>
             </div>
@@ -600,14 +642,14 @@ export const BabyTrackerSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="flex-1 py-3 rounded-2xl border border-[#F3D6CB] text-xs font-bold text-[#3D3230]/70"
+                className="flex-1 py-3 rounded-2xl border border-[#FAD3E1] text-xs font-bold text-[#3A2440]/70"
               >
                 Fechar
               </button>
               <button
                 type="button"
                 onClick={handleToggleSleep}
-                className="flex-1 py-3 rounded-2xl bg-[#8C4A3C] text-white text-xs font-bold shadow-md"
+                className="flex-1 py-3 rounded-2xl bg-[#C93468] text-white text-xs font-bold shadow-md"
               >
                 {isSleepTimerActive ? 'Acordou! Salvar Soneca' : 'Iniciar Soneca'}
               </button>

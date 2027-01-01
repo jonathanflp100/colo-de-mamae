@@ -52,27 +52,27 @@ export const FamilyInviteCard: React.FC = () => {
   };
 
   return (
-    <div className="p-4 rounded-3xl bg-[#EEF3EA] dark:bg-[#1F2620] border border-[#6F7F62]/20 flex items-center gap-3">
-      <div className="w-11 h-11 rounded-2xl bg-white dark:bg-[#2A3328] text-[#6F7F62] flex items-center justify-center shrink-0">
+    <div className="p-4 rounded-3xl bg-[#E3F7F2] dark:bg-[#1F2620] border border-[#13806E]/20 flex items-center gap-3">
+      <div className="w-11 h-11 rounded-2xl bg-white dark:bg-[#2A3328] text-[#13806E] flex items-center justify-center shrink-0">
         <Users className="w-5 h-5" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="font-serif font-bold text-sm text-[#3D3230] dark:text-[#F8ECE8]">Convidar quem me ajuda</p>
-        <p className="text-[11px] text-[#3D3230]/70 dark:text-[#A79895] leading-snug">
-          Código da família: <strong className="tracking-widest text-[#6F7F62]">{code}</strong>
+        <p className="font-serif font-bold text-sm text-[#3A2440] dark:text-[#FCEFF5]">Convidar quem me ajuda</p>
+        <p className="text-[11px] text-[#3A2440]/70 dark:text-[#8E7A93] leading-snug">
+          Código da família: <strong className="tracking-widest text-[#13806E]">{code}</strong>
         </p>
       </div>
       <button
         onClick={handleCopy}
         aria-label="Copiar código"
-        className="w-10 h-10 rounded-xl bg-white dark:bg-[#2A3328] text-[#6F7F62] flex items-center justify-center active:scale-95 transition cursor-pointer"
+        className="w-10 h-10 rounded-xl bg-white dark:bg-[#2A3328] text-[#13806E] flex items-center justify-center active:scale-95 transition cursor-pointer"
       >
         {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
       </button>
       <button
         onClick={handleShare}
         aria-label="Compartilhar convite"
-        className="w-10 h-10 rounded-xl bg-[#6F7F62] text-white flex items-center justify-center active:scale-95 transition cursor-pointer"
+        className="w-10 h-10 rounded-xl bg-[#13806E] text-white flex items-center justify-center active:scale-95 transition cursor-pointer"
       >
         <Share2 className="w-4 h-4" />
       </button>
